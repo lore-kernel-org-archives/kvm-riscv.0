@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877EA606A689
-	for <kvm-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 17:19:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC40E606A32C
+	for <kvm-riscv@archiver.kernel.org>; Mon, 30 Nov 2026 17:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BSIRb8HE;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=c93BQQ9r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LgfK8MmJ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oTLTjevk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rjgM06fDB/Vuk+XwoigMBBg6QifXUmDFcff0vWvnK7Y=; b=BSIRb8HEIoWQpWJ5VG4qXVY5ol
-	JDKJya/hAMtPEO3nb81U8a9Spd+GlgjttxGgjUXDQWz01IsfGO9G0R1KaIrgaqki1nzVorFQ/UvVO
-	+CSu75dZByCkt/Svjr84x+eHBSkR4tz8EvtIu9MjwJDQpjYozYeGmLmsPcyB4dcQLkk9wcZ5expy0
-	qVaCH5cvMGvildKp3wA6bAxQHR0r+oo8PwwTTDrxvW47jtBv2gNOowDiGPhVSj4BRwx8NJWtqXctF
-	pu8iAHwWyeInfERsIF69sJpkFJMHlGHAmo/9T/sMA0seednBW9b960UcRLiJdEFWXoayz4vv/mZs9
-	rQ/pOFoQ==;
+	bh=Yo7xXi70INGJCYJh41yWv2DSRTpPfwawO4xPijZaKhk=; b=LgfK8MmJZ45UqtacwSnw/PZX0n
+	+8iqyyy+JrpykcFSnU4R8SNCC9s+WABumDTS+yQOVzUWowTemrtRxW1JcWorWAtaMbT7+18fWOett
+	X9bAGcVsyCvoIkBZ/cUHeI6cSBtc1AnJCEEX1TUeL44MMyN9e6zdUAp9USFndmgPDLXvK7ZmKu+Ch
+	JkbhI7YmzgJwhIxnQdI3U+ndnzG3UVayXcwx6+lHcLGt/kJHQSGGDKrP3rMivI6HAmykzVQVEzSng
+	iG9xU5omlJjKi6NE5f8HbUuFp4InnXEF6QDK7OpUINtGEirRraO6x1axTw7YTba55m8BFIqNnJK9Z
+	9Cabdyew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY52h-00000005Nxt-1GoH;
-	Mon, 30 Nov 2026 17:19:55 +0000
+	id 1xY52u-00000005O6l-2MeP;
+	Mon, 30 Nov 2026 17:20:08 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY52f-00000005Nwj-3UoC;
-	Mon, 30 Nov 2026 17:19:55 +0000
+	id 1xY52p-00000005O37-0IyM;
+	Mon, 30 Nov 2026 17:20:07 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 43694169C;
-	Mon, 30 Nov 2026 09:19:50 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0ECD21595;
+	Mon, 30 Nov 2026 09:19:59 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9E3273F86F;
-	Mon, 30 Nov 2026 09:19:44 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 19E573F86F;
+	Mon, 30 Nov 2026 09:19:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059192; bh=MWIk55sq3Xl5IhFPSCZgQqnLya5ldzX0H6ZlzYM7l/s=;
+	t=1796059201; bh=pfH49/wekZWH0tUlmAGPYfXLPMYhwWIki53rOu3JrVc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=c93BQQ9rbtZAuukZJrG7leV0qJcE19PJFjFOY92hXcodXjA53AYouTi07sRCkqzSG
-	 ZM0e9p4uEGNuhNiAznaB7Qrs7KfG98QraWiNCUmznVQ398T+nunk/BEdkJt9LEm/7m
-	 yXErpNXWaYBSxCZlRF/rhU+WB7Lh3b2GMiAKDNts=
+	b=oTLTjevkRafjX8BViYqMrJSCIVaxL0gHMTpkLACc5RZyEj6SboR6yVxqRSDJQEPi8
+	 MT8oNaOKfDyWuBNPp+wlJaIASeI68RY6BMcF6beBPJ9kQFW5usa3M+AGiM6OJFxIH9
+	 0EAVoNYGDvqCMRaKnxow2meIcesBWtxGPHZtvv1o=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:36 +0000
-Subject: [PATCH v3 03/20] ARM: mm: make 2-level pgd_t a scalar
+Date: Mon, 30 Nov 2026 17:18:37 +0000
+Subject: [PATCH v3 04/20] ARM: mm: remove custom pgdp_get()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261130-dummy_ptxp3-v3-3-456081a8ed0e@arm.com>
+Message-Id: <20261130-dummy_ptxp3-v3-4-456081a8ed0e@arm.com>
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -78,22 +78,22 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2019; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=4Z0osGAP3S0civxPu6dKKFX1qsd70Ol0fauRungSauY=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/2lrez2YZCxkheW49zuv/5DLoEWYmbzt+qK
- tyaZaRCEBCJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9gAKCRBt1cPRWsUx
- M26kDACd5mSqumndHKoFWpuHlCvCkSqS6+O9fo+qDX5uMPCJJOv1qJpkLkkLcClwVRs/KmvVAf6
- Wbt1uu6ErfLU2UmvYmL1dr1EPFFMydQwEafyQAyM8vnPs3lW+iEILWXQ/fhWTHKNT4AzBmjhEfc
- JLX8kW6AVPo2OYaMoPvbWzmWjKYFYki6obqtUmJtTYnCEnuge0x9QmmYhhZboiaLJaJjO4XaQXv
- CwerIwd+EvAlwqdLbpx1+WQTwCG/kj5DhlogREW99JM4G3UIhvHsH50RoKgaZwWacrfvWWfocNA
- XBJV7le1wSIVuu6wHsubOOnz3g8PxYr5GGPAqlzed1bB4Phy47XbhqkIQFQjw7sTtxgNJBZH0u4
- zFr5wtlmnrceesLBhm6ly3WS6r5xcfdfhVD9mNvzsZgyj4OHTNj+CpUkGtRTJWPcfSjHNQ2G58o
- ZbzXli8eZWpibvjVy04KIyRyxexugRqPHJIsex5/84tjojCwIjv7A1fyutQZYMJP4YV5s=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=794; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=yi3BzhiHjasTHpKXh1MmDEBzfM1jM8lRPSh1W8s2lTo=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/3Ixq0Zgr1ANiPlHZQ8eUk2mV2nlDLPL6rj
+ 5TP/2LXZvuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9wAKCRBt1cPRWsUx
+ M40gC/oDf4LbrvXFGaSoOxdnFQdllBU5V8g4dbgyuwVmlsgPXv+9roiZUajoZgXG2VopgrsdgBO
+ c+GNDn4yVVpL/iZTVRoaqmLVa00Gq93vW9Aj4UZ9F91Wh3BU/phliewTJMKyMazggjE8aEIUF/F
+ mjal+X2ZrrGsSRSdfsQZiRMiwxK0rI7cyZD2ovKBYOBpitRvkQNav4mMVa6Rv19nlQ6uCJnBfJj
+ Tvg9ZFrp7wCkaA/rzb1kuI9WBiaLQ0Qp9njH16brf04TCbS/2Sl5BIxuCaTlFkyRhuC2szSt2dT
+ 6H6fIzTooFXfzefLDVfVsmHcms7iaDiQeO/4YIK/L/0OI3ULryA2aNnyos52+RdJNJ4ujA8cnii
+ fImgvRLglo6bQX/qvg8SJZHKfCYmVKeCEmtws3sNe9JqxurswAM4VnqO9WaEtrS5sXURbevbh+/
+ TvmdmaFpXFY190zX8md/VaqYIPPuxB4FGwoULkBvJ+NcC9r5yNrMnGWP4hkPATOuuMi1k=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_091953_966701_DE93BABE 
-X-CRM114-Status: GOOD (  14.45  )
+X-CRM114-CacheID: sfid-20261130_092005_340921_8191B87E 
+X-CRM114-Status: GOOD (  10.03  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,66 +116,27 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-As pgd_t is returned from a function like pgdp_get(), pgd_t shouldn't
-be an array.
-
-So, just use an u64, and extract the right 32bit value in pgd_val().
-
-Leave the STRICT_MM_TYPECHECKS case alone for now.
-
-As an alternative, the STRICT_MM_TYPECHECKS approach could be used here
-as well, but using an u64 looks conceptually cleaner, even though
-pgd_val() gets a bit more involved.
+Now that pgd_t is no longer an array and rely on the common
+code pgdp_get(), which is a static inline function that returns pgd_t.
 
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- arch/arm/include/asm/pgtable-2level-types.h | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ arch/arm/include/asm/pgtable.h | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/arch/arm/include/asm/pgtable-2level-types.h b/arch/arm/include/asm/pgtable-2level-types.h
-index 650e793f41429..805044ea315b7 100644
---- a/arch/arm/include/asm/pgtable-2level-types.h
-+++ b/arch/arm/include/asm/pgtable-2level-types.h
-@@ -25,7 +25,7 @@ typedef struct { pteval_t pgprot; } pgprot_t;
+diff --git a/arch/arm/include/asm/pgtable.h b/arch/arm/include/asm/pgtable.h
+index 8dd17d20faa33..ff3868acea945 100644
+--- a/arch/arm/include/asm/pgtable.h
++++ b/arch/arm/include/asm/pgtable.h
+@@ -134,8 +134,6 @@ extern pgprot_t phys_mem_access_prot(struct file *file, unsigned long pfn,
  
- #define pte_val(x)      ((x).pte)
- #define pmd_val(x)      ((x).pmd)
--#define pgd_val(x)	((x).pgd[0])
-+#define pgd_val(x)      ((x).pgd[0])
- #define pgprot_val(x)   ((x).pgprot)
+ extern pgd_t swapper_pg_dir[PTRS_PER_PGD];
  
- #define __pte(x)        ((pte_t) { (x) } )
-@@ -36,14 +36,28 @@ typedef struct { pteval_t pgprot; } pgprot_t;
- /*
-  * .. while these make it easier on the compiler
-  */
-+typedef u64 pgdval_t;
-+
- typedef pteval_t pte_t;
- typedef pmdval_t pmd_t;
--typedef pmdval_t pgd_t[2];
-+typedef pgdval_t pgd_t;
- typedef pteval_t pgprot_t;
+-#define pgdp_get(pgpd)		READ_ONCE(*pgdp)
+-
+ #define pud_page(pud)		pmd_page(__pmd(pud_val(pud)))
+ #define pud_write(pud)		pmd_write(__pmd(pud_val(pud)))
  
- #define pte_val(x)      (x)
- #define pmd_val(x)      (x)
--#define pgd_val(x)	((x)[0])
-+
-+static inline pmdval_t pgd_val(pgd_t pgd)
-+{
-+	/*
-+	 * A PGD entry actually corresponds to two PMD entries in the PMD table.
-+	 * Both PMD entries point to PTE tables residing in the same physical page,
-+	 * but at different offsets. See include/asm/pgtable-2level.h for details.
-+	 *
-+	 * Historically, pgd_val() has returned the lower of the two PMD entries.
-+	 */
-+	return (*(pmdval_t (*)[2])&pgd)[0];
-+}
-+
- #define pgprot_val(x)   (x)
- 
- #define __pte(x)        (x)
 
 -- 
 2.43.0
