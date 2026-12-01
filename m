@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F7B606A683
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D8F606A68A
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mbZwdJnv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YVeWLp9U;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,45 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lmThWkyQ7+sSz5JHKgS3kIS0eY2USxaSobOgU9NnLlA=; b=mbZwdJnvPD8P1pzHfejD5HNJCH
-	RaH+70EylNoZID5j1UvI0riuJCqFir56VLgUks/8j3d8T0ptAW2Wa387O7Xg25rEnJBlMvdws5mNE
-	eiwlaTQ7IL1PTeylvqc+IDYxXNxvjCARWVgFhnRrjlS+0DQvMkH1OPvCDBU7IoqowcabQMqoX8L1S
-	LXEV/sflJ9HIAejooPV3CDUzc4HcFZT+TG/edxgrd4N7Itv6x6KzWsgsJmtflcq4qikdFvUDAPU+g
-	6na1bm/22vOpdo5JS9yP7sI1jocD401pliUG4SWaA+wuXGQOIJRSBSXk6apMS7BmIZVW7EXmW33Ja
-	9UzM396g==;
+	bh=BTiI+NmQP/l7w59IhkxhtrvMJYZzSKhrjUTZGJKnz8A=; b=YVeWLp9UB2skBuC+1N9FAr0Iyt
+	AcQ/CXyXH3taHEJnkjZ3PZc/ZwTtSDZRlvIFYsQPlinPv94d/Bcy5Ub4kFL53ArAq4+wRnoWs2avH
+	qA8esBVuS+hpbGKSUkfEsWpiWRBAr3f3XkxydBpR5suybUNfkKz+nNEHJE1yOceqq9eBEygrT2k7C
+	nhY9y5JKfiv7Td6gPIaIky6Bx/CaGYRA1kV78n4pJrhSAn1M9DoicEuJdv+C030b4ZC84GF/VAVf1
+	ScTq46ob3BT1Ph2ZkGdor10lrWQqg7mXrqcHPvsfq9jLTAZc9v7ZGHatVPJx7AggqEtBOmKfCb3qA
+	LfKlUmQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKu5-00000007Kfg-25Vb;
-	Tue, 01 Dec 2026 10:16:05 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYL30-00000007MtH-1nLG;
+	Tue, 01 Dec 2026 10:25:18 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYKu4-00000007KfH-2bsZ;
-	Tue, 01 Dec 2026 10:16:04 +0000
+	id 1xYL2y-00000007Mqa-3cxJ;
+	Tue, 01 Dec 2026 10:25:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 28EB061126;
-	Tue,  1 Dec 2026 10:16:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDBCF1F00897;
-	Tue,  1 Dec 2026 10:15:49 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D29186182D;
+	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
+	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120162;
-	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
+	s=k20260515; t=1796120715;
+	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IN9eoFH+ssnnGDuaz2tLGEUFpqgWLmrRwvTTmmHpIv9usWtI6Y5YWnsriA74GBXbX
-	 jDAplb0NeOGn+E1xTL5jA659pe7YkR+XYXSGM3j1Jd3esKWZmMTCtv8Hfpa8aMNeZx
-	 lNEayFOC7vhGekL2HmnEkd09QtqcGU3qW5QLswM16BWJqfB+rTH/jrrDrDFzyCK6JC
-	 EGvWwR79eZS7KmAFKezRDTj2aG+g1UMLboKdzZZGPOOZ8Xnb5ovHzo23L6Jiq1QYwt
-	 HoQMqbXIYqT5Nx+KBGrA1gH/47OtvXnZMT2K3CZ5xxD8WjIgCX/bFtXHs88pxP9aVb
-	 4uvLGF7pZolig==
-Message-ID: <acea09c3-2f31-44d6-bd42-5a5acdce255a@kernel.org>
-Date: Tue, 1 Dec 2026 11:15:46 +0100
+	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
+	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
+	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
+	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
+	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
+	 t8XmS9MFVLu6A==
+Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
+Date: Tue, 1 Dec 2026 11:24:57 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 13/21] x86/mm: Introduce helper for checking
- direct map 1G page support
-To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>,
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
@@ -79,10 +78,9 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-13-78840b2ec73c@arm.com>
- <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,7 +127,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,22 +147,18 @@ X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 18:05, Dave Hansen wrote:
-> On 11/2/26 03:21, Yeoreum Yun wrote:
->> Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
->> option and base CPU support before looking at the variable.
->>
->> This lets the compiler optimize things better, especially
->> collapse_pud_page() where most of the function can now be optimized
->> out when the PUD level is folded.
-> 
-> BTW... Looking at this, I think I'd be happy to just apply it to
-> tip/x86/mm and merge it by itself. Probably patch 14 too.
-> 
-> Holler if that would be useful to you.
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 
-I'll throw in v3 into -next today and see what falls out. Apparently so far no
-conflicts :)
+I'll throw this into a topic branch today to get this into -next. I think there
+should currently not be any conflicts with stuff in -next.
+
+Let me see ...
+
+I'd appreciate more arch review.
 
 -- 
 Cheers,
