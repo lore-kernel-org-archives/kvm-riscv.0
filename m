@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1D8F606A68A
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 10:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E0B606A320
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 11:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YVeWLp9U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xiyui9/E;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzKrlJds
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,42 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BTiI+NmQP/l7w59IhkxhtrvMJYZzSKhrjUTZGJKnz8A=; b=YVeWLp9UB2skBuC+1N9FAr0Iyt
-	AcQ/CXyXH3taHEJnkjZ3PZc/ZwTtSDZRlvIFYsQPlinPv94d/Bcy5Ub4kFL53ArAq4+wRnoWs2avH
-	qA8esBVuS+hpbGKSUkfEsWpiWRBAr3f3XkxydBpR5suybUNfkKz+nNEHJE1yOceqq9eBEygrT2k7C
-	nhY9y5JKfiv7Td6gPIaIky6Bx/CaGYRA1kV78n4pJrhSAn1M9DoicEuJdv+C030b4ZC84GF/VAVf1
-	ScTq46ob3BT1Ph2ZkGdor10lrWQqg7mXrqcHPvsfq9jLTAZc9v7ZGHatVPJx7AggqEtBOmKfCb3qA
-	LfKlUmQg==;
+	bh=pD1v3239v60q3Q8wRUbPQl0GJfdCWbHwZlJW38BTsuI=; b=xiyui9/EfOFbJvHxuNI5VRb9/Y
+	VzrLXJVJwMzhIr4Nxv14cy5buR4jYPCA4bCRaahhn4RmFBYYAvD/mQyQVftZnyc0Z7herWgJ8B7j1
+	/jmytpKke9ylUyPfSGzmv51kUEEWkBwHBG/WyswYAGIz1P9BsEjbosvqY3m8GBQ6n5itzkEm87JbT
+	dpz6ZoQd2gAIMRdVmzOGh+9CSTjdOrMs0v/yWSXPcC+ksvojJi+rVDEl551OzadHTev4t4hqf4Ntd
+	qgf38HXCvaf+bkHgTgTQmICH7bTT6JdAqV1Tu6CmzQRkMEa2cBYNqHo6hJ8U+Y+F/7xIRcNNRQR5J
+	DN5geu/g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL30-00000007MtH-1nLG;
-	Tue, 01 Dec 2026 10:25:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xYLw2-00000007Xjm-0Oly;
+	Tue, 01 Dec 2026 11:22:14 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYL2y-00000007Mqa-3cxJ;
-	Tue, 01 Dec 2026 10:25:16 +0000
+	id 1xYLvu-00000007Xh2-2rws;
+	Tue, 01 Dec 2026 11:22:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D29186182D;
-	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
-	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CE55961D8C;
+	Tue,  1 Dec 2026 11:22:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17AF01F0089F;
+	Tue,  1 Dec 2026 11:21:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120715;
-	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
+	s=k20260515; t=1796124121;
+	bh=peZWHnL2UZcfK/F8/Cel9fkQeD7rJYEspaFILsI8HxM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
-	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
-	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
-	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
-	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
-	 t8XmS9MFVLu6A==
-Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
-Date: Tue, 1 Dec 2026 11:24:57 +0100
+	b=nzKrlJds18G/x/TKqnTP88fK5DzQNA5bqNvtp5423/6RJAIPUyJBOAGF4kfYasEmF
+	 EKu4h/rJZDnHOqIqvinThkrS+ZnIotjeAcTN2qogOu7DK1kl583fEs+oPURX05Y1rb
+	 n8sXXOqqgBHAO0I14yxe1nBR7clFojvRqLggoN1ksHxmIZqBJwQFjkmViS4+0vyOUQ
+	 Dck2mw88cdmsv31KMD3RRAX32C+1boHfN51+Tj6+4uHoYh0RWdFSIuUs4hHqpINPhK
+	 8PoZ1UC/IZkZfMGqGHyfKQwQa0AZd49wYZd9PYHoCKlfpQrDJ8NeafNDFJz5WvdNJf
+	 b6otzy2M5AWig==
+Message-ID: <1a14468d-5764-419f-9ff6-cf75e5bd74a6@kernel.org>
+Date: Tue, 1 Dec 2026 12:21:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
+Subject: Re: [PATCH v3 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
 To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -78,9 +78,9 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Sohil Mehta <sohil.mehta@intel.com>
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,7 +127,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,17 +148,36 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 11/30/26 18:18, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-I'll throw this into a topic branch today to get this into -next. I think there
-should currently not be any conflicts with stuff in -next.
+We should adjust the title to
 
-Let me see ...
 
-I'd appreciate more arch review.
+mm/pgtable: define (p4d|pud|pmd)_offset_lockless() for folded page tables
+
+> 
+> The default helpers fallback to pud_offset(), passing a pointer to the
+> stack value.
+> 
+> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
+> 
+> With this patch, Drop the arm64 custom variant that did that. As it documents:
+
+s/Drop/drop/
+
+> 
+> 	Note: reusing the original pointer means that it may be
+> 	dereferenced the same (live) page-table entry multiple times.
+> 	This is safe because it is still only loaded once in the
+> 	context of each level and the CPU guarantees same-address
+> 	read-after-read ordering.
+
+That's not the actual comment we had in there ;)
+
+
+All things I can fix up.
 
 -- 
 Cheers,
