@@ -2,99 +2,158 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5129C606A31A
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 03:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47635606A682
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 07:32:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1+d8A+Q;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a55At87i
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M4mKjWiw;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=EcUkXAjD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MthIp78u9PZn/kduBZn3xP3GYzLNEU4FLvUEc/MSQrw=; b=i1+d8A+Q0DKLBjkicFXqyiGn0Q
-	CqOahapEGCRsIv1JKusAsj95VApnjG7YNim/8zeevwZuqp+8UJPzXDk+YP2PcybGoaYixS3ktjDd7
-	NPCedqSKFSaSYlm5GpnEMkOXBgLk8tTI9u6fyLdtGKyLIlYzz9UFY287gScp/tYqw2Uv2BYt7mJP7
-	pC52DC3HQvSenRkkGtFWaj6Z/NAc0nAXdYuvFnCx1Q4HGSTVjeemvfSpCnMGkBgzbMHwfMnLkHkBB
-	cJQmGLsomg4V4PbfSia8ZVhs+UkJG0iGqD/dKYBaKhVUrh6/qp0upHgVLuziAXqQ+J7yixXr/em1M
-	TR8FoJng==;
+	bh=jAfqVVJCWYpKzuNhSzHEQpFB6NS3Y462tVPxxq6zhEI=; b=M4mKjWiw4peax34sUQyNa3SUYH
+	yYYwghNE3cM71d8kCTfeHxXp8SyTYRuQyD/NRINeOc0mYKJzX0NDvDl6WYTtIiSmvsxhGH8JVA9Hr
+	GgOvOp2y2uih4m8bD9KwmxWqHh1KBiJXT0Z1Zbpq1hpM4TTkOKVPXZyWqbYnR/6oYlg9GXgtAxeYK
+	wYOf6kbrZBBQD3Di0zKOTSxOl3PxIj2QxDj5iwLCP4nYkR+IdCVF4sxKtSbEs1bwgt6yPzS4QvEhB
+	23B4JFtaUfE4x6XgD7Wf5QadmJMiae7dXYCuT7jqdTFCrPBpZoBY1FEjJR30j/Ns2c3p63j++ptN/
+	vvU+c6BQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYF21-00000006Up7-4BB7;
-	Tue, 01 Dec 2026 03:59:53 +0000
-Received: from mail-pj2-x06.google.com ([2607:f8b0:4864:39::6])
+	id 1xYIM6-00000006ut0-3Qph;
+	Tue, 01 Dec 2026 07:32:50 +0000
+Received: from mail-koreacentralazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d40f::3] helo=SEYPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYF1y-00000006UoM-1Fjj
-	for kvm-riscv@lists.infradead.org;
-	Tue, 01 Dec 2026 03:59:52 +0000
-Received: by mail-pj2-x06.google.com with SMTP id 98e67ed59e1d1-3b497279bf2so893126a91.1
-        for <kvm-riscv@lists.infradead.org>; Mon, 30 Nov 2026 19:59:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796097589; x=1796702389; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xXreIexpxLl41tC32Yh4UKH8BI4r2PafZ3CmQY1owok=;
-        b=a55At87iybCu2E6AxoVbrp7Ji85EoUQxFDdd3+TitO8uHNYe6cblntkJq5BDb9lDbv
-         vZccA25B+r0SSwwrWVR8erasxfnrwBJt4IPMD77HCfggoQ37JvKFffRH9GPMVdwmyAcN
-         S49V7htWnlcHmePMdSh7E3TZGTEWyVvRmwjreZPO1gSoSQioktgmnEAUEWhTsvS/NXke
-         UAFPpJqiPjyhDcG3ZYwfp9anPGxSA/MSD3jlmXVvkORdgc+B2EWrcnwXQvCq0OG+yHJZ
-         RFhf0t0qkkUwYJ47q1njaefbln1rPdV2FauUA4XJ52YJbxg4QSHd7ybKxOwI5WL7Jr7M
-         8sbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796097589; x=1796702389;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xXreIexpxLl41tC32Yh4UKH8BI4r2PafZ3CmQY1owok=;
-        b=izyXYWm3fMgkyb4rl1JKrkruoSVy8EFUONIJZbPucUpHlXYGhNqFf3vog0eOGrYiTp
-         tlFbrynhfmTRwRM2cU7Bd9JijyhtRCyi9il7e7t7mbhJeZwOROTLumM0tLXXfevwo94K
-         2ze2xac/+IKgLNJArcXSm4UPP+OfSzPkz2oS7nzvRuVfNdyx48ZJfqStvmQQINY7aXcg
-         ymrKNSiQ3jyLmHDHtpZsJw8Fthu0QcPYCEDHtzo5cF1H5Fe8JS8tUg0pWT04wWpmyFxg
-         Use91xm+d/91V1JQfXJ9cNlHEgsOIn8bdu2nkeuh/db/58445H2kWV8DZClnGDfeucnH
-         35Qw==
-X-Forwarded-Encrypted: i=1; AL+hErH+OMEAWKP8O21kWh0o+Yn66d2gjbH5/uaNfWA0SESWoK9qkdriJuF2InOjE/iPbBikUKncd6TQvuc=@lists.infradead.org
-X-Gm-Message-State: APuU4Z8qYd9iPvb2IX9beCh/5Qz0T+rPA75HqmXPN7THL1lnhuXcPpta
-	6XSpwcSU2Jdjz7+TQ/l89w0EIzaGTcnQGiJXttr7vad09yFBhaWyjpKM
-X-Gm-Gg: AZFdTZe36ejywddpfQhTAQxMjrJD5ohiQ1HFXVX5onVgHZC/1wzRnkeIwGwOGoWmEx6
-	EZlNx6AGtezEAqAPA8xpGoDM1ZePm7FuqCTCh5tbBgbV+oqArZpN6FybBMsQhV59UdOTJzPyGIJ
-	RVD8Lt1hZa41L3xLKvlKPKMstZ2YMcAmk1q69sNPkje3HTxiQ55yo9BBsW4ohCNX7jh8MneN2r7
-	akj2fH0OAzHnyodelu+PV3oRHzeV/1F8O8S3yWfRl4tcKJAlQWGHCRWG9jb9B/UrwOc5Z0IhSaQ
-	qlrByickHQoaQ/BAW3+coc4RgF+iK1P3paiULT6qEoCzCj528yL1hL3rlEB31mUp18Nwpg8V0m5
-	lwDjrPvL19XVVcOtJi/Y7/S/N77EMSiM6Ar8KEuVd+1Nft8we6OA7eSvBxv9MWGd2D6TdfveQdm
-	mmbvFk1x1/OkiaDes0YAWyyK3EV3WK7cWTWdgSekNOv67EfyIsk7DyqFfPd0pIv2nyXZGJoucTb
-	oTafKQn2yIf2MNRCb+DQM7tEfpxOSK6xeF51Kxb+U7rnlk2Qt7F3mki+ilE8si6a/8+azoPQLdL
-	cX73nMThOPvk6jgzZ9zmda8fJvttXSY9xmFAhxcKj2wUXrb3ZMXSCHFR1nt1OEu8LBUlydwSLDO
-	f49PvcC7/yX8SbXa2Tu8QEIk7eRug
-X-Received: by 2002:a05:6a21:2c15:b0:3fa:349a:f54c with SMTP id adf61e73a8af0-4014de5db82mr27983379637.30.1796097589072;
-        Mon, 30 Nov 2026 19:59:49 -0800 (PST)
-Received: from zihui.lxd ([137.132.218.138])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285ccf4sm18243323b3a.12.2026.11.30.19.59.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:59:48 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Anup Patel <anup@brainfault.org>
-Cc: Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	Inochi Amaoto <inochiama@gmail.com>,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org
-Subject: [PATCH] RISC-V: KVM: Redirect software-check exceptions without henvcfg.LPE/SSE
-Date: Tue,  1 Dec 2026 03:59:43 +0000
-Message-ID: <20261201035943.3737302-1-youzih27@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xYIM1-00000006urK-1zHy;
+	Tue, 01 Dec 2026 07:32:49 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NNcmZDvug1uyYh1q8N4kYS4Sgvf8Hxme/cbty2KarK+DHyVw0tKFDZnMWAXcAUhmu3uwnhnUV0CT8H47uOUO2yBSqOsUt6YoIcnokVze0lE/vLMABVZK6Tc4bVWY/o8C2NWq5IGLaAjDyO0GOAxYfSfcgmgVvM+Dq51/80JgU/frQVP9A9UDuZXOi6+sGdHUHb6onPqGWUBrv8jylOyGCsfTCTCxKD6oXctpS/l+vBGR4ECTJ7HeeI4NtD/Qm3d2KcGIUGSg1l5bsufuMrAg0S23qA99sSUXpPIFOZz3WIbKBCnA7l11hybnvNUfDVVRMTvv0oAzMZ1+KVJC8JQTkQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kGHTpr2D5Bmq6p2WhuNwwKttLtboT2A89zKddtXOAzU=;
+ b=lRisCgRFG59qPCaPE71ZsbZp7cCKCiLfMpVAgzhTGdrb/rzyqP8RYDXldhkCoTAEleqbcjSdhrOEsvb18ufv89raI2rU7pabhw/GjNcOnq2pu7mB5Mx5PNARu+KcM63meqjWNyq4dvONSbUmDFe6t9HHcpvIhZnxUmyNj6snbKTD/p4wOFrBEAzjGxSvu54cuVc+/TYKGN+VgnM5OZDtCE3RW7Wn7IN2xhf3lTw9kh7DHwLtdfoS5eJOPcrYBTDg9lOZsD4soovT3lvVMDo3jFeHmVZuP817SGiaM8TOvYnDC3fbdRvLVIsh55c0DkuDi9B0gedDuvHiW6znUh/MFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kGHTpr2D5Bmq6p2WhuNwwKttLtboT2A89zKddtXOAzU=;
+ b=EcUkXAjD7E9KbK7EyaaZnF1Q/hCdS4F/6YhxLSeP4F01IpymvsPZgbxXlaJLPqBO/Z955GMqeDlzA2cqvRtXXhiTXFVMI0IpNrfiDigkSwYfJmkHO7pDIgl1/zz0QELn6upkGO2rqEbxfIqCUI+s/IgOd5BTepoWltgIba8Kp1AaMI1Jn6/usjH2QpebsShirQ/8n8IxC7zMmTjr8DE+3NbzC0XH+Bk0HL/ef3duRp1YuSzRJcRB7ladnsha+Y2wgTAHX4okkcmsAsl6RuUaXaBL+00dSA613EVjReHgnoxfQumUzyBLlaJKoDpFzxjyfUVzEvcSAJ6zqYJEey70bw==
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
+ by TY0PR04MB6344.apcprd04.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
+ 07:32:25 +0000
+Received: from TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230]) by TYZPR04MB7491.apcprd04.prod.outlook.com
+ ([fe80::a450:2576:3b21:6230%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 07:32:25 +0000
+Message-ID: <TYZPR04MB74911CBD52D39E3958D88728F34D2@TYZPR04MB7491.apcprd04.prod.outlook.com>
+Date: Tue, 1 Dec 2026 15:32:16 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] RISC-V: KVM: Account G-stage page table memory
+To: Tan Chi <tanchi25@mails.ucas.ac.cn>, anup@brainfault.org
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, tj@kernel.org, hannes@cmpxchg.org,
+ mkoutny@suse.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, yosry@kernel.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ cgroups@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, lkp@intel.com
+References: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+Content-Language: en-US
+From: "Nutty.Liu" <nutty.liu@hotmail.com>
+In-Reply-To: <20261130143609.269283-1-tanchi25@mails.ucas.ac.cn>
+X-ClientProxiedBy: TP0P295CA0026.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::7)
+ To TYZPR04MB7491.apcprd04.prod.outlook.com (2603:1096:405:40::7)
+X-Microsoft-Original-Message-ID: <d17cbefb-f0af-4ab2-aa98-c40807425a95@hotmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: TYZPR04MB7491:EE_|TY0PR04MB6344:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4973209d-e42b-4aee-97a0-0a1259bda04d
+request-id: 705bcf67-4cf1-4deb-6c5e-08df4f7d3df2
+X-MS-Office365-Filtering-Correlation-Id: 705bcf67-4cf1-4deb-6c5e-08df4f7d3df2
+X-Microsoft-Antispam: BCL:0;ARA:14566002|8060799015|22121099003|15080799012|4140399003|24121999003|25010399006|55001999006|39105399006|12121999013|19101099003|23021999003|5072599009|19110799012|22091999003|21061999006|6090799003|11091999009|41001999006|12091999003|1602099012|10035399007|41105399003|40105399003|3412199025|4302099013|440099028;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?TU1XVDNYRDM4ZkZOU2pMLzRhZHphaU56QVpwVElTK25kWTcvclRqVkgzbUY0?=
+ =?utf-8?B?ZElJYURxZ2N0dnN1RExZWjJMSTBMRXYwTVdZUHU1RWdvVk4zV1FHeTBScGJl?=
+ =?utf-8?B?UHZOQVBxSXd5MkdramJpWDNSdDF4S2hRbmoxd3VYWEFKcW55cmlYd2NLN0NU?=
+ =?utf-8?B?cnhoVU04dnBrbW40aGxINmdkaUNjYjVNajJUTlcwTlhRTzRPV1c5TGJLc0RN?=
+ =?utf-8?B?bktBYWN4YlVNeTFpNVNDY3cvc2V4N2RXRU45VVU4U1dWdEVkK1M3bis0YVJN?=
+ =?utf-8?B?TE9DNURIenZEeFN4aEZEbUxwTGM3M1hNRWg3UW9ld2NybkZINTArcTlEVnhm?=
+ =?utf-8?B?MXN3WktMdjZQWEl2VU1XZDRaMUtKeHljc29PcW9va0pQNE15M28vcEVIRzNs?=
+ =?utf-8?B?WVZEM2UvWTFXUk1RYTVvNzJ0VktwVUhNSnJuM2tnY1FVSGE0aEdOV3Y1WTk4?=
+ =?utf-8?B?bWxPRnJOWVhkdXZHa2IwVGdvcHJGNFRyQk1yNWVNU29ibzBLNjduYTdYbG9o?=
+ =?utf-8?B?b0l6bm0vMzRLMWtQY1BTbzNoL0JMMUhueDZoaE9kRVo5aGxxcXR2dGNFT1c3?=
+ =?utf-8?B?cURqbXZ3eUVsaE9JSnNhZHFodVR6VjY0TEJVYVNtdmhHR1JoSmY2MHV5RjVH?=
+ =?utf-8?B?SituT21vejN3WFBSb2hpUWY1UXRPQ0taekpONjBwRXRZY1ZrT0paRlJuU3Ba?=
+ =?utf-8?B?ZDFhUGdGamg2SGErK2lFTjNrMVVLcjR1N0tQWlpsTWxPSVZBSEQ0UzQyU3h0?=
+ =?utf-8?B?dVdhenBIL282L05ka2lJTXp3UFljZG9VOGNwWi9nOVNlTjY3OHpBeGM5d0xh?=
+ =?utf-8?B?RGMrWi9LM08wbVllL3hVd0xUWHJqeEhVanA0a2lrRkJjZG9qTzZZSnlsd2JU?=
+ =?utf-8?B?WkFPWnVXZ3R6OTNRSHJEbzVCVUVSMENLK3lOK1RMTGg3RmZ5RVVncVdocTMx?=
+ =?utf-8?B?RTdvR3VnYWRMQ1dmV0IzUERkVDBCVEIwcjU5OTNXYWc4dC9lZzFvV01HQUhU?=
+ =?utf-8?B?VzVrcVg3VmlMeDAraG9MNUs4a3VlaGhBQ01QZEdTRFIvMEN2a1pSVGFZS2Vk?=
+ =?utf-8?B?MVpjdFFncG1SMUlzaEFiRnhWQ2dXUXEvSHV5dXJXOXZYMDhOYmk3a3graDZU?=
+ =?utf-8?B?ZUNUWHRqTy84U2dqejQ2YjB4a2ZVS1RTL3JBcnpOQzRwRm1IU3RNODNFWXBH?=
+ =?utf-8?B?RVRheUF2WTdRWlNOY20wdTBud0x1YThBcm5nRElDR1k5TUJocVU3ZEx5L3lS?=
+ =?utf-8?B?NzlydEdQalI2N2lEMFRTdWtyMEc1WHNHUHVVS1hlMFcwYkUyUjRPUWI5MEdX?=
+ =?utf-8?B?VlBEOTBIWnM0bVQwMk1NM2FGWWR3djczNlVOV0cremVaWVdKOTdxSTE5Q2hJ?=
+ =?utf-8?B?bktnUm5BSXVFbDRsM2dMajVYWkZiVGcyTUdpRitlV1BBQTFLZk95YTJxbll1?=
+ =?utf-8?B?WXQ1ZEp3QVFBM3crMnZTUWt1WWhiZkRrWWltZndwbzB2MWYwUWlCWXNYRDF4?=
+ =?utf-8?B?bUgvQW5MSUZyNmM5WWdJUm5mQ3JLdkozU3Myd3doOEQvb2xLQmEwNnc1aVB3?=
+ =?utf-8?B?S3VsUURmOWdnQi9HeEo1cm9hNlpQZzNid0FxNmJjcS9xNWU2aGhuSUNIK2Zi?=
+ =?utf-8?B?YnFkamNqV1FvKy9hQkRuSHd1Wmh0SGFQSDhxS0NhMUV6cWRjanlWdEhDU2dE?=
+ =?utf-8?B?SFlubElPREFMV0tWZGpya2xRTERnUmgvd0NZcm1pM04rV2dsTFJVVGpkZEJq?=
+ =?utf-8?Q?ioyiGZQVVOSPay8W/lmXAWuoKGRXh7Dzg7wtJZr?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aHYwYnhsM3ErVk93anhhSXZLUXZxbk0wdnRBZGtzRnNFN0oxbWhCVVF1VXJo?=
+ =?utf-8?B?L3lIT2srK3dVUzdwZVhQbkYxSTlHOXo4YytZL1VEVHhlSUF6dVA1c01RajR3?=
+ =?utf-8?B?c0l6VXV0cDUwc1crdEdwaE5pWUd0SmhXdnI3SG00dDBoRU9DeTZVL2ZST05u?=
+ =?utf-8?B?M0IrVkdZaE5mdnBHWXZKcjhjV2NBdkRuemhBdk80TXgvVmUxYUhqcUhsb3pG?=
+ =?utf-8?B?M0g5R1NEMGMvUTdkcVVWZUtBQlZPN2ZPWFZQNXdmSWdkWXdiVlU2SVBiWk5k?=
+ =?utf-8?B?U3JITlNoZ1VxUjcvMFFCb3hZRnpjM2xaRjFUL3ZwQmI3TThHZmg2c3ZRYkNX?=
+ =?utf-8?B?Y3lXdG91cU9kM09WeElhZmNVYW5LRnNXcGI0SlluVU1ycWtiYUtYUTRmdWZY?=
+ =?utf-8?B?RFpVTGY5WlVRZ0xFS1FITjlSdkpDOGc4TDNneWVDV1l5WE5ZVVd4UUF4c1Fx?=
+ =?utf-8?B?V203SktvWXk5Q0I2Wll5VU8wMUpiWHRoa3Y3SUN3Q1RrRVJwSU9semRSMGpF?=
+ =?utf-8?B?RkZmZDE0V25Cc2M3WjdJVlNyWmpyUnJJYXhtRlJMVFNoeVhzU2w5T3R5cjZV?=
+ =?utf-8?B?MHZSQUxFMkhJYmNjRlhRQTNCL3F4NUQvdkFKMmExRjkyZUhPN1JjanZJYmxu?=
+ =?utf-8?B?TDdBYUtqUGViUFVJcmdaR1M4OG5kQWVRVVRHMFNadHBNTjMweUQ1RkdoRDB2?=
+ =?utf-8?B?Q296R1B2cGNGM25TZktMZ0ZpcytVSFVoS3oydDlSQXlWM2RqUmhzdHBzY0I5?=
+ =?utf-8?B?Q094R1NLZkNyM3BwNWlNTk1vYWUzNWtQV0FHZnBOd0JEUS8wOWp0aVV4ZjBJ?=
+ =?utf-8?B?R21COEplSGtPcjVpMkdlQmFaeEpiaTczSHE4SWJPZTUySkZKK0ZrN2F6Tk5i?=
+ =?utf-8?B?MW9KRFFqZ0RJdkpsS21nU3QyRFVyQUFJNFQ0Q2V6N0htY3ZSTUZKM3FKV1N2?=
+ =?utf-8?B?b1UyU2dpUWp6Q081cWFsOWJWaElwaHhseWNRRUNRUEpvLzhPZWN6dW03SWEw?=
+ =?utf-8?B?VE45RmpUcis3ZkdYRnlSNnh0TTdQejJWcTcwT0NXZktJOGRvV2Y5cmZPWGs5?=
+ =?utf-8?B?WS9yb2gxOUVjaTIxa2l6Z2RrUmxYcGpmSElXU2wrVkhvUTBJUEhRMldDS3FE?=
+ =?utf-8?B?bzUyTlBnNXlXNWdoTGRXTHVZUnpRc0hwekpyaFRPb2xkbFZKeldnQ05jc3px?=
+ =?utf-8?B?aUhqcXJPN0tpMjBKNmtDc04vUlJnYXU5ZEJVcVdaa1hVRURuM2NISDFRcEZp?=
+ =?utf-8?B?S3hUbVBHaEQ1ZWduSXRhc3I3Z3dwZmczUGx3V21WWlFsdFBLZTRlYWRHYVhS?=
+ =?utf-8?B?V1VKZTAxaVNWc0UzczdlZ0RQVHdHQVJOejB5ZmtFeUdZRVp6YjlscGhselpX?=
+ =?utf-8?B?K3YrUTYzRzkxcnIrRW91QWp0SUtSN255Qms2dWpSN2ZXZFZMOThTYlhnV25N?=
+ =?utf-8?B?RG9aWGhWbVpnYmNUVUw5a0padzEwcGlWVmY5aW1YMnZCUm9mQWdCUEI4aEdh?=
+ =?utf-8?B?VlVyU25sVXJkRDd5VnpZTmNjZWlQNHc0TnJkb01FSTl5dVBWayt1L2xGWEFs?=
+ =?utf-8?B?c3UyYXlrSWpmaEpEVUpzZi9RNnJTN3J0L1FtamdDVWVEVjNhZlZORmhsNWNw?=
+ =?utf-8?B?bjNrWnhwTjYrQ3oyV2VGN3piTGE4aitWZStnbXpWNjJsZ3FQU2kvbk1JaW5v?=
+ =?utf-8?B?Uk54UnE0SGNGM2d1ejZkRHpVZ213ck92cmMwYjJwZWRtNFhmUkQwVTN1VU84?=
+ =?utf-8?B?UWxoRTJkYTFpUUp0TXhSTENFOG5ybFI2R1BWcXhEMWZXdURwbmd4Q1hLM1o4?=
+ =?utf-8?B?ZjhjKzBCL3VjY08zVmgwbjVJaW0vOVFESThzNkdrbisyM0dBQ1ErOTcyZ0Vt?=
+ =?utf-8?Q?PC9K3yDcACurM?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-c3e7a.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 705bcf67-4cf1-4deb-6c5e-08df4f7d3df2
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR04MB7491.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:32:25.2106
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR04MB6344
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_195950_341391_BFAF03AB 
-X-CRM114-Status: GOOD (  13.53  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261130_233246_517178_8FF2B3E6 
+X-CRM114-Status: GOOD (  23.86  )
+X-Spam-Score: -1.2 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,101 +163,172 @@ List-Post: <mailto:kvm-riscv@lists.infradead.org>
 List-Help: <mailto:kvm-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
  <mailto:kvm-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FORGED_HOTMAIL_RCVD2,
 	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Landing pads for VU-mode are enabled by the guest's senvcfg.LPE.
-henvcfg.LPE and henvcfg.SSE only cover VS-mode, yet KVM redirects
-software-check exceptions to the guest only when one of them is set.
-When a guest enables landing pads for its processes but not for its
-kernel, which a Linux guest does on a vCPU with Zicfilp but without
-Zicfiss, hedeleg does not delegate the exception, a landing-pad
-violation in any guest process is taken in HS-mode, the
-EXC_SOFTWARE_CHECK case leaves ret at -EFAULT, and KVM_RUN fails. An
-unprivileged process in the guest can thus stop the whole VM.
 
-kvm_riscv_vcpu_trap_redirect() has the same condition on forwarding
-SPELP, so a trap redirected from VU-mode loses the ELP state of such a
-guest.
+On 11/30/2026 10:36 PM, Tan Chi wrote:
+> RISC-V KVM currently does not account G-stage page table memory
+> in NR_SECONDARY_PAGETABLE.
+>
+> Use kvm_account_pgtable_pages() to account for the allocation and
+> freeing of the root and lower-level page tables, including those
+> allocated when splitting huge page mappings.
+>
+> This makes G-stage page table memory usage visible through
+> SecPageTables in /proc/meminfo and sec_pagetables in the cgroup
+> memory.stat interface.
+>
+> Update the documentation accordingly.
+>
+> Tested on a RISC-V KVM host running under QEMU TCG with Sv57x4.
+> The observed G-stage page table memory usage was:
+>
+>    100 empty VMs:                         1600 KiB
+>    8 GiB sparsely mapped with 4 KiB pages: 16448 KiB
+>    256 MiB mapped with 2 MiB pages:          36 KiB
+>    After enabling dirty logging:           548 KiB
+>
+> The accounting in /proc/meminfo, /proc/vmstat and cgroup
+> memory.stat matched the expected values and returned to zero
+> after destroying the VMs.
+>
+> This reimplements the work originally proposed by Yosry Ahmed
+> in 2022, adapted to the current G-stage MMU code.
+>
+> Link: https://lore.kernel.org/r/20220426053904.3684293-6-yosryahmed@google.com
+>
+> Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
 
-Redirect software-check exceptions from the guest unconditionally and
-always forward SPELP. Without Zicfilp, SPELP reads as zero.
-
-Fixes: 864260d71d82 ("RISC-V: KVM: Handle software-check exits for VCPU")
-Signed-off-by: Zihui Guo <youzih27@gmail.com>
----
-Tested in a nested setup: QEMU 11.1.91 (virt, aia=aplic-imsic, cpu max
-with zicfilp=true, zicfiss=false) as the machine, this tree as the L1
-host with KVM, kvmtool, and the same kernel as the guest. Without
-Zicfiss the guest enables landing pads only for its processes. A guest
-process enables them with prctl(PR_SET_CFI) and jumps through a6 to a
-target that is not an lpad.
-
-Before, KVM_RUN fails and kvmtool exits:
-
-  kvm [66]: VCPU exit error -14
-  kvm [66]: SEPC=0x1075c SSTATUS=0x8000000200806620 HSTATUS=0x200201080
-  kvm [66]: SCAUSE=0x12 STVAL=0x2 HTVAL=0x0 HTINST=0x0
-
-After, the guest kernel gets the exception, the process is killed with
-SIGSEGV (si_code SEGV_CPERR), and the VM keeps running.
-
-The SPELP part is not covered by this test. Not tested on hardware; the
-test program is available on request.
-
-Assisted-by: Claude:claude-opus-5-5
-
- arch/riscv/kvm/vcpu_exit.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/arch/riscv/kvm/vcpu_exit.c b/arch/riscv/kvm/vcpu_exit.c
-index cab46eb32e9d..e1c440c7d441 100644
---- a/arch/riscv/kvm/vcpu_exit.c
-+++ b/arch/riscv/kvm/vcpu_exit.c
-@@ -175,12 +175,14 @@ void kvm_riscv_vcpu_trap_redirect(struct kvm_vcpu *vcpu,
- 	/* Clear Guest SSTATUS.SIE bit */
- 	vsstatus &= ~SR_SIE;
- 
--	/* Change Guest SSTATUS.SPELP bit */
--	if (vcpu->arch.cfg.henvcfg & ENVCFG_LPE) {
--		vsstatus &= ~SR_SPELP;
--		vsstatus |= vcpu->arch.guest_context.sstatus & SR_SPELP;
--		vcpu->arch.guest_context.sstatus &= ~SR_SPELP;
--	}
-+	/*
-+	 * Change Guest SSTATUS.SPELP bit. Landing pads for VU-mode are
-+	 * enabled by the guest's senvcfg.LPE, so this cannot depend on
-+	 * henvcfg.LPE. Without Zicfilp, SPELP reads as zero.
-+	 */
-+	vsstatus &= ~SR_SPELP;
-+	vsstatus |= vcpu->arch.guest_context.sstatus & SR_SPELP;
-+	vcpu->arch.guest_context.sstatus &= ~SR_SPELP;
- 
- 	/* Update Guest SSTATUS */
- 	ncsr_write(CSR_VSSTATUS, vsstatus);
-@@ -275,8 +277,7 @@ int kvm_riscv_vcpu_exit(struct kvm_vcpu *vcpu, struct kvm_run *run,
- 		ret = 0;
- 		break;
- 	case EXC_SOFTWARE_CHECK:
--		if (vcpu->arch.cfg.henvcfg & (ENVCFG_LPE | ENVCFG_SSE))
--			ret = vcpu_redirect(vcpu, trap);
-+		ret = vcpu_redirect(vcpu, trap);
- 		break;
- 	default:
- 		break;
-
-base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
--- 
-2.43.0
-
+Thanks,
+Nutty
+> ---
+> Changes in v3:
+> - Rebase on riscv_kvm_queue.
+> - Move page table unaccounting to the RCU callbacks to match
+>    the deferred freeing of G-stage page tables.
+>
+> Changes in v2:
+> - Use the allocation order to calculate the number of root page
+>    table pages, fixing a Clang warning reported by the kernel test
+>    robot.
+>    https://lore.kernel.org/oe-kbuild-all/20261126015340.s7bzBtEB-lkp@intel.com/
+>
+>   Documentation/admin-guide/cgroup-v2.rst | 4 ++--
+>   Documentation/filesystems/proc.rst      | 2 +-
+>   arch/riscv/kvm/gstage.c                 | 7 ++++++-
+>   arch/riscv/kvm/mmu.c                    | 9 ++++++---
+>   4 files changed, 15 insertions(+), 7 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+> index 9e3c67b02ae2..c79d6432ecc3 100644
+> --- a/Documentation/admin-guide/cgroup-v2.rst
+> +++ b/Documentation/admin-guide/cgroup-v2.rst
+> @@ -1591,8 +1591,8 @@ The following nested keys are defined.
+>   
+>   	  sec_pagetables
+>   		Amount of memory allocated for secondary page tables,
+> -		this currently includes KVM mmu allocations on x86
+> -		and arm64 and IOMMU page tables.
+> +		this currently includes KVM mmu allocations on x86,
+> +		arm64 and riscv and IOMMU page tables.
+>   
+>   	  percpu (npn)
+>   		Amount of memory used for storing per-cpu kernel
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index fa7a468e8edf..cd1a74da287c 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -1208,7 +1208,7 @@ PageTables
+>                 Memory consumed by userspace page tables
+>   SecPageTables
+>                 Memory consumed by secondary page tables, this currently includes
+> -              KVM mmu and IOMMU allocations on x86 and arm64.
+> +              KVM mmu and IOMMU allocations on x86, arm64 and riscv.
+>   NFS_Unstable
+>                 Always zero. Previously counted pages which had been written to
+>                 the server, but has not been committed to stable storage.
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index 66e25b6b4743..241f4c19ca18 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -24,7 +24,10 @@ unsigned long kvm_riscv_gstage_max_pgd_levels __ro_after_init = 2;
+>   
+>   static void gstage_free_page_table_rcu(struct rcu_head *head)
+>   {
+> -	put_page(container_of(head, struct page, rcu_head));
+> +	struct page *page = container_of(head, struct page, rcu_head);
+> +
+> +	kvm_account_pgtable_pages(page_to_virt(page), -1);
+> +	put_page(page);
+>   }
+>   
+>   /*
+> @@ -182,6 +185,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
+>   				return -ENOMEM;
+>   			set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>   					      __pgprot(_PAGE_TABLE)));
+> +			kvm_account_pgtable_pages(next_ptep, 1);
+>   		} else {
+>   			next_ptep = (pte_t *)gstage_pte_page_vaddr(pte);
+>   		}
+> @@ -379,6 +383,7 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
+>   
+>   		set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
+>   				__pgprot(_PAGE_TABLE)));
+> +		kvm_account_pgtable_pages(next_ptep, 1);
+>   
+>   		if (flush)
+>   			gstage_tlb_flush(gstage, current_level, addr);
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index dee36dc77c8b..e92d564f9c77 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -802,17 +802,18 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
+>   int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>   {
+>   	struct page *pgd_page;
+> +	int order = get_order(kvm_riscv_gstage_pgd_size);
+>   
+>   	if (kvm->arch.pgd != NULL) {
+>   		kvm_err("kvm_arch already initialized?\n");
+>   		return -EINVAL;
+>   	}
+>   
+> -	pgd_page = alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+> -			       get_order(kvm_riscv_gstage_pgd_size));
+> +	pgd_page = alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+>   	if (!pgd_page)
+>   		return -ENOMEM;
+>   	kvm->arch.pgd = page_to_virt(pgd_page);
+> +	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+>   	kvm->arch.pgd_phys = page_to_phys(pgd_page);
+>   	kvm->arch.pgd_levels = kvm_riscv_gstage_max_pgd_levels;
+>   	kvm->arch.pgd_split_page_cache.gfp_zero = __GFP_ZERO;
+> @@ -823,8 +824,10 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+>   static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
+>   {
+>   	struct page *page = container_of(head, struct page, rcu_head);
+> +	int order = get_order(kvm_riscv_gstage_pgd_size);
+>   
+> -	__free_pages(page, get_order(kvm_riscv_gstage_pgd_size));
+> +	kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
+> +	__free_pages(page, order);
+>   }
+>   
+>   void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+>
+> base-commit: bd68956997dddcc3b1a7dd2fadadf584529027a1
 
 -- 
 kvm-riscv mailing list
