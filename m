@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02244606A685
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 17:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 693DD606A32F
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 17:08:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZUe96B3L;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pHZ9fbtu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0CFv6u1x;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mUIH5lz5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,39 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=X1qiq8t7wrc6uqcGOmO+vUEuWFBVvm/GIpQazzE34oE=; b=ZUe96B3LYrJJL4ZvwXBSUPJUqn
-	DlsWvGMOrT17qowUfbs90OUuST9QwY/XaNthn+LBNoadep22UcM14/rx8icpo5+5lFx0cfy1kYcN3
-	PodYbWgFHhEEnZHJVBOrhuaCGzpKL1qGlMpk+GxtPK6iCOyk9WO0PPTdtxBe77WLCtCUBbWwb+gFL
-	zilV6h3QyYxcgPUPS4+4EGGjE1wklwrMgg53LLFnUCCoNlFmoZkjDLStvQpi06Mfz/s3N1jMkZsJK
-	VrVWmCqV80jwM70PRZZ6+7p0ZGDR64P5EtaPgpA49QhsonCD2fZ+8rqAMRjeDPNw1RPB4Czf75JOf
-	ZvYIO1dw==;
+	bh=fNG+k4QthEbQ5Xr9SDmVrMBaTeZA3aE+islcQbY2km4=; b=0CFv6u1xoLa2W1jj5ZUWlSGcfu
+	41WNOAySwgznMlSywQAkoruUDHPkkWhlROqdqFw4mFVX9eBii4FU2ZFsgbrWd4UuYxFPwjMHXgydM
+	bama9+HDKJctxgoexvj++jtBlJjp3JbxcK1TJpw7gfbT1AzKrT481OPLhQQr1I98O31+qEOfzsDvp
+	xFdrMzYxM7GXh/l7LYxrQu3EjUKhqwK2Oek4xGggIhcg//m3T1+Gy/PMcRS9/Gs2+1oz9O4yOyoAT
+	67DFhYKvOGChp+ABLxTTo+j41faaW7KONbjU61PbAeR1S50mXLs64jNdSDkarNiFqyDjEAHxfwsCP
+	amQ4Q6Uw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRKh-00000008qxB-35It;
-	Tue, 01 Dec 2026 17:07:59 +0000
+	id 1xYRKp-00000008r4D-2Va4;
+	Tue, 01 Dec 2026 17:08:08 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYRKf-00000008quu-2oTM;
-	Tue, 01 Dec 2026 17:07:59 +0000
+	id 1xYRKm-00000008r0R-043j;
+	Tue, 01 Dec 2026 17:08:05 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 862CB1A32;
-	Tue,  1 Dec 2026 09:07:53 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 26D8A1A25;
+	Tue,  1 Dec 2026 09:08:00 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 09AE43F7D8;
-	Tue,  1 Dec 2026 09:07:49 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A20EC3F7D8;
+	Tue,  1 Dec 2026 09:07:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144876; bh=0fBMuwHYaINnYx1+J7sj1BmCiwb3jFJ0cTx39rh2yb8=;
+	t=1796144883; bh=kz4ZXhjUZu9J7WxShRFcv2duyuRCErBDG0WengZMfN4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=pHZ9fbtulFYP09BnensPUWjK+GSOlPOhqm/fLYhRyvtZqk/VTGrWmkmuKVJU0w8e1
-	 74M2NtqU1PcFo+r37GvmY/tbKvQEolR4xvIwWWalYRqNfnTLuWAdVXOZa8FpqadXK3
-	 R5EDGAS14ecHuGOo2I3zoBpScmAqrI5TFsQOjg6A=
+	b=mUIH5lz5tkbV05VWx2jA5v8c9ZhWae0Px/skFZAalSNW7/mkhUcxjmHULTuTQ/exM
+	 pFYRHUJy08JUcFi/hmGJkUZNDei+g1NK6rx7M2gSKpDdC7Dne2Hfk0gkgS8H9+Q4De
+	 Yrh/QnC0yEY0df+cW+zHq4wLMix/19yYf71cMGi4=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:07 +0000
-Subject: [PATCH v4 05/20] LoongArch: mm: define pud_leaf() only when PUD
- exists
+Date: Tue, 01 Dec 2026 17:07:08 +0000
+Subject: [PATCH v4 06/20] MIPS: mm: define pud_leaf() only when PUD exists
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-dummy_ptxp3-v4-5-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-6-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -79,22 +78,22 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=k72D0Ya4a1Y8njty2cEYY3pJSS8gc1HQypTtr+hLqrY=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv68fBRPRz2sNagZJG3fzWXCi6kVZH2tcP3eW
- k1CP5jwYiuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vAAKCRBt1cPRWsUx
- M7XUC/9QSRzL44mqhWsELwi9Xv1AMfqPZKU/SVbDfQxE9661+Fe0eZdcTyuHrEl+NHsDOau7hhY
- qg6YMh6Y4d1rzBjvDxp+8u5/jmjhtLzXN74bXTQkKLC6r6Yb9fLpKCptzDGu8427+A9K7UzxKDp
- fQP5vgf1atisXMLQW9DXDDednbHPAzhzvKGup7S0iBguM6HqpMpNkJXvhfdGdv+DUq62mO5tNmH
- 0OSrACiRhccZp/KHNYyUPmt4vfayq21ravhQUADo3fdZPc0rMv8PUdeiBlaHNazhuiXmvHE8vsv
- yYldLkUIk00OpA7VXWMB6+hd0cqP5B8PaVzMgSNEwhe2R925hHM/ANxZhdFw672qD2X+uwhPegR
- b8K3KZg46Dwgt76SAu2/mOIAnFq24lz/yy0tqHRDr4/IXPSbZ1uwQ6hRtYiPHh4dnI7SvdAmOD/
- SXSFwNzRAEaMFbBLWWiDa8Lxu5fmARRQa3qjvnYOKgZO1P4/8HVpn8KBFUhxtrIyqme7Q=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1103; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=JkzSTe3Wy439uNFBDxLZI0rDydAfYFsUV7B9bYqv4oI=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv68rn2Gv3Lb2XUa3/k74W74kEQK5IXxywmzB
+ y5AhxapiraJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+vAAKCRBt1cPRWsUx
+ M6qzC/9cwOG/6/EGVlsMF5Wf4QMiwqWFqzC1Oo517AbmcOhcFjV6I3YdppwBi2umrhPwsSixIan
+ h5U//fFn+7tiWGzgQZRPXcdRd5y494FjcoS5w0jnfrgrSMOGrazOTdKHgLcuvyMrgyLdUyfvNd4
+ hbJX+L1y4Yk4hLHeFhscFPnu3YkCrUCd9PxM5Xzfn8VMGwAKnt+NXLh96NWo62ZBDGnG0y+k2Iv
+ gJOC7heA8PmSC68SowScggqjY75+xE0v/lrMP3QiL5KJLU57shQzeZ7W3a1s1LzC8J+3atBwILN
+ chB9uaD3jqVRqPngfOwx+rw7jrdee+sqQS71l03yd5IqKjxFwRx0lLmjClGYiE12MvRkuQzYT4D
+ jTp1Bd+MTSf3w7Q7o82SNo1SK2l9Av4TZ0CpO5DYZ0nOIO5ggNo9Imls7pTzkxm9QfNEam7eNXx
+ iapHtUM0j+afV96WFjmafqOSkrK5b1zzgONFPquSEnLlXh3Xy/5Jev65FNZBPlzC1DIMc=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_090757_814689_BECD90A4 
-X-CRM114-Status: UNSURE (   9.59  )
+X-CRM114-CacheID: sfid-20261201_090804_137765_72C0F512 
+X-CRM114-Status: UNSURE (   8.52  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: kvm-riscv@lists.infradead.org
@@ -125,27 +124,28 @@ pud_leaf" part.
 To prepare for fixing that, define pud_leaf() only when
 __PAGETABLE_PMD_FOLDED isn't defined.
 
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- arch/loongarch/include/asm/pgtable.h | 2 ++
+ arch/mips/include/asm/pgtable.h | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/arch/loongarch/include/asm/pgtable.h b/arch/loongarch/include/asm/pgtable.h
-index f876031351319..9a62b87c246de 100644
---- a/arch/loongarch/include/asm/pgtable.h
-+++ b/arch/loongarch/include/asm/pgtable.h
-@@ -631,7 +631,9 @@ static inline long pmd_protnone(pmd_t pmd)
- #endif /* CONFIG_ARCH_HAS_PTE_PROTNONE */
+diff --git a/arch/mips/include/asm/pgtable.h b/arch/mips/include/asm/pgtable.h
+index fa7b935f947ca..151f4d15bd12b 100644
+--- a/arch/mips/include/asm/pgtable.h
++++ b/arch/mips/include/asm/pgtable.h
+@@ -745,8 +745,10 @@ static inline pmd_t pmdp_huge_get_and_clear(struct mm_struct *mm,
  
- #define pmd_leaf(pmd)		((pmd_val(pmd) & _PAGE_HUGE) != 0)
+ #ifdef _PAGE_HUGE
+ #define pmd_leaf(pmd)	((pmd_val(pmd) & _PAGE_HUGE) != 0)
 +#ifndef __PAGETABLE_PMD_FOLDED
- #define pud_leaf(pud)		((pud_val(pud) & _PAGE_HUGE) != 0)
+ #define pud_leaf(pud)	((pud_val(pud) & _PAGE_HUGE) != 0)
+ #endif
 +#endif
  
- /*
-  * We provide our own get_unmapped area to cope with the virtual aliasing
+ #define gup_fast_permitted(start, end)	(!cpu_has_dc_aliases)
+ 
 
 -- 
 2.43.0
