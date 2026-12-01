@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97491606A31A
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 12:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FF7606A331
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 12:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JSpQ0bq0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y06N4BhH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ntAQegZz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Miueg46l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,42 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cku9+b2quARFylnKwy38GhfStvcTocuK5atbgTxj3jo=; b=JSpQ0bq0ww0Km88FunNZLpg6kj
-	M4J8oR3I11r2HjNPc+S2dWc0WaLkeydqUe9qRIKU/jI8B1q6bmgx68Hg2JlS1FU+xzPVT+DqeQjIz
-	UgfGniFnw1mMeSoucp2rEPm0FZi5sbhCsDZ9XOWvoIzAjzrabpOdz22RaDIwckFKXBT0iroSXB2ej
-	ocEteF94fpq+KoX4crGKSO/sZo9JiZh0KiefB9PEDg6WIM+U9wMfapz26tUjbg2HIXskEM8hUqf5v
-	Eyv3ir0gEiugmVfv0hH9Lc7luW565SLcyTwf5EJGNY401oQrlHcaFlk6yfnwU5zWFw78wP8Uar+9U
-	ajvggBsQ==;
+	bh=v0vEYq3f96yjVmLXIFQItmALj0M00rr9CjrjIqvgVgQ=; b=ntAQegZzjc2ImgLqdl/LN6B97N
+	4rTEtYMNH/oTe7Aar9Reey6U6tLaJLzy5Our1FVUfrgCzIaM8lhB2ES+eymqjDtzHnGAyct7jWEX1
+	A5PQzoI1qUXS1RkGInywBUAcc7ZlQZ4w+Th/ON8ncAwpr6rlwDk1TvWNDCo+nLS/vLiUbjcd2qK8b
+	7tJzk0zryuMp+TALBWfHYPB/qTUu31qG0s1liibq5syMI/bZuGj8jsdF6s+Fd+EZ5nlOhRU+Gee/W
+	fmBG1+BXtejbLwPlZi+xsrcCNEOa9jcPFKHWAUgUJx+/TS03YUhzutEbx8QICWXCt4rNMy+F60PLO
+	jGVyVF2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMo4-00000007k6F-0aXY;
-	Tue, 01 Dec 2026 12:18:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xYMoH-00000007kB1-1dRq;
+	Tue, 01 Dec 2026 12:18:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMo1-00000007k5V-0b0n;
-	Tue, 01 Dec 2026 12:17:58 +0000
+	id 1xYMoF-00000007kA5-3ogH;
+	Tue, 01 Dec 2026 12:18:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 904A543BAA;
-	Tue,  1 Dec 2026 12:17:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030E71F00893;
-	Tue,  1 Dec 2026 12:17:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5286440787;
+	Tue,  1 Dec 2026 12:18:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360A21F00893;
+	Tue,  1 Dec 2026 12:17:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796127476;
-	bh=y8AzVCSrGh2vuEYISCUd474CYTH6nSHTbAMDw5Ni7+w=;
+	s=k20260515; t=1796127491;
+	bh=nSZEFS2LgWzoXqf0dmgnyl/rzt/Yo0ess2LbdsBiYnA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Y06N4BhHwH0fpQmpSDL1Kt9SukdlTxdXkUtsqvD/OFV0vKIsRgHWZdfhHkzNJxcLz
-	 B16SHcrglOAcuXkSYj+jTQVKRcEVHVT4igFt/36MepNiBal5FP2gt4iHgm5nPEgZkP
-	 U/AwvIiDtZEoufWcI3YTve3QSmW4nHoeFev+0bceIytvUBm5AQbjZxSJPuyTHmAxRf
-	 D8X4YUVa7nl4VUG2nBeF9L1MfKjYGEllTwfWY11lA5Pp0XKbvsre0jSrJZKo868VGj
-	 3p8lQZyziVbdbp0P1H8hSv7m3yOKgZyLEtnqQ7xfw2LMwjXO9YuUhiBfsHBIyxcVEa
-	 w1GijUumAObsA==
-Message-ID: <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
-Date: Tue, 1 Dec 2026 13:17:35 +0100
+	b=Miueg46ltyqSTPKixW6jb0g1MueYJsgsXuyPpxZQWKSicbq3sdjLbcyQAe+w7clQo
+	 YbuKEF13agOOIkNw2N+5PlbKsz4VV1GF3dvkNqMli6M8PUL2UEToZ/m3ZA+DCsH2Mt
+	 syZTPUev0tR4yyWCnMdNxZ6qte604gpmNh/8S2wHapiK/U3eGWY2Q2nzzRedTr63VF
+	 uGDY1cPvvAiS34VqFbunvbQW0szaUP8CgbmUs1A7Kcb0rjctyr+VGXhWtwiell7j+L
+	 ck0BXqyRyxGRO+Tygsxv/YsQaC+36zjl6i9StsDVCNnBZEtNbSYH78g6QBZM8+3TSF
+	 jywAljUByDY2Q==
+Message-ID: <713213d4-12a6-4866-bd85-18b42443e640@kernel.org>
+Date: Tue, 1 Dec 2026 13:17:54 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page,
- pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
+Subject: Re: [PATCH v3 19/20] mm/pgtable: disallow calling folded
+ set_pgd/set_p4d/set_pud with dummy
 To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -80,7 +80,7 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
  linux-openrisc@vger.kernel.org
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-19-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,7 +127,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-19-456081a8ed0e@arm.com>
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,39 +151,94 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 11/30/26 18:18, Yeoreum Yun wrote:
 > From: "David Hildenbrand (Arm)" <david@kernel.org>
 > 
-> These helpers silently fallback to the folded helpers. With e.g., pdgp_get()
-> returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
-> differently than pgd_page_vaddr(*pgdp).
+> pXdp_get() could return a dummy value for a page-table level folded at
+> compile time. Passing this value to set_pXd() could cause unexpected
+> behavior.
 > 
-> Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
-> dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable.
-> This will catch most abuse of dummy pXdp value at compile time --
-> so far there were none, and it better stay that way.
+> Prevent this at compile time by ensuring that all calls to
+> set_pgd()/set_p4d()/set_pud() are compiled out for folded page-table
+> levels. Make the compiler complain if these helpers are called with
+> dummy values.
+> 
+> Since there are places where set_pXd() is called even when
+> the corresponding page-table level is folded at compile time,
+> drop the incorrect comments for set_pXd().
 > 
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 > Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 > ---
->  include/asm-generic/pgtable-nop4d.h | 8 ++++++--
->  include/asm-generic/pgtable-nopmd.h | 8 ++++++--
->  include/asm-generic/pgtable-nopud.h | 8 ++++++--
->  3 files changed, 18 insertions(+), 6 deletions(-)
+>  include/asm-generic/pgtable-nop4d.h | 11 ++++++-----
+>  include/asm-generic/pgtable-nopmd.h | 10 +++++-----
+>  include/asm-generic/pgtable-nopud.h | 12 +++++++-----
+>  3 files changed, 18 insertions(+), 15 deletions(-)
 > 
 > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> index 2d86325235da5..d2dccf7542da5 100644
+> index d2dccf7542da5..12b01768134b5 100644
 > --- a/include/asm-generic/pgtable-nop4d.h
 > +++ b/include/asm-generic/pgtable-nop4d.h
-> @@ -70,8 +70,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
->  #define p4d_val(x)				(pgd_val((x).pgd))
->  #define __p4d(x)				((p4d_t) { __pgd(x) })
+> @@ -28,11 +28,12 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
 >  
-> -#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
-> -#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
-> +#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
-> +#define pgd_page_vaddr(pgd)						\
-> +({ 									\
+>  #define pgd_populate(mm, pgd, p4d)		do { } while (0)
+>  #define pgd_populate_safe(mm, pgd, p4d)		do { } while (0)
+> -/*
+> - * (p4ds are folded into pgds so this doesn't get actually called,
+> - * but the define is needed for a generic inline function.)
+> - */
+> -#define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+> +
+> +#define set_pgd(pgdptr, pgdval)						\
+> +({									\
+> +	pgd_check_dummy(pgdval);					\
+> +	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval });			\
+> +})
+>  
+>  static __always_inline pgd_t pgdp_get(pgd_t *pgdp)
+>  {
+> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> index 2afbf2d8659dc..11b04c1071295 100644
+> --- a/include/asm-generic/pgtable-nopmd.h
+> +++ b/include/asm-generic/pgtable-nopmd.h
+> @@ -37,11 +37,11 @@ static inline void pud_clear(pud_t *pud)	{ }
+>  
+>  #define pud_populate(mm, pmd, pte)		do { } while (0)
+>  
+> -/*
+> - * (pmds are folded into puds so this doesn't get actually called,
+> - * but the define is needed for a generic inline function.)
+> - */
+> -#define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
+> +#define set_pud(pudptr, pudval)						\
+> +({									\
+> +	pud_check_dummy(pudval);					\
+> +	set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval });			\
+> +})
+>  
+>  static __always_inline pud_t pudp_get(pud_t *pudp)
+>  {
+> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> index 3264673c0c386..5ee8f1852cd8c 100644
+> --- a/include/asm-generic/pgtable-nopud.h
+> +++ b/include/asm-generic/pgtable-nopud.h
+> @@ -35,11 +35,13 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
+>  
+>  #define p4d_populate(mm, p4d, pud)		do { } while (0)
+>  #define p4d_populate_safe(mm, p4d, pud)		do { } while (0)
+> -/*
+> - * (puds are folded into p4ds so this doesn't get actually called,
+> - * but the define is needed for a generic inline function.)
+> - */
+> -#define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
+> +
+> +#define set_p4d(p4dptr, p4dval)						\
+> +({									\
+> +	p4d_check_dummy(p4dval);					\
+> +	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval });			\
+> +})
+> +
+>  
 
-I think we have spaces before tabs here.
+Extra empty line that can be dropped.
 
 -- 
 Cheers,
