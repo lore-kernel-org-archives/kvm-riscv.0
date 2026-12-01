@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5B6606A683
-	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 12:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97491606A31A
+	for <kvm-riscv@archiver.kernel.org>; Tue,  1 Dec 2026 12:18:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aEbThhKu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tx17+zVm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JSpQ0bq0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y06N4BhH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,42 +14,42 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=31bOej9w9FERO4EaWRvXNi8Rpb/ltFdW1JoX0xGmpPc=; b=aEbThhKujovw2ztyGLxyZPCi/e
-	5XJ1xzjhFE1w5TTSwRvzICVoKyZ3iFZqA20nKY21jreWfqz7evuwY/+/exlImLN1GUxuBbC44fMzS
-	6hfDkGdg5dViUX7WOdHftQaO+tNlraO1Mfc1+BbsfofyLZ0y++846WouSLl6OeKsrVpIOZpHI5o+V
-	3xtFx9BoAMtGDb8URhckOQry75UO6om5788KQDiEehXE1iwEO4LL4rJh2rAN4ISEKvz/AjvvY7WeU
-	sVFAXAxC93x7xEpyBNECI8BhafyugfsLiq09faMrNSmvtz4Y3p2ildztkGljmBAbmOHA2ls7tLwFl
-	FPQL6EZg==;
+	bh=cku9+b2quARFylnKwy38GhfStvcTocuK5atbgTxj3jo=; b=JSpQ0bq0ww0Km88FunNZLpg6kj
+	M4J8oR3I11r2HjNPc+S2dWc0WaLkeydqUe9qRIKU/jI8B1q6bmgx68Hg2JlS1FU+xzPVT+DqeQjIz
+	UgfGniFnw1mMeSoucp2rEPm0FZi5sbhCsDZ9XOWvoIzAjzrabpOdz22RaDIwckFKXBT0iroSXB2ej
+	ocEteF94fpq+KoX4crGKSO/sZo9JiZh0KiefB9PEDg6WIM+U9wMfapz26tUjbg2HIXskEM8hUqf5v
+	Eyv3ir0gEiugmVfv0hH9Lc7luW565SLcyTwf5EJGNY401oQrlHcaFlk6yfnwU5zWFw78wP8Uar+9U
+	ajvggBsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMd1-00000007i76-111x;
-	Tue, 01 Dec 2026 12:06:39 +0000
+	id 1xYMo4-00000007k6F-0aXY;
+	Tue, 01 Dec 2026 12:18:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMcy-00000007i61-146m;
-	Tue, 01 Dec 2026 12:06:32 +0000
+	id 1xYMo1-00000007k5V-0b0n;
+	Tue, 01 Dec 2026 12:17:58 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ECD6345368;
-	Tue,  1 Dec 2026 12:06:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255F71F00899;
-	Tue,  1 Dec 2026 12:06:20 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 904A543BAA;
+	Tue,  1 Dec 2026 12:17:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 030E71F00893;
+	Tue,  1 Dec 2026 12:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126791;
-	bh=w7EZqfvOIybuJHoQzE+wUhag/yOuKlU8FaNhmE/dxuU=;
+	s=k20260515; t=1796127476;
+	bh=y8AzVCSrGh2vuEYISCUd474CYTH6nSHTbAMDw5Ni7+w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Tx17+zVmT12VmZQzAz2qYGJerX2Q/IsjWzKxZ+dkfHt/LHh/Pq7a7CnZ+dfz6NS9f
-	 KEDjxuLEixLMpMmhRXiFiJTizt+1HePQxDu5bby5qnfk+4ngbck94Zgd1k1ABtnn/Z
-	 qAYG3EGoksqEplwB3K93WS7Cx70qdpoimTWCb+gZdIBVyUY7ULAL+gqRSnkVlsS5jA
-	 ArVzdC2H422h1fX53LQI8Umh78erbwYGzLReJUE0WDhERFLIRy44ZNo4Jm0tM7TIwJ
-	 KpnV3IhDmbinPrIZSA0V40oZcPGeKSoGtePS9/WJ7qqXYUOA+ZOklnKof9q8jbhiwk
-	 7UKHMmd51Y2kQ==
-Message-ID: <ba298ae0-6c91-492a-a230-6d1e127df419@kernel.org>
-Date: Tue, 1 Dec 2026 13:06:18 +0100
+	b=Y06N4BhHwH0fpQmpSDL1Kt9SukdlTxdXkUtsqvD/OFV0vKIsRgHWZdfhHkzNJxcLz
+	 B16SHcrglOAcuXkSYj+jTQVKRcEVHVT4igFt/36MepNiBal5FP2gt4iHgm5nPEgZkP
+	 U/AwvIiDtZEoufWcI3YTve3QSmW4nHoeFev+0bceIytvUBm5AQbjZxSJPuyTHmAxRf
+	 D8X4YUVa7nl4VUG2nBeF9L1MfKjYGEllTwfWY11lA5Pp0XKbvsre0jSrJZKo868VGj
+	 3p8lQZyziVbdbp0P1H8hSv7m3yOKgZyLEtnqQ7xfw2LMwjXO9YuUhiBfsHBIyxcVEa
+	 w1GijUumAObsA==
+Message-ID: <5dc1169e-3d0f-4178-9934-7d6e4fbf6e2d@kernel.org>
+Date: Tue, 1 Dec 2026 13:17:35 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 16/20] mm/pgtable: optimize pmdp_get() and friends for
- folded pagetable levels
+Subject: Re: [PATCH v3 18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page,
+ pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
 To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
  Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
@@ -80,7 +80,7 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
  linux-openrisc@vger.kernel.org
 References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
- <20261130-dummy_ptxp3-v3-16-456081a8ed0e@arm.com>
+ <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,7 +127,7 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261130-dummy_ptxp3-v3-16-456081a8ed0e@arm.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-18-456081a8ed0e@arm.com>
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,98 +151,39 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 11/30/26 18:18, Yeoreum Yun wrote:
 > From: "David Hildenbrand (Arm)" <david@kernel.org>
 > 
-> Using pmdp_get() and friends in common code on a kernel config with
-> folded page tables is suboptimal: they default to a READ_ONCE(), forcing
-> the compiler to actually read that value even though it will not actually
-> be used afterwards.
+> These helpers silently fallback to the folded helpers. With e.g., pdgp_get()
+> returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
+> differently than pgd_page_vaddr(*pgdp).
 > 
-> This was recently reported by Christophe Leroy [1] and block conversion
-> of more common code to pmdp_get() and friends.
-> 
-> (using pgdp_get() as one example)
-> 
-> Most of the code ignores the result from pgdp_get() on configs with
-> folded page tables entirely, as it's hardcoded:
-> 
->         pgd_present()==1 && pgd_leaf()==false
-> 
-> Common code will just treat it as a "this is a page table" and call
-> p4d_offset() or p4d_offset_lockless() for the next lower level, where
-> the obtained pgdp_get() result is ignored entirely.
-> 
-> So, return a dummy value and avoid any memory reads.
-> 
-> There is a catch, though:
-> 
-> 1) If code calls pgd_val() and somehow relies on the data, it would now
->    see dummy values. The code really must be aware of folded page table
->    levels. Fortunately, code usually ignores pgd_val() completely for
->    page tables (with ptdump being one exception when calculating
->    effective permissions). it's checked + fixed the x86 ptdump mechanism.
-> 
-> 2) If code passes the pgd_t to a function that would work on the result,
->    it would now see dummy values. The only concern is really passing
->    the pgd_t on the stack as a pointer to p4d_offset(). Most code that
->    would do that, should actually use p4d_offset_lockless(), which
->    handles this properly. it's checked + fixed problematic instances.
-> 
-> 3) Calling set_pgd() / pgd_page() / pgd_page_vaddr() with a pgd_t obtained through
->    pgdp_get(). There was once such case in riscv code with set_pgd(), which
->    is fixed.
-> 
-> As an example, this is the generated code for perf_get_page_size() with
-> PGTABLE_LEVELS=3 on arm64:
-> 
-> Before:
-> 00000000000052a0 <perf_get_page_size>:
->     ...
->     52dc: d53b4234      mrs     x20, DAIF
->     52e0: d50343df      msr     DAIFSet, #0x3
->     ...
->     52fc: d35e9a69      ubfx    x9, x19, #30, #9        /* pud_offset_lockless() */
->     5300: f9403508      ldr     x8, [x8, #0x68]
->     5304: f869790a      ldr     x10, [x8, x9, lsl #3]   /* pudp_get() */
->     5308: f90007ea      str     x10, [sp, #0x8]
->     530c: f8697908      ldr     x8, [x8, x9, lsl #3]    /* pudp_get() */
->     ...
->     5360: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
->     5364: 92746908      and     x8, x8, #0x7ffffff000
->     5368: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
->     ...
->     5394: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
-> 
-> After:
-> 0000000000052a0 <perf_get_page_size>:
->     ...
->     52dc: d53b4234      mrs     x20, DAIF
->     52e0: d50343df      msr     DAIFSet, #0x3
->     ...                                                 /* no pud_offset_lockless() and pudp_get() */
->     5318: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
->     531c: 92746908      and     x8, x8, #0x7ffffff000
->     5320: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
->     ...
->     5334: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
-> 
-> [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+> Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
+> dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable.
+> This will catch most abuse of dummy pXdp value at compile time --
+> so far there were none, and it better stay that way.
 > 
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 > ---
->  include/asm-generic/pgtable-nop4d.h | 8 ++++++++
->  include/asm-generic/pgtable-nopmd.h | 8 ++++++++
->  include/asm-generic/pgtable-nopud.h | 8 ++++++++
->  3 files changed, 24 insertions(+)
+>  include/asm-generic/pgtable-nop4d.h | 8 ++++++--
+>  include/asm-generic/pgtable-nopmd.h | 8 ++++++--
+>  include/asm-generic/pgtable-nopud.h | 8 ++++++--
+>  3 files changed, 18 insertions(+), 6 deletions(-)
 > 
 > diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-> index 019c3f074b771..acd62ee233536 100644
+> index 2d86325235da5..d2dccf7542da5 100644
 > --- a/include/asm-generic/pgtable-nop4d.h
 > +++ b/include/asm-generic/pgtable-nop4d.h
-> @@ -34,6 +34,14 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
->   */
->  #define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
+> @@ -70,8 +70,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+>  #define p4d_val(x)				(pgd_val((x).pgd))
+>  #define __p4d(x)				((p4d_t) { __pgd(x) })
 >  
-> +static inline pgd_t pgdp_get(pgd_t *pgdp)
+> -#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
+> -#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
+> +#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
+> +#define pgd_page_vaddr(pgd)						\
+> +({ 									\
 
-I think we should pass const pointers now for all 3 variants.
+I think we have spaces before tabs here.
 
 -- 
 Cheers,
