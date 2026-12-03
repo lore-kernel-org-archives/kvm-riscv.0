@@ -2,70 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC1E606A322
-	for <kvm-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 05:15:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D653606A322
+	for <kvm-riscv@archiver.kernel.org>; Thu,  3 Dec 2026 07:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EbS9hlr+;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ogB35Im0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EqFW2RiH;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=feEI1KqF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n0UvnM53PJsnW6do3Xoy7ivDuhQ4Zu6gfev5ESaLse8=; b=EbS9hlr++k9IhhUpmoV2qTrKXs
-	5CrHxXtP5tZucUiDXPXIyuO4Nm1+MYKgxMHWr2Wse8jg2CKdTgOCIOBwOTE956EWlA1Jxl1OEwrm4
-	CLP9YzHz6HYRe8OpqzJraRLKYhec31aEjSI3INXJdR0BYp10ev1XWxhStw4OFichgzVEPsI05lHDu
-	RaGBwUOhz/u7bzyOTUsr66CRrOiWXNS92XZoX74z1WIg8kgpgRy9qngCqZPTmGE3FgQ4tsluw9lR8
-	wx/K625KqsMxSvpHZAbzcQ/cLFYTc0hGBCXxH+ogJdLQk62/qHrOic7jhoQeH2rRweKkxz9lteVwX
-	u3vYOJkQ==;
+	bh=WtgJbIxZGMKMGHHsWFxSIWf9bfdDXCBzDofpZabey3Y=; b=EqFW2RiHWXfgkCXRul86syijFX
+	cfNTTr91oBLf022QXEqBgD60bRneYrK/ozFnL+j/Bp0F/ThslhnTwOQvugt2H6Qm0rTSHr32QSAyT
+	X4PpIDLWGbg+H3sffoSPOoZlOkSL+PdXSufcZ5cqJYnBvJsBCJsx0idop8oSB7OgAMut2oW+lxQbc
+	cepkJJqC9wZZXYJZF2zAFyuChl+EjbPPwznKlKZAUvCNdao72Ql47c4XGuddFfUZ8+R3hQJHwCNLD
+	0uYoz1QO6XWL1DUEOzTmO2ocCRsOHmuJxI4VtuYvi8RS9czyTVPyXHKEVwrACjYKjOGz+kuRZl+XF
+	TS4vasoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzAI-0000000DZgG-0zxJ;
-	Thu, 03 Dec 2026 05:15:30 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xZ1MU-0000000DlI7-14an;
+	Thu, 03 Dec 2026 07:36:14 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYzAD-0000000DZes-1UeB;
-	Thu, 03 Dec 2026 05:15:28 +0000
+	id 1xZ1MO-0000000DlHC-3XSU;
+	Thu, 03 Dec 2026 07:36:11 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=z5
-	9wezozM2UT7/nwNIFCsGfBJ3gHV5GLWM3CKeVySv8=; b=ogB35Im0xNGxwJ00BA
-	Jgs5Hz+rKo6QGFW7B5MFp5SNlGnMRdXoN68kve+wnzagwsrcbh3wyntEweQXBwjB
-	lIYjiS8WhZZuxYRIzxpPsBufVsD8axHCrIfNUIMBdSrz303XD4bkDdWBpZbem7SH
-	+2Lr10ShWgPhPaAMm3iz+Am5w=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=GQ
+	qvcIeL8vQbca2GqCSkgXaf2vI1NL8c/dJN65EsD2w=; b=feEI1KqFJK6hrRi6ik
+	eA18CTV0KlgtaVDw2MnjBH1J6IUfl9OV2NYlDvGTG5d+LSxGzU2/ady+FU7RvcCX
+	JlSsOo5dAyL4D7WCIWA0mxicuub+PlFyoj2I0EcGVtw7YjxZ5sRQUkww2BbjpsDH
+	RTjGWMD1sXm5eYYADNdiOYIfY=
 Received: from ubuntu (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3X82i+hBrhcoZMA--.19307S2;
-	Thu, 03 Dec 2026 13:14:29 +0800 (CST)
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3P26mGxFrIyIxLQ--.27014S2;
+	Thu, 03 Dec 2026 15:35:13 +0800 (CST)
 From: Can Qi <qican5708@163.com>
-To: anup@brainfault.org
-Cc: atish.patra@linux.dev,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Can Qi <qican5708@163.com>
-Subject: [PATCH v5] KVM: riscv: Allow rescheduling during G-stage unmap and teardown
-Date: Thu,  3 Dec 2026 13:14:06 +0800
-Message-ID: <20261203051406.245031-1-qican5708@163.com>
+To: kvm-riscv@lists.infradead.org
+Cc: Can Qi <qican5708@163.com>,
+	Quan Zhou <zhouquan@iscas.ac.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	kvm@vger.kernel.org (open list:KERNEL VIRTUAL MACHINE FOR RISC-V (KVM/riscv)),
+	linux-riscv@lists.infradead.org (open list:KERNEL VIRTUAL MACHINE FOR RISC-V (KVM/riscv)),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH v6] KVM: riscv: Allow rescheduling during G-stage unmap and teardown
+Date: Thu,  3 Dec 2026 15:35:00 +0800
+Message-ID: <20261203073501.17161-1-qican5708@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAAhSdy1mzSu+zY5ZgQTCopUbFcuXhdZuMqVd1Ao7UkW_Xsv7MA@mail.gmail.com>
-References: <CAAhSdy1mzSu+zY5ZgQTCopUbFcuXhdZuMqVd1Ao7UkW_Xsv7MA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: _____wD3X82i+hBrhcoZMA--.19307S2
-X-Coremail-Antispam: 1Uf129KBjvAXoW3Cr18JF4kKw1DJF1fWry3urg_yoW8GryUZo
-	W0qr4ruF409340kryjyw1xKFyjqayvkrZrWr15XFZIgFy2q34UZrWUK398Ga47Wr1j9Fyf
-	ZFWfXrW7JF18G3Z3n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRIdgAUUUUU
-X-CM-SenderInfo: ptlft0avxqmqqrwthudrp/xtbCzRfKiGsQ+reeXgAA3u
+X-CM-TRANSID: _____wD3P26mGxFrIyIxLQ--.27014S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3Cr1UAF4xXF43ZF45JF1kKrg_yoW8JF1xWo
+	W0qr4ruF409ry0kryUAw1xtFyjqayv9rZrWr15XFWagFy2q34UurWUK398Ka47Wr1UuFyf
+	ZFWSqrW7WF18G3Wfn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RPWrXUUUUU
+X-CM-SenderInfo: ptlft0avxqmqqrwthudrp/xtbCzhISz2sRG7IRGgAA3Z
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_211525_942316_9D6FF827 
-X-CRM114-Status: GOOD (  23.35  )
+X-CRM114-CacheID: sfid-20261202_233609_359687_A8415A02 
+X-CRM114-Status: GOOD (  21.69  )
 X-Spam-Score: -1.8 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,11 +78,11 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -106,12 +105,17 @@ Recursively clear the old tree outside mmu_lock and check for
 rescheduling as page tables are removed. Keep RCU-delayed freeing for
 the root and its descendants so lockless aging walkers can finish.
 
-Earlier revisions were co-developed with Quan Zhou. Codex assisted
-with implementation and QEMU validation. Sashiko identified the
-redundant final range flush during review.
+Codex assisted with implementation and QEMU validation. Sashiko
+identified the redundant final range flush during review.
 
-Link: https://lore.kernel.org/r/20251113052452.975081-4-rananta@google.com
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Can Qi <qican5708@163.com>
 ---
+
+Changes in v6
+
+- Add the co-developer credit and sign-off trailers.
 
 Changes in v5
 
@@ -121,25 +125,6 @@ Changes in v5
   invalidations until a possible lock drop or the end of the walk.
 - Detach the G-stage root before the recursive VM teardown and allow
   rescheduling while reclaiming the old page tables.
-
-Testing
-
-- Built RV64 Image and RV32 KVM objects.
-- On QEMU 10.0.0 TCG with two CPUs, guest_print_test,
-  memslot_modification_stress_test, dirty_log_test, pre_fault_memory_test
-  and mmu_stress_test -c 2 -m 2 -s 1 passed on the base and with the patch.
-- Trace confirmed that both memslot and notifier unmaps issued pending
-  invalidations before dropping mmu_lock. In seven contended 1 GiB
-  memslot removals per kernel, median wakeup latency fell from
-  18.55 ms to 52 us with removal time around 20 ms on both kernels.
-- Abrupt VMM exit with 16 GiB of dense 4 KiB G-stage mappings over
-  repeated 1 GiB backing reduced the longest uninterrupted interval
-  within the recursive walk from 132.86-134.05 ms to 1.06-1.09 ms in
-  two paired TCG runs. Each run reclaimed 8210 descendant tables and
-  one PGD.
-- In 16 runs racing owner mm exit against close of the final VM fd,
-  both teardown entries ran and only one walked and reclaimed the tree.
-  Two 128 MiB exit tests also passed with lockdep enabled.
 
 v4: https://lore.kernel.org/r/20261130102644.928941-1-qican5708@163.com
 
