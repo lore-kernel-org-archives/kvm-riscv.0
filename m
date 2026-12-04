@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A68606A33B
-	for <kvm-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:27:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7269A606A32C
+	for <kvm-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IdyMc1K3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MXzQb45C
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y84u60ml;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dfPXHKdR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gDu/aOxq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +15,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RmjsTxgkaRTnTBLf/GvSTSkh5XjrQfvJur0TinektvI=; b=IdyMc1K3PCQrtGl2fvBo2bUTWF
-	euGnaKWHeRZkQHS644mmYH0sMYV77VVYI4GjzdK6TsY4nVjvp/A2YjH1iFf7uuL9mp2/dbDFKeZrc
-	hM4fCwN2QDz9+W6rXBBkFv6TMThBR6WwH05T/xvVUFwEtzcUroKr7ApVthXM7Esj1GBnYBzQHcCJX
-	Yx3Md32g+DpDW6NXQeyLsy2aKpQMoyTceYaCLlXSqODHp8Ne7eVVsJoanYEldhj0DdSxt61CP/ppL
-	oQQjrltVwIpaO9CIR2122qMYTTkddBEsFVX1tzcFSBiH+k57+SkBGTuvti9KrWN3e5Fj6wpIx4P7S
-	t9FjVRWQ==;
+	bh=680qP2we0+iPa2Fcwqj1hb6zSFcil5bhN0cQUybewQ0=; b=Y84u60mlP42Fa9Q1P5xqsxrZGO
+	gNrXpBDUAPr5CoVR4QizzbZ6/3q/Au08/z8YS42yzLChWDBU43d+30PdbEfMjFaaQHdQv6Rftlopz
+	fbWBUqexnM/7lcF8zW7Dc1amD6kbGGy1HNl3dLlfrpGcDwhrLpVdL+W2oMDJXKxSWYqwGUEpGAfPe
+	s4W1veYZ/KL/GwtsfpLHKnAPSrlI0Yd+SXNHvDami2X4HJCO/bHfdWaHRMwGgesQoB1nzEwguJQCP
+	ZhhTYlWECIHogiD2gDe+jHgpYESX+yGHvsGvAnkYOdXvbVbb32OV33WqolyFIEWAxPWcEXe9wVm0c
+	Wo73F9dg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTK5-00000000ONF-08it;
-	Fri, 04 Dec 2026 13:27:37 +0000
-Received: from mail-pj2-x00.google.com ([2607:f8b0:4864:39::])
+	id 1xZTKY-00000000Obr-4BUA;
+	Fri, 04 Dec 2026 13:28:07 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTK1-00000000OK1-1xb2
+	id 1xZTKQ-00000000OVf-036Q
+	for kvm-riscv@bombadil.infradead.org;
+	Fri, 04 Dec 2026 13:28:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=; b=dfPXHKdRlDliTyEF1Vpf/znd83
+	/A7RolfB5qbZ7w0UtvI++0armBlGcXtnG5RV+sK8SkacFoWUTkxl1l96aB7bFJcYW5naLfcw0r0F9
+	90HIp+d7zUNSCIEoIJ/c9dg5k4shTNcsRAOFn0DOjxli1jSYwWZNKVn39BA8igh/SzKU+/vP5zMsS
+	Di8NDPV35jn/0Uqpb64fnAMxQJp0evwtzZki5y3+zA6S0WbEdOSknbhQbCInkGmH9tDHJumofC5mO
+	hbpUaeXiSbQ5dYs041q1sbE6g7STSHUpD/NMPM1lhGZtGMWDucN78w4eZuc1f2IubN2dbo8+Aaa9I
+	RyomZw1A==;
+Received: from mail-pj2-x00.google.com ([2607:f8b0:4864:39::])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZTKN-0000000ERIe-1SHt
 	for kvm-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 13:27:36 +0000
-Received: by mail-pj2-x00.google.com with SMTP id 98e67ed59e1d1-3b41c8d9767so401508a91.1
-        for <kvm-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:33 -0800 (PST)
+	Fri, 04 Dec 2026 13:27:56 +0000
+Received: by mail-pj2-x00.google.com with SMTP id 98e67ed59e1d1-3b41c8d9767so401625a91.1
+        for <kvm-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390852; x=1796995652; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796390873; x=1796995673; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ThgcogoUie5TwNZa/dvXJP0+V2Z3PNHKmbdUKdg3Xxg=;
-        b=MXzQb45CVOJs7exPwTYgfYhgQLKksYAW7Wlb1WhJBxIkthLEy30rIWN3GxvY2dzr56
-         wZ5r+KCbKdoY8mwDwzGk788ajdJ++VP96vGIlr8QKuNGgVP+aTtx4tiF0HQPP8y9P1KF
-         v1f5hqCw9CSjm/uZQe+5qNDaozjRFBWACL7DrAQjx8uGUWlVaqDJJ92sa0NizcHz1CWG
-         +LZ/M07tL8lMm2i3r4vAdipmR7VOOAkdplEg9EOMO/0dCvdE7vpHAZ+sAabWx5jD1zgy
-         ltnFNmtcSncVyFVqXuHh3DftBtq8ejSW0WuSXTdds/8eDk5rlemkqedzlC+fD+G1lXN1
-         8Dug==
+        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
+        b=gDu/aOxqIkUvCB88CoMpAp6m+3xaFBOfnz6LaENnOfls2bAEej+EhjVILBwBBbO0kq
+         2RIugVFrqIHNttEQrLPZTn0tu2tG/xWm0F53UeiGYRyp0C3YJAhNiemmSzhOCMI5s69/
+         vFGUH4KCH8SZ6UhRnqMyB+nxRO/i0XNs+wYWM4jtp/oQPgA54LQZH73ZHF+1too35P8C
+         VBbBpXpwPfQzvN4c9HlVAif67zadIXlNCkT7QK1mxnDoyYAF+WXdmXlENMQSW/z/mXcb
+         2voJSjIL0/8M3q3LQE56T9Zs78gVKyXJ3XFCsMH58JJnGMTR6QVpSItnnrUAuK3INm/N
+         Kz3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390852; x=1796995652;
+        d=1e100.net; s=20260707; t=1796390873; x=1796995673;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ThgcogoUie5TwNZa/dvXJP0+V2Z3PNHKmbdUKdg3Xxg=;
-        b=umKnUxLD9kIJ0qKaYL6h5b9Yl4bFYukYXW1+n2ZXBQf1OCNXHJ38fHJ9tg6XHkfXAV
-         +POrAqNu80jgbKOFtkhNVOS+V7EOvRBdbem66v7Ec7q564t+u75iA5jNffOV1LzNjXyy
-         0JnGWRwgfvLJrPG7sacFPtnDXWL/IkqymkZfP5W5GTlzgBldo7RshQ33cOhUA+19AGoS
-         zRwl4iOEnTNy/I46z41Nn+xIn/ef1rp8Pfnl6ryf2AIjEzEvW2O6xuuDcoKv8jciSsVF
-         o3K7aX7ab8VQSL2CuX6YttG5wxlXYiBwvovQpWSRcaeMAcoh65D7XmQK0GVd0dR7/zXF
-         0SFA==
-X-Forwarded-Encrypted: i=1; AL+hErHJ6bAOxQike0zrtRflvO1kZvI62n8boP76icX4vnlncOkbhVPeatFTEfAepF/rW4N4hkiBFi4SevA=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEW3EExX1ztCaGbd9QGa+TO1CALhhdWx35fLd5N5Z1KtUPd1+VY
-	f2Fp6FtPHBkFwa2RIDlK0+Q9s9uaF9jGr+WQ241bf/OF8Ksk+XmFajsS
-X-Gm-Gg: AZFdTZdh5TchN6gJtXJzbZ5yKLGKMyrICV6p3eQ37j24re4Ni/i9dYfRdGAdXvh4Phh
-	/EzDv/mlC9NActoPqVBASMq6W+hYduBAixfeOGPzjl4rC81cQCvnelVn7367TGgONPNQonzSAo1
-	o6MDjKLhNxc8/V++a6habyBqeTajdYX1VB4hSjf9qsQQ6ZlyqgSQe/XgyZ+2IuxOVeJWQzuJ5mL
-	I6WyiDE9Qy0kCHhykKtgBYqrZZ9rLdiHzxboI04lkc1nWa7TSxTM5TVjmdgne4Z58R+kPr5Umwl
-	JTETBcM0jqtYPCf6vdpRwbbO/0cTkUviuFLGuuei7//obwIVe3PktrKI/Evjqqluw7Yr6EfM00S
-	+Y1iFxrUoe9okPrOvhP6icxmrcySHcoOxPDDsG9L7PNvWxQdFWvo+LMmRsuo3cbKA7PQPm2IuzI
-	wUHXXyoP9IsuXzdoLQk3KNEiZE7+9lVWH8Sha8c1RUfE8CJPcHHA9mZPoHENeoNyodsDYW/y4J5
-	WdWuYx69mndKe4Ro/2YWUOyGWuElddcWUdqZzBz94+NnzyfVIViW4eHdSP1br53EtDRYkpaRh2q
-	Ifmo/IhE3vBKmXNTgTUccu98In1PxZsS
-X-Received: by 2002:a17:90b:4b8f:b0:3b4:1714:5bfc with SMTP id 98e67ed59e1d1-3b5e06aae54mr1786361a91.61.1796390852382;
-        Fri, 04 Dec 2026 05:27:32 -0800 (PST)
+        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
+        b=ECQ9dBZFtpRfMr+rBMWtkNydEeapaLrR7wwtNKD975C0mJf+RzdRHH/WnaDlHnUosT
+         1FVAL8l9C8T5vz4GtImMY7SNQI1A97rSs6Nb+tC36d6oFdv+O8Xpu1c5wMUh5wDFPgYE
+         BN/Tv3bnpUNB56Iu4DcAnnem7reE3GgC4irufENVzA3yi9SaTAOZC2b+v/KyZyqWUC0c
+         9vptUyrZVAoMsZNm66wbi+Day2hWbSb22fbOdJ7/i34z8xUTay5/TcJIGMKQC9PnNVc7
+         or6rrCEMkzH3cd2lJI966hdGQyXlWxmg1k9X+tw4HJ+9nX1Vza1/zW5Eq02mAMu+MEJI
+         jQrw==
+X-Forwarded-Encrypted: i=1; AL+hErHUorIcIc2ldgI8uqrRPahQhearfp+dhVPW3RFZwH9WSO3Owsm9tQ0WUITvS6yUkv4Q/e8WxNSVWYk=@lists.infradead.org
+X-Gm-Message-State: AB4q+uE3nkc+yHLv2sHpHL90BeqRiheHiqOy1oFgVxosRcrqSSY1XOcd
+	w4SIUl1TXtiVkmzh76egwIY6IhpxSKhr3fyPQnVBC+zTPx1leVhU+GoQ
+X-Gm-Gg: AZFdTZcqDHbUa6QtwMoq4iVe+LVOinYeusSK5QBAyML1NVPVT8WPE9sCrMl/ipNtUjV
+	Ni76WmGCfkosdbtPYLHi5JxBJuikRSZMDc0+rSFrsUxw+/dFUs0Wz7Nhyee48fmwGpbWB8InC0O
+	rVIWKZn4h1cHhBjvNqf8XvT3/QaJ+7lIw0WBGldElTgVVEogbN2TxzHol9hoA3l29jqqaEsPnLi
+	v8Tw2m3usoh4hm489mpiMuPhuszxNrNHU/mFjOuonreKxPxiyfApqQ44eltebQHBCxPOZTul89O
+	eQTKIq276iP21qN3t5jFx3jb2sNUUyYTvJBBraL7TNo1phI58wqFfhXlZ5VUodNLLFtHWJLWOb9
+	KpDOskp0zHVNfWJSBbIrpnuJQMvnF//FSreO1CBbgq3P3UT0ZaO3SxlY7IPer4leyFwDNm9SASm
+	SQ69Q6FryP3MqqlBh1Q12dnAD28NfFTWnIU++RHmRALggcshpzrci4Wjk37sruF+uO+dKgeU4Yp
+	50pSwq8YQi5saJQ6WJGFbkBzNPirnK0rTNpBquguW4Yf9q0QNExuEELTMadTHuEbyU6jt0r69oS
+	/LLE8CKvHldCtCkhA1GjzfewtuRVON7eYQ==
+X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr1816217a91.44.1796390872969;
+        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
 Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm4016860a91.9.2026.12.04.05.27.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm3991646a91.11.2026.12.04.05.27.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:32 -0800 (PST)
+        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
 From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
 To: Anup Patel <anup@brainfault.org>,
 	Atish Patra <atish.patra@linux.dev>,
@@ -91,18 +107,18 @@ Cc: Andrew Jones <andrew.jones@linux.dev>,
 	linux-riscv@lists.infradead.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] RISC-V: KVM: Expose G-stage page table and mapping stats
-Date: Fri,  4 Dec 2026 21:26:50 +0800
-Message-Id: <20261204132651.413976-2-shanbeeyoo@gmail.com>
+Subject: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats test
+Date: Fri,  4 Dec 2026 21:26:51 +0800
+Message-Id: <20261204132651.413976-3-shanbeeyoo@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
 References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_052733_558171_E91223DD 
-X-CRM114-Status: GOOD (  17.37  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261204_132755_322931_B952FDC4 
+X-CRM114-Status: GOOD (  14.23  )
+X-Spam-Score: 0.8 (/)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,208 +140,198 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RISC-V KVM currently exposes only KVM_GENERIC_VM_STATS() in
-kvm_vm_stats_desc[], leaving userspace VMMs without per-VM visibility
-into G-stage page table consumption or leaf mapping granularity.
-
-Add per-VM instantaneous counters to struct kvm_vm_stat:
-  - pgtable_pages: total 4K pages allocated for the root PGD and
-    lower-level G-stage page tables of the VM.
-  - pages_4k, pages_2m, pages_1g (RV64) / pages_4k, pages_4m (RV32):
-    number of active G-stage leaf mappings at each supported page size.
-
-All counter updates happen under write_lock(&kvm->mmu_lock) (or during
-VM initialization) and are skipped for KVM_GSTAGE_FLAGS_LOCAL contexts.
-Page table pages are accounted synchronously when linked or unlinked
-rather than inside RCU free callbacks, avoiding lifetime issues while
-complementing global/cgroup SecPageTables accounting in commit
-a92e6041c5e5 ("RISC-V: KVM: Account G-stage page table memory").
-
-Matching the x86 pages_4k/pages_2m/pages_1g stat names also prepares
-RISC-V for KVM selftests such as dirty_log_page_splitting_test.
+Add a RISC-V KVM selftest exercising the per-VM G-stage binary stats
+counters (pgtable_pages, pages_4k, pages_2m, pages_1g) across initial
+VM creation, 4K pre-faulting, dirty-log write-protection, 2M THP eager
+splitting when enabled and backed by transparent huge pages, and
+memslot removal.
 
 Assisted-by: YuanSheng: deepseek-v4-pro
 Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
 Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
 Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
 ---
- arch/riscv/include/asm/kvm_host.h |  8 +++++
- arch/riscv/kvm/gstage.c           | 60 ++++++++++++++++++++++++++++---
- arch/riscv/kvm/mmu.c              |  2 ++
- arch/riscv/kvm/vm.c               | 10 +++++-
- 4 files changed, 75 insertions(+), 5 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
+ 2 files changed, 159 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
 
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index bdce08ca4..fd159ba05 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -58,6 +58,14 @@
- 
- struct kvm_vm_stat {
- 	struct kvm_vm_stat_generic generic;
-+	u64 pgtable_pages;
-+	u64 pages_4k;
-+#ifdef CONFIG_64BIT
-+	u64 pages_2m;
-+	u64 pages_1g;
-+#else
-+	u64 pages_4m;
-+#endif
- };
- 
- struct kvm_vcpu_stat {
-diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
-index 241f4c19c..dc311b77a 100644
---- a/arch/riscv/kvm/gstage.c
-+++ b/arch/riscv/kvm/gstage.c
-@@ -39,6 +39,41 @@ static void gstage_free_page_table(pte_t *table)
- 	call_rcu(&virt_to_page(table)->rcu_head, gstage_free_page_table_rcu);
- }
- 
-+static void gstage_update_pgtable_stats(struct kvm_gstage *gstage, s64 delta)
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d76..878384476 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -236,6 +236,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
+ TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
+ TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
+ TEST_GEN_PROGS_riscv += riscv/ebreak_test
++TEST_GEN_PROGS_riscv += riscv/gstage_stats_test
+ TEST_GEN_PROGS_riscv += access_tracking_perf_test
+ TEST_GEN_PROGS_riscv += arch_timer
+ TEST_GEN_PROGS_riscv += coalesced_io_test
+diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+new file mode 100644
+index 000000000..1b74edd50
+--- /dev/null
++++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+@@ -0,0 +1,158 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * RISC-V KVM G-stage binary stats test.
++ *
++ * Verify that per-VM G-stage page table and leaf mapping statistics
++ * (pgtable_pages, pages_4k, pages_2m, pages_1g) stay accurate across
++ * 4K mapping, write-protection, huge-page splitting, and memslot removal.
++ */
++#include <stdint.h>
++#include <string.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++#include "kvm_util.h"
++#include "kselftest.h"
++#include "test_util.h"
++
++#define TEST_SLOT		1
++#define TEST_GPA		0x10000000ULL
++#define TEST_NR_4K_PAGES	16
++
++#define TEST_HUGE_SLOT		2
++#define TEST_HUGE_GPA		0x20000000ULL
++#define SZ_2M			(2ULL * 1024 * 1024)
++#define TEST_NR_2M_PAGES	(SZ_2M / 4096)
++
++static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
 +{
-+	if ((gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) || !gstage->kvm)
-+		return;
++	struct kvm_pre_fault_memory range = {
++		.gpa = gpa,
++		.size = size,
++		.flags = 0,
++	};
 +
-+	gstage->kvm->stat.pgtable_pages += delta;
-+}
++	while (range.size) {
++		int ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
 +
-+static void gstage_update_leaf_stats(struct kvm_gstage *gstage, u32 level, s64 delta)
-+{
-+	if ((gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) || !gstage->kvm)
-+		return;
-+
-+	switch (level) {
-+	case 0:
-+		gstage->kvm->stat.pages_4k += delta;
-+		break;
-+#ifdef CONFIG_64BIT
-+	case 1:
-+		gstage->kvm->stat.pages_2m += delta;
-+		break;
-+	case 2:
-+		gstage->kvm->stat.pages_1g += delta;
-+		break;
-+#else
-+	case 1:
-+		gstage->kvm->stat.pages_4m += delta;
-+		break;
-+#endif
-+	default:
-+		WARN_ON_ONCE(1);
-+		break;
++		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=0x%llx, rem=0x%llx)",
++			    ret, (unsigned long long)range.gpa,
++			    (unsigned long long)range.size);
 +	}
 +}
 +
- static inline unsigned long gstage_pte_index(struct kvm_gstage *gstage,
- 					     gpa_t addr, u32 level)
- {
-@@ -167,6 +202,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 	u32 current_level = gstage->pgd_levels - 1;
- 	pte_t *next_ptep = (pte_t *)gstage->pgd;
- 	pte_t *ptep = &next_ptep[gstage_pte_index(gstage, map->addr, current_level)];
-+	pte_t old_pte;
- 
- 	if (current_level < map->level)
- 		return -EINVAL;
-@@ -186,6 +222,7 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 			set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
- 					      __pgprot(_PAGE_TABLE)));
- 			kvm_account_pgtable_pages(next_ptep, 1);
-+			gstage_update_pgtable_stats(gstage, 1);
- 		} else {
- 			next_ptep = (pte_t *)gstage_pte_page_vaddr(pte);
- 		}
-@@ -194,10 +231,18 @@ int kvm_riscv_gstage_set_pte(struct kvm_gstage *gstage,
- 		ptep = &next_ptep[gstage_pte_index(gstage, map->addr, current_level)];
- 	}
- 
--	if (pte_val(*ptep) != pte_val(map->pte)) {
--		bool was_invalid = !pte_val(*ptep);
-+	old_pte = ptep_get(ptep);
-+	if (pte_val(old_pte) != pte_val(map->pte)) {
-+		bool was_invalid = !pte_val(old_pte);
-+		bool was_leaf = gstage_pte_leaf(old_pte);
-+		bool is_leaf = gstage_pte_leaf(map->pte);
++static void test_4k_lifecycle(void)
++{
++	struct kvm_vm *vm;
++	struct kvm_vcpu *vcpu;
++	u64 pgtable_init, pgtable_mapped;
++	u64 expected_root_pages = 16384 / getpagesize();
++	void *hva;
 +
- 		set_pte(ptep, map->pte);
--		if (gstage_pte_leaf(map->pte) &&
-+		if (!was_leaf && is_leaf)
-+			gstage_update_leaf_stats(gstage, current_level, 1);
-+		else if (was_leaf && !is_leaf)
-+			gstage_update_leaf_stats(gstage, current_level, -1);
-+		if (is_leaf &&
- 		    !(was_invalid && riscv_has_extension_unlikely(RISCV_ISA_EXT_SVVPTC)))
- 			gstage_tlb_flush(gstage, current_level, map->addr);
- 	}
-@@ -384,6 +429,9 @@ bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
- 		set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
- 				__pgprot(_PAGE_TABLE)));
- 		kvm_account_pgtable_pages(next_ptep, 1);
-+		gstage_update_pgtable_stats(gstage, 1);
-+		gstage_update_leaf_stats(gstage, current_level, -1);
-+		gstage_update_leaf_stats(gstage, current_level - 1, PTRS_PER_PTE);
- 
- 		if (flush)
- 			gstage_tlb_flush(gstage, current_level, addr);
-@@ -427,11 +475,15 @@ bool kvm_riscv_gstage_op_pte(struct kvm_gstage *gstage, gpa_t addr,
- 		for (i = 0; i < PTRS_PER_PTE; i++)
- 			flush |= kvm_riscv_gstage_op_pte(gstage, addr + i * next_page_size,
- 							 &next_ptep[i], next_ptep_level, op);
--		if (op == GSTAGE_OP_CLEAR)
-+		if (op == GSTAGE_OP_CLEAR) {
-+			gstage_update_pgtable_stats(gstage, -1);
- 			gstage_free_page_table(next_ptep);
++	vm = vm_create_barebones();
++	vcpu = __vm_vcpu_add(vm, 0);
++
++	pgtable_init = vm_get_stat(vm, pgtable_pages);
++	TEST_ASSERT_EQ(pgtable_init, expected_root_pages);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
++				    TEST_SLOT, TEST_NR_4K_PAGES, 0);
++	hva = addr_gpa2hva(vm, TEST_GPA);
++	memset(hva, 0x5a, TEST_NR_4K_PAGES * 4096);
++
++	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
++
++	pgtable_mapped = vm_get_stat(vm, pgtable_pages);
++	TEST_ASSERT(pgtable_mapped > pgtable_init,
++		    "Expected pgtable_pages (%llu) > initial (%llu)",
++		    (unsigned long long)pgtable_mapped,
++		    (unsigned long long)pgtable_init);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
++
++	/* Re-faulting and write-protecting must not drift leaf counts. */
++	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
++
++	vm_mem_region_set_flags(vm, TEST_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
++
++	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
++
++	vm_mem_region_delete(vm, TEST_SLOT);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
++
++	kvm_vm_free(vm);
++	ksft_test_result_pass("4k_mapping_and_unmap\n");
++}
++
++static void test_2m_split_lifecycle(void)
++{
++	struct kvm_vm *vm;
++	struct kvm_vcpu *vcpu;
++	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
++	void *hva;
++
++	vm = vm_create_barebones();
++	vcpu = __vm_vcpu_add(vm, 0);
++
++	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
++				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
++	hva = addr_gpa2hva(vm, TEST_HUGE_GPA);
++	madvise(hva, SZ_2M, MADV_HUGEPAGE);
++	memset(hva, 0xa5, SZ_2M);
++
++	pre_fault_range(vcpu, TEST_HUGE_GPA, SZ_2M);
++
++	pages_2m_mapped = vm_get_stat(vm, pages_2m);
++	pages_4k_mapped = vm_get_stat(vm, pages_4k);
++	pgtable_before_split = vm_get_stat(vm, pgtable_pages);
++
++	if (pages_2m_mapped == 1) {
++		TEST_ASSERT_EQ(pages_4k_mapped, 0);
++
++		if (get_kvm_param_bool("eager_page_split")) {
++			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leaves. */
++			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
++			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
++			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split + 1);
 +		}
- 	} else {
- 		if (op == GSTAGE_OP_CLEAR) {
- 			set_pte(ptep, __pte(0));
-+			if (gstage_pte_leaf(pte))
-+				gstage_update_leaf_stats(gstage, ptep_level, -1);
- 			flush = true;
- 		} else if (op == GSTAGE_OP_WP) {
- 			/*
-diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
-index e92d564f9..7b2344f59 100644
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@ -814,6 +814,7 @@ int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
- 		return -ENOMEM;
- 	kvm->arch.pgd = page_to_virt(pgd_page);
- 	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
-+	kvm->stat.pgtable_pages += 1 << order;
- 	kvm->arch.pgd_phys = page_to_phys(pgd_page);
- 	kvm->arch.pgd_levels = kvm_riscv_gstage_max_pgd_levels;
- 	kvm->arch.pgd_split_page_cache.gfp_zero = __GFP_ZERO;
-@@ -847,6 +848,7 @@ void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
- 		 */
- 		WRITE_ONCE(kvm->arch.pgd, NULL);
- 		kvm->arch.pgd_phys = 0;
-+		kvm->stat.pgtable_pages -= 1 << get_order(kvm_riscv_gstage_pgd_size);
- 	}
- 	write_unlock(&kvm->mmu_lock);
- 
-diff --git a/arch/riscv/kvm/vm.c b/arch/riscv/kvm/vm.c
-index e52498354..1678fa391 100644
---- a/arch/riscv/kvm/vm.c
-+++ b/arch/riscv/kvm/vm.c
-@@ -14,7 +14,15 @@
- #include <asm/kvm_mmu.h>
- 
- const struct kvm_stats_desc kvm_vm_stats_desc[] = {
--	KVM_GENERIC_VM_STATS()
-+	KVM_GENERIC_VM_STATS(),
-+	STATS_DESC_ICOUNTER(VM, pgtable_pages),
-+	STATS_DESC_ICOUNTER(VM, pages_4k),
-+#ifdef CONFIG_64BIT
-+	STATS_DESC_ICOUNTER(VM, pages_2m),
-+	STATS_DESC_ICOUNTER(VM, pages_1g),
-+#else
-+	STATS_DESC_ICOUNTER(VM, pages_4m),
-+#endif
- };
- static_assert(ARRAY_SIZE(kvm_vm_stats_desc) ==
- 		sizeof(struct kvm_vm_stat) / sizeof(u64));
++
++		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
++		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
++		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
++		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
++	} else {
++		TEST_ASSERT_EQ(pages_2m_mapped, 0);
++		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
++
++		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
++		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
++		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
++	}
++
++	kvm_vm_free(vm);
++}
++
++int main(void)
++{
++	ksft_print_header();
++
++	TEST_REQUIRE(kvm_has_cap(KVM_CAP_BINARY_STATS_FD));
++	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PRE_FAULT_MEMORY));
++
++	ksft_set_plan(2);
++
++	test_4k_lifecycle();
++	test_2m_split_lifecycle();
++
++	ksft_finished();
++}
 -- 
 2.34.1
 
