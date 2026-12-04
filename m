@@ -2,113 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD1D606A322
-	for <kvm-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 12:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9EA606A322
+	for <kvm-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUe3p7zv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lFzLrvy1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ooSmauxc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IzOr5esKWNTT2R4GkhHOugKD+Fufadlq3nB52X55npE=; b=aUe3p7zvRetcZaJG1LuUprPi/x
-	BcR87IAvboI+xyAzdtDC626RZuR3PWqd88dHqu+80S5poNcmcp7t8LLnVkV5d3vkyKpIcIscfDJV2
-	y0y2aFCB/W9ywo5F0elbb28/dScFLQ1ogYN6XGrJUVMg9sqLlgPp9vqn4Xk+xJR8RIN142mqWAIF8
-	lt9t2kpVjomGYuBMrI+50IfnC0Tc1V5mrKKcTilU6FPOlxd4PayiwcofQe54yyEewtGq4kDGPImo1
-	08e1nhzWwgHAxU75+DrUae0V+ifHLflAvuYZo7VpTwEkzrcW6JCCutIJ+KSK+I2z+G4aNjuL56avA
-	uZc3573Q==;
+	bh=qC3G00vWYFUERQKFud3Nb6L6oc1otpOfJmHAeJu9Jvg=; b=lFzLrvy13c4GcDYIdETiK7ew0+
+	M2Mcv7iyV0i00+HF/imKChKwhrttFGX9FdEXQxSveqmNMWIIKsbYTpKlfXKLu3ofN+ZPb82mepv10
+	mJPc8RUQR++AS9U9ji8r+akea2ZFg9RQTnVbJ6QV2mpbAu0FlJeCUlS9nJMuADIYRUntSIBa+xGjU
+	9pkIFvEP3g253FVx84zLYLpx5Ig8Z0rPNZ2XyDxIJ8X8CU1J6mtu0JEW8RMEYW6r8E4jvFnKWldg4
+	ZS1TkUIOi/LMkzmaQx/wOeIxOB1/OGLwwl3sMe1u4xumT7wM5f1gWH8KSQXOfntOTXnr4eMyn2YAy
+	BZPjBuXQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSHM-00000000GDo-0aDs;
-	Fri, 04 Dec 2026 12:20:44 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xZTJy-00000000OI2-2vKJ;
+	Fri, 04 Dec 2026 13:27:30 +0000
+Received: from mail-pj2-x04.google.com ([2607:f8b0:4864:39::4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZSHJ-00000000GCd-0oJt;
-	Fri, 04 Dec 2026 12:20:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 9E6BB45F29;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
+	id 1xZTJr-00000000OC4-49Bu
+	for kvm-riscv@lists.infradead.org;
+	Fri, 04 Dec 2026 13:27:29 +0000
+Received: by mail-pj2-x04.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so204103a91.0
+        for <kvm-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390831; x=1796995631; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wkRYR6FugSi+5osnbdRcgC1a6+e0VqHK4bn37yWnX2s=;
+        b=ooSmauxcef4WTTnerf4IC0ERehvGFiADkOVX1SakGC0wbCiQJSKEGysqFl6dhjcxhq
+         Z34txpTXxEvINsWTGHIWsxMlWV4LBzPDi8ZcA9i0+t5Ur/7DVF//IiR2AkxPSsIkxX7v
+         mPs0pZz/D/zXjy1J1ehZM0rY9X2Wg58U6/n19ObQ17jBM1qkSDQ+xUjzQDr83bAOpMdT
+         3/0EHMqX764ad0Kwn5/cLeoNrcaj0ArPnm9R/nL2LObdgjDfJecB17xnGABsPpN6VAHe
+         Me2mBnBQ78VX+yw9TcCCvdZldWbO/zfamiFohyNZBXx0cUBX4NFrsyn7CORmvWlTkCHD
+         UIkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390831; x=1796995631;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wkRYR6FugSi+5osnbdRcgC1a6+e0VqHK4bn37yWnX2s=;
+        b=U3BQW0hpXkccgfB/V0CnYjp2OHjkj1tRMjO+P9wKGoofwZnon2S3oXl4gMRevNI8I5
+         Zshscu9gdFP1PlM5Ke9nmEY/Dopy/Sy7zKStwwqS8szNyoSTNDRrE+3CEOIkncWtjg39
+         5SKEm0amcvlerKV153mzZMt64nQhn99kP9+zzTOe2Fs3ijU4iPud9KQoOezT2nBK5OUK
+         1Zg3qU2ZphyELCewroJWxduBR39xOj3dKPwcrCevPsGc6yIZd1J8zs65J7i0SjlzvX66
+         CXFloMUYGygZ0qJzidwHY9WywPYzOmZk4xAyg8C65ek1N5SYNnRId6VVhYKSm0d5wFFH
+         ihaw==
+X-Forwarded-Encrypted: i=1; AL+hErHXqGwg9NDIG4zr3DyeUZIhNhUzBixXmGkFggm6Tl06QXwqwyCJR/t/WwW8SmN0po6r+w9LMEIe7jg=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGIW7TeF1A74I0W/Rvig1dkZbadSCWoJ7x4KLTvYlPGYRaLGY1K
+	6FlnzD6GLSBxcvWjun6uWHayCUhRFr51Az9PBVJJvxXpbaiF9QmlIvih
+X-Gm-Gg: AZFdTZcq24f2hCzFi26VmFqhCSsBcPNbNECEclUo1IQXnVnQOQhf6QndYkor45F/ED7
+	IWmuxk21xdjJb/LiUQzpjmd4hofQ/D1qtC2HG7tfzzSG/TSFk8JfS0SDVvAQbSbnuTQI8tP4dy0
+	S04Wm4rX55/jIx04wchiQvwxqrfsZukKFFOAW8Ra9nuPRFzpyfnIzbyv7O67qeFxAJdZK+EkuzZ
+	B+Wfv3ZjZ7irQGsuAPeu965ePSp8ii0PK+jdhXg3IhyxiHbtRU5Xno9FDd6a5e6EyR8Y1sbJRDZ
+	fh0HOVGjbyeaMcU9Vy1FAL3KLmUA0E6GtDo5HjKsDCtwbRvpAoEn68AoePXjC9tOvFCU2K+JBLX
+	Zs6kaQ2HbN+iJ+bqduTlJ6Ebpq2/KZeFZMsPdEOEHRma61vTqrroXDekpTPw+Muaz7scPbTAgZc
+	00G2cSf/oguwqg64rmTVNWA8Ds3w0pAVNB3rYgkMa5HrleZ1h5IQxnXJUFFGZ9C/OEsIgCzVbzX
+	9A290obAhvGgGmykT4FqH+tmg026XB/C8u8UJW4n0icG4pdrUGp15Ds1hCXIgSB2fZfGln/+wkp
+	jp9o+1SiiRtfcGBd8LZTTsFZwz4NcUIHgg==
+X-Received: by 2002:a17:90b:58c5:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3b5e05d66ffmr1601313a91.20.1796390831279;
+        Fri, 04 Dec 2026 05:27:11 -0800 (PST)
+Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c407asm1572585b3a.30.2026.12.04.05.26.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:27:10 -0800 (PST)
+From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
+To: Anup Patel <anup@brainfault.org>,
 	Atish Patra <atish.patra@linux.dev>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>
+Cc: Andrew Jones <andrew.jones@linux.dev>,
 	Paul Walmsley <pjw@kernel.org>,
 	Palmer Dabbelt <palmer@dabbelt.com>,
 	Albert Ou <aou@eecs.berkeley.edu>,
 	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
+	Shuah Khan <shuah@kernel.org>,
+	Quan Zhou <zhouquan@iscas.ac.cn>,
+	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
 	kvm-riscv@lists.infradead.org,
+	kvm@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] RISC-V: KVM: Expose G-stage page table and mapping stats
+Date: Fri,  4 Dec 2026 21:26:49 +0800
+Message-Id: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261204_052726_758213_65D7381A 
+X-CRM114-Status: UNSURE (   8.06  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,104 +113,75 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+From: Bingyu Xian <shanbeeyoo@gmail.com>
 
-Applied, thanks!
+This series exposes per-VM G-stage page table and leaf mapping page counts
+through the KVM binary stats interface on RISC-V, together with a KVM
+selftest validating the counters across mapping, write-protection, huge
+page splitting, and memslot removal.
 
-I fixed up some more patch descriptions:
+While commit a92e6041c5e5 ("RISC-V: KVM: Account G-stage page table
+memory") accounts G-stage page table allocations globally and per cgroup
+via NR_SECONDARY_PAGETABLE (SecPageTables), userspace VMMs still cannot
+inspect per-VM G-stage page table consumption or leaf mapping sizes
+through KVM_GET_STATS_FD because kvm_vm_stats_desc[] on RISC-V currently
+exposes only KVM_GENERIC_VM_STATS().
 
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
+Patch 1 adds per-VM instantaneous counters (pgtable_pages, pages_4k,
+pages_2m, pages_1g on RV64; pgtable_pages, pages_4k, pages_4m on RV32) to
+struct kvm_vm_stat and kvm_vm_stats_desc[]. All updates happen under
+write_lock(&kvm->mmu_lock) (or during PGD initialization), skip local
+G-stages marked with KVM_GSTAGE_FLAGS_LOCAL, and decrement pgtable_pages
+synchronously when page tables are unlinked rather than inside RCU free
+callbacks. Matching x86's pages_4k/pages_2m/pages_1g naming also prepares
+RISC-V for selftests such as dirty_log_page_splitting_test.
 
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
+Patch 2 adds tools/testing/selftests/kvm/riscv/gstage_stats_test.c, which
+verifies root PGD accounting on empty VMs, 4K pre-faulting, repeated
+faulting and dirty-log write-protection without counter drift, 2M THP
+mapping and eager page splitting (2M -> 512 x 4K, pgtable_pages +1) when
+backed by THP and kvm.eager_page_split is enabled, and memslot removal.
 
-Please shout if you disagree.
+Validation:
+- Rebased on riscv_kvm_next (ffdc855900a8).
+- RV64 full kernel Image + arch/riscv/kvm/kvm.ko (W=1): 0 errors, 0 warnings.
+- RV32 rv32_defconfig + CONFIG_KVM=m (W=1 on vm.o/gstage.o/mmu.o): 0 errors,
+  0 warnings.
+- QEMU 10.0.2 (rv64,h=true,sstc=true) L1 KVM runtime test:
+  * kvm_binary_stats_test 2 2: 2/2 pass
+  * riscv/gstage_stats_test: 2/2 pass (4k_mapping_and_unmap and
+    2m_thp_and_dirty_log_split), 0 kernel warnings.
+
+Thanks,
+Bingyu
+
+Bingyu.Xian (2):
+  RISC-V: KVM: Expose G-stage page table and mapping stats
+  KVM: selftests: riscv: Add G-stage binary stats test
+
+ arch/riscv/include/asm/kvm_host.h             |   8 +
+ arch/riscv/kvm/gstage.c                       |  60 ++++++-
+ arch/riscv/kvm/mmu.c                          |   2 +
+ arch/riscv/kvm/vm.c                           |  10 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
+ 6 files changed, 234 insertions(+), 5 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
 
 
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
+base-commit: ffdc855900a894034a63a46d699e0326dea3c991
 -- 
-Cheers,
+2.34.1
 
-David
+
 
 -- 
 kvm-riscv mailing list
