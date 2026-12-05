@@ -2,123 +2,150 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7269A606A32C
-	for <kvm-riscv@archiver.kernel.org>; Fri,  4 Dec 2026 13:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E173B606A332
+	for <kvm-riscv@archiver.kernel.org>; Sat,  5 Dec 2026 12:07:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y84u60ml;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=dfPXHKdR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gDu/aOxq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uZDJ9zKz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bBAXyQDG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gu3oogeK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Subject:Cc:To:From:Message-ID:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=680qP2we0+iPa2Fcwqj1hb6zSFcil5bhN0cQUybewQ0=; b=Y84u60mlP42Fa9Q1P5xqsxrZGO
-	gNrXpBDUAPr5CoVR4QizzbZ6/3q/Au08/z8YS42yzLChWDBU43d+30PdbEfMjFaaQHdQv6Rftlopz
-	fbWBUqexnM/7lcF8zW7Dc1amD6kbGGy1HNl3dLlfrpGcDwhrLpVdL+W2oMDJXKxSWYqwGUEpGAfPe
-	s4W1veYZ/KL/GwtsfpLHKnAPSrlI0Yd+SXNHvDami2X4HJCO/bHfdWaHRMwGgesQoB1nzEwguJQCP
-	ZhhTYlWECIHogiD2gDe+jHgpYESX+yGHvsGvAnkYOdXvbVbb32OV33WqolyFIEWAxPWcEXe9wVm0c
-	Wo73F9dg==;
+	bh=lC8mMeVVomqdOAIaEM71xy3g1uGzfCciCVOxiv8FUeI=; b=uZDJ9zKzL5oIx0UXx9zB9o2nS8
+	8tidtPVq1ob77nZkJQEUXCiZ2HVnAwVn52whuP9arKeFzvUlB+nlY9FhXNVuUXuu/HZE2uvXr0JRR
+	VUwxsybboLmRK575eS78IOFr8MbHO6gd1H7vVBRmwWZXEoxwEydPpYfVvLJwT+NXyYvxgU+riimDr
+	8ZiajUp62GTntuX6mYRsjFQgkhUv/W92VKISUCOVa4M3ea0rDZoKXd4HyZnGovBj4Qvfocs7jVPIJ
+	lUHupkVTcaxrRFECeQ0N7HHr9TTyOUfYbNViW1ffWeF0r7d0QCiKQ0d9M7CPuZRxfmoECB18qP5Ym
+	hYRwcfgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTKY-00000000Obr-4BUA;
-	Fri, 04 Dec 2026 13:28:07 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xZoYE-00000002Nup-2ec9;
+	Sat, 05 Dec 2026 12:07:38 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTKQ-00000000OVf-036Q
-	for kvm-riscv@bombadil.infradead.org;
-	Fri, 04 Dec 2026 13:28:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=; b=dfPXHKdRlDliTyEF1Vpf/znd83
-	/A7RolfB5qbZ7w0UtvI++0armBlGcXtnG5RV+sK8SkacFoWUTkxl1l96aB7bFJcYW5naLfcw0r0F9
-	90HIp+d7zUNSCIEoIJ/c9dg5k4shTNcsRAOFn0DOjxli1jSYwWZNKVn39BA8igh/SzKU+/vP5zMsS
-	Di8NDPV35jn/0Uqpb64fnAMxQJp0evwtzZki5y3+zA6S0WbEdOSknbhQbCInkGmH9tDHJumofC5mO
-	hbpUaeXiSbQ5dYs041q1sbE6g7STSHUpD/NMPM1lhGZtGMWDucN78w4eZuc1f2IubN2dbo8+Aaa9I
-	RyomZw1A==;
-Received: from mail-pj2-x00.google.com ([2607:f8b0:4864:39::])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZTKN-0000000ERIe-1SHt
+	id 1xZoYC-00000002Nu7-2G3h
 	for kvm-riscv@lists.infradead.org;
-	Fri, 04 Dec 2026 13:27:56 +0000
-Received: by mail-pj2-x00.google.com with SMTP id 98e67ed59e1d1-3b41c8d9767so401625a91.1
-        for <kvm-riscv@lists.infradead.org>; Fri, 04 Dec 2026 05:27:54 -0800 (PST)
+	Sat, 05 Dec 2026 12:07:37 +0000
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B596HvL1422966
+	for <kvm-riscv@lists.infradead.org>; Sat, 5 Dec 2026 12:07:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=; b=bBAXyQDGt/L532zt
+	yoiKusAJrycJUDMEDvWBclHDXXmXC7WqZ3NloQTxf3LRh3OvrTdBu+DE73RfozXu
+	sDMU7g1iszJoz5Oocd1qFfwi1W0XOhHkJ6ggE6OoWZo1gVmHrDaNCi2FfqxmxL8c
+	KkPt+T/JQX9FmsfcE5LP38KGHJubr8m3bmUa9a09/3MVuCqkgq28h6TRLFkcxtCI
+	ip0Sz0miKrsQ3dhInVnokjIeH3H1cp9SY8JriA0qoKT04Ti0F945iXVopVUSEpTJ
+	cVqkelf92/h/iJ+aMSxFXv85BdjJzH2tWo8tk75UwEQQhrzaBJBRXx2pWKt36XX+
+	ry9nwA==
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com [74.125.224.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbpc0uw8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <kvm-riscv@lists.infradead.org>; Sat, 05 Dec 2026 12:07:34 +0000 (GMT)
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67be4f2f42eso2783692d50.0
+        for <kvm-riscv@lists.infradead.org>; Sat, 05 Dec 2026 04:07:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390873; x=1796995673; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=gDu/aOxqIkUvCB88CoMpAp6m+3xaFBOfnz6LaENnOfls2bAEej+EhjVILBwBBbO0kq
-         2RIugVFrqIHNttEQrLPZTn0tu2tG/xWm0F53UeiGYRyp0C3YJAhNiemmSzhOCMI5s69/
-         vFGUH4KCH8SZ6UhRnqMyB+nxRO/i0XNs+wYWM4jtp/oQPgA54LQZH73ZHF+1too35P8C
-         VBbBpXpwPfQzvN4c9HlVAif67zadIXlNCkT7QK1mxnDoyYAF+WXdmXlENMQSW/z/mXcb
-         2voJSjIL0/8M3q3LQE56T9Zs78gVKyXJ3XFCsMH58JJnGMTR6QVpSItnnrUAuK3INm/N
-         Kz3Q==
+        d=oss.qualcomm.com; s=google; t=1796472454; x=1797077254; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
+        b=gu3oogeKK6AYLWqvIj1jv1Z8+dPqyXH9ZZHckT5tr0XorzmGF14eLX1eb5OszNp3xE
+         /p20CEboKt01c1+s85UfnUfcvWK1jwCsg5hsjT0D3HdhnL0OF6EvRpnhKal/yWMCzifB
+         UhETdLu+xbjDNIPXjEhhEyOFjfq1YNNXoutU7Wh+G2xsOj1smAWtmPe431pBtbshLx2F
+         9yXvz10QeT4GhKNDurbetI6UtAqP8KB/6NqJs4tEevBbBtCqCIqhIMqHECVdJcKu+zhp
+         8f+W5hu075hMA82RAsmvnNHJlMQGgfy+b7t+/Dao8yc10v03Qraj+3dwJvMs7V694iHF
+         +mSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390873; x=1796995673;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5YRcCiHcntJw2A59NVwOgM1R76sQcTBZ6b4BoWU+5RM=;
-        b=ECQ9dBZFtpRfMr+rBMWtkNydEeapaLrR7wwtNKD975C0mJf+RzdRHH/WnaDlHnUosT
-         1FVAL8l9C8T5vz4GtImMY7SNQI1A97rSs6Nb+tC36d6oFdv+O8Xpu1c5wMUh5wDFPgYE
-         BN/Tv3bnpUNB56Iu4DcAnnem7reE3GgC4irufENVzA3yi9SaTAOZC2b+v/KyZyqWUC0c
-         9vptUyrZVAoMsZNm66wbi+Day2hWbSb22fbOdJ7/i34z8xUTay5/TcJIGMKQC9PnNVc7
-         or6rrCEMkzH3cd2lJI966hdGQyXlWxmg1k9X+tw4HJ+9nX1Vza1/zW5Eq02mAMu+MEJI
-         jQrw==
-X-Forwarded-Encrypted: i=1; AL+hErHUorIcIc2ldgI8uqrRPahQhearfp+dhVPW3RFZwH9WSO3Owsm9tQ0WUITvS6yUkv4Q/e8WxNSVWYk=@lists.infradead.org
-X-Gm-Message-State: AB4q+uE3nkc+yHLv2sHpHL90BeqRiheHiqOy1oFgVxosRcrqSSY1XOcd
-	w4SIUl1TXtiVkmzh76egwIY6IhpxSKhr3fyPQnVBC+zTPx1leVhU+GoQ
-X-Gm-Gg: AZFdTZcqDHbUa6QtwMoq4iVe+LVOinYeusSK5QBAyML1NVPVT8WPE9sCrMl/ipNtUjV
-	Ni76WmGCfkosdbtPYLHi5JxBJuikRSZMDc0+rSFrsUxw+/dFUs0Wz7Nhyee48fmwGpbWB8InC0O
-	rVIWKZn4h1cHhBjvNqf8XvT3/QaJ+7lIw0WBGldElTgVVEogbN2TxzHol9hoA3l29jqqaEsPnLi
-	v8Tw2m3usoh4hm489mpiMuPhuszxNrNHU/mFjOuonreKxPxiyfApqQ44eltebQHBCxPOZTul89O
-	eQTKIq276iP21qN3t5jFx3jb2sNUUyYTvJBBraL7TNo1phI58wqFfhXlZ5VUodNLLFtHWJLWOb9
-	KpDOskp0zHVNfWJSBbIrpnuJQMvnF//FSreO1CBbgq3P3UT0ZaO3SxlY7IPer4leyFwDNm9SASm
-	SQ69Q6FryP3MqqlBh1Q12dnAD28NfFTWnIU++RHmRALggcshpzrci4Wjk37sruF+uO+dKgeU4Yp
-	50pSwq8YQi5saJQ6WJGFbkBzNPirnK0rTNpBquguW4Yf9q0QNExuEELTMadTHuEbyU6jt0r69oS
-	/LLE8CKvHldCtCkhA1GjzfewtuRVON7eYQ==
-X-Received: by 2002:a17:90b:580b:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b5e0695f7emr1816217a91.44.1796390872969;
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-Received: from [127.0.1.1] ([2401:c080:1400:1cd5:5400:7ff:fe1a:9a4c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm3991646a91.11.2026.12.04.05.27.41
+        d=1e100.net; s=20260707; t=1796472454; x=1797077254;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n2m2Nr9jMY6zt3x6eXP+wm5KgTAI5sBuPH9tPJ4+ITE=;
+        b=nn48ALdUpV/iEErb+UoSucRNfs2eWuIhu1TUU5+K4YzobGLZ4KpKiMDF7P06MWrhr3
+         Nj9o4NfEP4W1/+/+rnQ7cjlswfsAl8Vu41hKfAHkYAfJO8fEqCa3swZUIsLoYC/P2ESW
+         Rc+U3vvhs3tm4O08yvt1ss3LNcOXXNC46sOGfIyusC5vK17QSu41qNqos1N5ZaKCU3bV
+         sqZ3HCbgDFWSRtrUeEZpxS6G5WWpxZtM7lyRs7OlwXqKJRMiBqmresKf/J9XEELeNUff
+         ikD0E86kYfUFyBZZDha4IEwHQ1wvFfpcAHk6YaKJ+fwu3Z/jDEmJ7r3U8GvyYNmTW5T4
+         DANw==
+X-Forwarded-Encrypted: i=1; AL+hErGKtgRjXUxxM7PGlaHgvaQ2hoDwFSYa3gk3FCWybRF9F8TXJEQ9dcFE7ZeFvXvC4r62Ivbv39yzL/M=@lists.infradead.org
+X-Gm-Message-State: AB4q+uG76yvhwPWy1ZWQ2z65XFZSgpMeBMl9r3cpqAUJg43+h8yYFToL
+	yKSbQEby3qrx8/zvAsWOKNZvcLIlT0skz7eWnsoHW/4wvbOUXVHMGW5fbp/Ft/nakrwUb5wMa++
+	0mLe3BH+ooc3P8F3xIiTKylEvUjxUDXXF7tcvqAu6EcTgoUAY+9UyBirVM3Xt3a6AkyAW
+X-Gm-Gg: AZFdTZfieP5wdrYJCi0pRAR3GOCKjt5nwl/oasfUcO7awpIPqPvydvvxZ+5SVPjGEFg
+	L+UJAMx3VeyjjHSPoaiNxW7EN33xUU9mp1P5APIMFXVRgZkQUh3VDdOJk1gpTpAu0iNGJp2W6BG
+	QRWanQ0azHiYxToJPrfz8rZIEYIzaMdMDpGJWpu8W8fKt0A9vrlcxzq34yv0w34xPzUGISIdyM1
+	aYghL1CGNWSYSu/IpGLksRdMwR3d1cUiFqjeykBHgI2IZ7stQ3pEF8AmgHbEQwjUPqi61mRzNP8
+	Te+NwPlCNyPNS+VQbcmgiS3UwT1MGBNeYlbRf2A/gqNZ5ISaqBJqvnBsCIeYJIM7I8xu4w/nI7/
+	MsrWbN5H/4yo9ci77GZFczww8c8y4LFbEF26GvOkXXxhgTXRJa/LtqpdFNcGWXsA7EyW4tuPtF6
+	pTlgBIU05lYA==
+X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063878d50.16.1796472453902;
+        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
+X-Received: by 2002:a05:690e:128c:b0:67d:b117:d20b with SMTP id 956f58d0204a3-67f6a4088c3mr2063859d50.16.1796472453345;
+        Sat, 05 Dec 2026 04:07:33 -0800 (PST)
+Received: from localhost ([120.244.9.50])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd1ba08sm2165593d50.14.2026.12.05.04.07.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:27:52 -0800 (PST)
-From: "Bingyu.Xian" <shanbeeyoo@gmail.com>
-To: Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>
-Cc: Andrew Jones <andrew.jones@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Shuah Khan <shuah@kernel.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	"Bingyu . Xian" <shanbeeyoo@gmail.com>,
-	kvm-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] KVM: selftests: riscv: Add G-stage binary stats test
-Date: Fri,  4 Dec 2026 21:26:51 +0800
-Message-Id: <20261204132651.413976-3-shanbeeyoo@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204132651.413976-1-shanbeeyoo@gmail.com>
-References: <20261204132651.413976-1-shanbeeyoo@gmail.com>
+        Sat, 05 Dec 2026 04:07:32 -0800 (PST)
+Date: Sat, 05 Dec 2026 07:07:24 -0500
+Message-ID: <b7d84209803965f9c300ac14f501da48.guodong.xu@oss.qualcomm.com>
+From: Guodong Xu <guodong.xu@oss.qualcomm.com>
+To: Radim =?utf-8?b?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+        Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>,
+        Deepak Gupta <debug@rivosinc.com>,
+        Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+        Alexandre Ghiti <alex@ghiti.fr>, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+        Conor Dooley <conor@kernel.org>,
+        Charlie Jenkins <thecharlesjenkins@gmail.com>,
+        Andy Chiu <tchiu@tenstorrent.com>, kvm-riscv@lists.infradead.org,
+        kernel@oss.qualcomm.com
+Subject: Re: [PATCH] riscv: cfi: parse riscv_nousercfi before riscv_fill_hwcap()
+In-Reply-To: <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
+References: <20261108-nousercfi-early-param-v1-1-ea22d3a60683@oss.qualcomm.com>
+ <DMYLY5JOE18Z.2CQQGB4INJ4RH@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfXx0qH53oUFqmE
+ 0PWqqY1Onn6N9aa8C1ltG/+CBmrME2u6nARy+30JdApK3pez9+gylWXLabYr+RGlvvyXnjLKv/f
+ s5eV7EIXPVLFoO9mZenZN1RzUi4Tu3U=
+X-Proofpoint-ORIG-GUID: aWlrXSXd7gUdkohlZBtzz0HYhw0NzPyF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA1MDA0OCBTYWx0ZWRfXzI6fbE9+NpMR
+ KGg2hgX4eo2XT1AFROAUzLawmQZ38lqDRh/eMbx2953VYEUqLwN0rKwrFyGgQso8jzaMsAeoFdb
+ bhaANX3FZOMOCvyv7H+HPfq1JX1fpWr1r8eZaFhfcMoG9Fec0h6dXgs7KqFrbmyMhHEJbaJKLD3
+ QSkBrY9xoo3xNIANCH7xL90ktzLub35ogRJJcOUvFZB//7MI96i18/AIz0NXpjTTaHXm1gbgLiX
+ zf0yc9Mls4BKbFb+/coV3cbiLnYA9CT8UQiBfs6xnXgex5bOe1L903P+Io0/+X7zmla6/8ByLEL
+ nts5f9PLzV9v9lhGCeCtMWVo3goZjLORNboPOd8uUAgiSZvO/etOUNX4Ao9gboCBWG/qbB/cRxK
+ woFKD7A7e59rQ+gWXC+s8uMcZllLvu00B29HjZdzzicwTUv1RJYm4oCJ+0csuCXmfcSwKogeUvs
+ dsT14AQwM/crAnC/xAQ==
+X-Proofpoint-GUID: aWlrXSXd7gUdkohlZBtzz0HYhw0NzPyF
+X-Authority-Analysis: v=2.4 cv=BI8mP1QG c=1 sm=1 tr=0 ts=6b13fe86 cx=c_pps
+ a=J+5FMm3BkXb42VdG8aMU9w==:117 a=38Z97H8LnFdPCfNg/9Oelg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=LDcyo4_c80dZv4EJVywA:9 a=QEXdDO2ut3YA:10
+ a=Epx66wHExT0cjJnnR-oj:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-05_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 adultscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612050048
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_132755_322931_B952FDC4 
-X-CRM114-Status: GOOD (  14.23  )
-X-Spam-Score: 0.8 (/)
+X-CRM114-CacheID: sfid-20261205_040736_724210_EE7EB2CA 
+X-CRM114-Status: GOOD (  32.09  )
+X-Spam-Score: -1.5 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -131,211 +158,110 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-4.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a RISC-V KVM selftest exercising the per-VM G-stage binary stats
-counters (pgtable_pages, pages_4k, pages_2m, pages_1g) across initial
-VM creation, 4K pre-faulting, dirty-log write-protection, 2M THP eager
-splitting when enabled and backed by transparent huge pages, and
-memslot removal.
+On Wed, 18 Nov 2026 21:09:53 +0100, Radim Krcmar wrote:
+> 2026-11-08T04:42:01-05:00, Guodong Xu <guodong.xu@oss.qualcomm.com>:
+> > ISA bitmaps don't honour riscv_nousercfi because the ISA bitmaps are
+> > composed during setup_arch(), while riscv_nousercfi is a __setup()
+> > parameter, and those are parsed from start_kernel() after setup_arch()
+> > has returned.
+> >
+> > As a consequence, the riscv_nousercfi test in riscv_cfilp_validate() and
+> > riscv_cfiss_validate() always sees zero, and Zicfilp and Zicfiss stay in
+> > the ISA bitmaps even when user CFI is disabled on the kernel command
+> > line.
+>
+> (I thought that was the intention.)
+>
+> riscv_nousercfi definintely should disable the hwprobe reporting of
+> those features (my series did that), and prevent their enablement in
+> user-mode.
 
-Assisted-by: YuanSheng: deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Bingyu.Xian <shanbeeyoo@gmail.com>
----
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/riscv/gstage_stats_test.c   | 158 ++++++++++++++++++
- 2 files changed, 159 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/riscv/gstage_stats_test.c
+Thanks for the review, Radim. Yes, that's what I expect too. And it
+is also what kernel-parameters.txt says the option does ("Disable
+user CFI ABI to userspace even if cpu extension are available"), I
+mean the user-mode part.
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d76..878384476 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -236,6 +236,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
- TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
- TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
- TEST_GEN_PROGS_riscv += riscv/ebreak_test
-+TEST_GEN_PROGS_riscv += riscv/gstage_stats_test
- TEST_GEN_PROGS_riscv += access_tracking_perf_test
- TEST_GEN_PROGS_riscv += arch_timer
- TEST_GEN_PROGS_riscv += coalesced_io_test
-diff --git a/tools/testing/selftests/kvm/riscv/gstage_stats_test.c b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-new file mode 100644
-index 000000000..1b74edd50
---- /dev/null
-+++ b/tools/testing/selftests/kvm/riscv/gstage_stats_test.c
-@@ -0,0 +1,158 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * RISC-V KVM G-stage binary stats test.
-+ *
-+ * Verify that per-VM G-stage page table and leaf mapping statistics
-+ * (pgtable_pages, pages_4k, pages_2m, pages_1g) stay accurate across
-+ * 4K mapping, write-protection, huge-page splitting, and memslot removal.
-+ */
-+#include <stdint.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <unistd.h>
-+
-+#include "kvm_util.h"
-+#include "kselftest.h"
-+#include "test_util.h"
-+
-+#define TEST_SLOT		1
-+#define TEST_GPA		0x10000000ULL
-+#define TEST_NR_4K_PAGES	16
-+
-+#define TEST_HUGE_SLOT		2
-+#define TEST_HUGE_GPA		0x20000000ULL
-+#define SZ_2M			(2ULL * 1024 * 1024)
-+#define TEST_NR_2M_PAGES	(SZ_2M / 4096)
-+
-+static void pre_fault_range(struct kvm_vcpu *vcpu, u64 gpa, u64 size)
-+{
-+	struct kvm_pre_fault_memory range = {
-+		.gpa = gpa,
-+		.size = size,
-+		.flags = 0,
-+	};
-+
-+	while (range.size) {
-+		int ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, &range);
-+
-+		TEST_ASSERT(!ret, "KVM_PRE_FAULT_MEMORY failed: %d (gpa=0x%llx, rem=0x%llx)",
-+			    ret, (unsigned long long)range.gpa,
-+			    (unsigned long long)range.size);
-+	}
-+}
-+
-+static void test_4k_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_init, pgtable_mapped;
-+	u64 expected_root_pages = 16384 / getpagesize();
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	pgtable_init = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT_EQ(pgtable_init, expected_root_pages);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
-+				    TEST_SLOT, TEST_NR_4K_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_GPA);
-+	memset(hva, 0x5a, TEST_NR_4K_PAGES * 4096);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+
-+	pgtable_mapped = vm_get_stat(vm, pgtable_pages);
-+	TEST_ASSERT(pgtable_mapped > pgtable_init,
-+		    "Expected pgtable_pages (%llu) > initial (%llu)",
-+		    (unsigned long long)pgtable_mapped,
-+		    (unsigned long long)pgtable_init);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	/* Re-faulting and write-protecting must not drift leaf counts. */
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_set_flags(vm, TEST_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	pre_fault_range(vcpu, TEST_GPA, TEST_NR_4K_PAGES * 4096);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_4K_PAGES);
-+
-+	vm_mem_region_delete(vm, TEST_SLOT);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+	TEST_ASSERT_EQ(vm_get_stat(vm, pages_1g), 0);
-+
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("4k_mapping_and_unmap\n");
-+}
-+
-+static void test_2m_split_lifecycle(void)
-+{
-+	struct kvm_vm *vm;
-+	struct kvm_vcpu *vcpu;
-+	u64 pgtable_before_split, pages_2m_mapped, pages_4k_mapped;
-+	void *hva;
-+
-+	vm = vm_create_barebones();
-+	vcpu = __vm_vcpu_add(vm, 0);
-+
-+	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS_THP, TEST_HUGE_GPA,
-+				    TEST_HUGE_SLOT, TEST_NR_2M_PAGES, 0);
-+	hva = addr_gpa2hva(vm, TEST_HUGE_GPA);
-+	madvise(hva, SZ_2M, MADV_HUGEPAGE);
-+	memset(hva, 0xa5, SZ_2M);
-+
-+	pre_fault_range(vcpu, TEST_HUGE_GPA, SZ_2M);
-+
-+	pages_2m_mapped = vm_get_stat(vm, pages_2m);
-+	pages_4k_mapped = vm_get_stat(vm, pages_4k);
-+	pgtable_before_split = vm_get_stat(vm, pgtable_pages);
-+
-+	if (pages_2m_mapped == 1) {
-+		TEST_ASSERT_EQ(pages_4k_mapped, 0);
-+
-+		if (get_kvm_param_bool("eager_page_split")) {
-+			/* Enabling dirty logging eagerly splits the 2M leaf into 512 4K leaves. */
-+			vm_mem_region_set_flags(vm, TEST_HUGE_SLOT, KVM_MEM_LOG_DIRTY_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), TEST_NR_2M_PAGES);
-+			TEST_ASSERT_EQ(vm_get_stat(vm, pgtable_pages), pgtable_before_split + 1);
-+		}
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_2m), 0);
-+		ksft_test_result_pass("2m_thp_and_dirty_log_split\n");
-+	} else {
-+		TEST_ASSERT_EQ(pages_2m_mapped, 0);
-+		TEST_ASSERT_EQ(pages_4k_mapped, TEST_NR_2M_PAGES);
-+
-+		vm_mem_region_delete(vm, TEST_HUGE_SLOT);
-+		TEST_ASSERT_EQ(vm_get_stat(vm, pages_4k), 0);
-+		ksft_test_result_pass("2m_slot_4k_fallback_and_unmap\n");
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+int main(void)
-+{
-+	ksft_print_header();
-+
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_BINARY_STATS_FD));
-+	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PRE_FAULT_MEMORY));
-+
-+	ksft_set_plan(2);
-+
-+	test_4k_lifecycle();
-+	test_2m_split_lifecycle();
-+
-+	ksft_finished();
-+}
--- 
-2.34.1
+> Why disable Zicfilp and Zicfiss in the ISA bitmaps by setting nousercfi,
+> though?  Aren't the validate functions just misusing riscv_nousercfi
+> instead of defining a clear detection mechanism?
 
+Then the kernel part, as you pointed out, the real issue seems to be the
+misuse of a user-mode facing variable in the kernel facing ISA bitmaps.
+So my next question is whether a new variable is needed (I tend to say
+yes) to record what hardware and SBI firmware support.
 
+In the current code riscv_nousercfi has "firmware refused shadow stack"
+(in head.S) merged with "kernel cmdline asked for user CFI off". I think
+this is a confusing design.
+
+It also leads to a bug actually. When the FWFT SHADOW_STACK call fails on
+a secondary hart, head.S stores the bcfi value to riscv_nousercfi (by
+then, the kernel cmdline parsing is already finished) and overwrites
+whatever the command line had set:
+
+	beqz a0, 1f
+	la a1, riscv_nousercfi
+	li a0, CMDLINE_DISABLE_RISCV_USERCFI_BCFI
+	REG_S a0, (a1)		/* a plain store, not an OR */
+
+With riscv_nousercfi=all or riscv_nousercfi=fcfi the fcfi bit is
+lost, so landing pads stay available to user space although the
+user asked to disable them. I see this under QEMU with 4 harts and
+an OpenSBI that refuses FWFT SHADOW_STACK: the boot log says
+"landing pad status : disabled", but prctl(PR_GET_CFI) and
+prctl(PR_SET_CFI) with PR_CFI_ENABLE both succeed.
+
+Two more things about the current code.
+
+1) head.S, on the boot hart and on secondary harts, only asks for and
+checks bcfi (SBI_FWFT_SHADOW_STACK). It does not do the same for
+fcfi (SBI_FWFT_LANDING_PAD). I can't tell if that is by design or an
+omission, so I only point it out and would like to hear opinions.
+
+2) The riscv_nousercfi test in riscv_cfilp_validate():
+
+	if (!IS_ENABLED(CONFIG_RISCV_USER_CFI) ||
+	    (riscv_nousercfi & CMDLINE_DISABLE_RISCV_USERCFI_FCFI))
+		return -EINVAL;
+
+is dead code, based on the reason I mentioned in my v1 commit
+message: the command line is parsed after the validation has run,
+and nothing else sets the fcfi bit.
+
+> I think the ISA bitmaps should consider whether Linux has the
+> extensions, which with standard SBI means a successfuly executed FWFT
+> set/get.
+>
+> Linux can then use the ISA bitmap to decide whether to use CFI for
+> kernel code, allow it in KVM guests, report it as available hardware
+> feature, or allow it in user mode.
+>
+> nousercfi seems like it should only restrict use of CFI in user mode.
+>
+> Thanks.
+
+In v2 I plan to add a separate flag for the result of the FWFT call in
+head.S (such as 'riscv_fwft_shstk_failed', the name is open), checked in
+riscv_cfiss_validate(), and to keep riscv_nousercfi for user mode
+only. It also fixes the secondary hart overwrite bug above.
+
+With that, the ISA bitmap validation does not read riscv_nousercfi
+any more, so KVM does not depend on riscv_nousercfi in any way.
+
+Radim, Anup, Paul, Deepak, what do you think?
+
+NOTE: today all the code discussed above is wrapped by
+CONFIG_RISCV_USER_CFI. With that set to n, the ISA bitmap never has
+Zicfilp or Zicfiss, so KVM guests cannot use them either.
+
+Guodong
 
 -- 
 kvm-riscv mailing list
