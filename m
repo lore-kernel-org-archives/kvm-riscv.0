@@ -2,78 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC805606A31F
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 14:52:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD61E606A68F
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1ZCbwuUJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zAHSZXBm;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=umKiIOJr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8S9SG9+xs5TDxUN+fL7Ph3NYUKz+VIqWrRqUDpUuFNM=; b=1ZCbwuUJm/HvZgKdz10qMAecI3
-	0/Gy3l68/CViBXbfed0mdGC4Gp2A6jLfrOUa8zChmOH0wWjMJ7bTGVRt0ktTo7LzEjoLAvaeL1FXS
-	6GY1pQnKpbvozlSARbMF2rbrZbqEL8mhRf1aMfN2lrLbe+sFfWgfuBIt7P28jGk4jPlSABuBj3FtL
-	3PhsncPvuloVLE3EFMwuHFcz6QgUWHqQtAFDJEDSgixBrVrYFTZfbnyVnVmL5S8jZ/sg+Opam++TT
-	S9rSpdeHNoY4l7htc2l+biNcb0Xd22ZQ7teGGF9GMKi88pRGRnFJ1cNh6jHcDKQX6xua14o9s8X2f
-	XcYZIdYw==;
+	bh=eGYG7CBJ10tORij3BLCosdmE4BiOuQ/rF8kvl6FnaGI=; b=zAHSZXBmlZ2JIEcEutZj0G5nnp
+	r5z41ALVVCIHxeF3LuHWBUgUA21xN9XF2JxKaDREJkIYj0ETK+uGdb+OXTqCv8u3xAlqi/z0ZJ0gr
+	TLWeXg/R67ir9rynt/E3+H5hK8PX8vMNH+P+B/kWorF4u0dtQCfI4Ag8GZzUIuqg3fhdWxLdwTl2q
+	YVJY6E0jYs+EkRM+PsMWx6VMXjdqJ5sEIiTTMHtOD6g0Fjj9ngy0APel6f21iuRv20QJGdQkBfesu
+	zZPjx3BwiohbsS8PtkFaYG7P1vVTWNsysh+hwCZb10NkVrdWWx9Aum2SmYWli3xMgK33dye9qg96h
+	Sxg4GHBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa5G-000000063r7-1pX4;
-	Mon, 07 Dec 2026 14:52:54 +0000
-Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
+	id 1xad1a-00000006oTZ-1hca;
+	Mon, 07 Dec 2026 18:01:18 +0000
+Received: from out-106.mta0.migadu.com ([2001:41d0:1004:224b::6a] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaa5C-000000063oo-0Chk;
-	Mon, 07 Dec 2026 14:52:53 +0000
-Received: from k3-03 (unknown [159.226.43.8])
-	by APP-05 (Coremail) with SMTP id zQCowAB31bopyBZrdfLHAg--.22010S2;
-	Mon, 07 Dec 2026 22:52:26 +0800 (CST)
-From: Tan Chi <tanchi25@mails.ucas.ac.cn>
-To: anup@brainfault.org
-Cc: atish.patra@linux.dev,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	andrew.jones@linux.dev,
-	radim.krcmar@oss.qualcomm.com,
-	nutty.liu@hotmail.com,
-	tjytimi@163.com,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: [PATCH] RISC-V: KVM: Fix CSR restore after vCPU migration
-Date: Mon,  7 Dec 2026 22:52:24 +0800
-Message-ID: <20261207145224.606771-1-tanchi25@mails.ucas.ac.cn>
-X-Mailer: git-send-email 2.53.0
+	id 1xad1Y-00000006oSI-0Wkb
+	for kvm-riscv@lists.infradead.org;
+	Mon, 07 Dec 2026 18:01:17 +0000
+X-Envelope-To: kvm-riscv@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=KPakIVUUX1nFfkc8alAOkVWcor08mfUYznoZ7rK50es=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796666473; v=1; x=1797271273;
+ b=umKiIOJrOhw0LMm04QDGrsmVKYWGWsxums9Y8OUBsfYiSfLgSqhld39PRBp1NS8r/Q3UCXXP
+ oYVHypgmH7P4EwN+ZORCl9K4KcnAc/yYAjEM5FiWVvb22LItT4Mf+54W7ZOfjz9+rz7oKZ44XP2
+ 8lj3GQlTU+FLp9BlQpNJoeU4=
+X-Envelope-To: kvm-riscv@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id d19ecd398fc2e52f;
+	Mon, 07 Dec 2026 18:01:13 +0000
+X-Mizu-Trace-ID: d19ecd398fc2e52f
+X-Migadu-Flow: FLOW_OUT
+From: Andrew Jones <andrew.jones@linux.dev>
+To: kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org
+Cc: wangxiang@iscas.ac.cn,
+	pbonzini@redhat.com,
+	thuth@redhat.com
+Subject: [kvm-unit-tests PATCH v4 01/11] acpi: Provide acpi_available
+Date: Mon,  7 Dec 2026 19:00:07 +0100
+Message-ID: <20261207180017.421875-2-andrew.jones@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
+References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: zQCowAB31bopyBZrdfLHAg--.22010S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxArW5CryUAw1fXry3XFWDArb_yoW5Ww18pF
-	Z3CrnY9r4rXryfC3WI9r4q9r1YvrZYg3WaqryUXFWftr4Yyry0yr4kKa4UAF98XF48ZFyI
-	vFyUWw1rua1DZw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr0_Cr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
-	v_Xryl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
-	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUnE_NDUUU
-	U
-X-CM-SenderInfo: pwdquxrlsvqzpdlo2hpxfd2hldfou0/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_065250_578219_B3656195 
-X-CRM114-Status: GOOD (  11.92  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_100116_303146_C6E7A142 
+X-CRM114-Status: UNSURE (   8.50  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,87 +80,79 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CSR restore fast path uses last_exit_cpu, which tracks the
-last guest exit rather than the last CSR restore.
+Both ACPI and a DT may be present. For example, firmware may provide
+ACPI tables for hardware discovery and a DT with initrd information in
+/chosen. Provide acpi_available() to determine when to use ACPI.
 
-Consider the following sequence:
+Opportunistically make efi_rsdp static since it's not directly accessed
+outside acpi.c and shouldn't be.
 
-1. A VCPU exits the guest on CPU0.
-2. Userspace modifies a CSR via KVM_SET_ONE_REG.
-3. The VCPU is loaded on CPU1, restoring CSRs and clearing
-   csr_dirty, but returns before guest entry due to a pending signal.
-4. The VCPU is reloaded on CPU0 with no other VCPU loaded on CPU0
-   in between.
-
-Since last_exit_cpu still points to CPU0 and csr_dirty is clear,
-CSR restoration is incorrectly skipped. The stale CSR values
-are then saved back to the VCPU context, losing the userspace
-update.
-
-Track the last CSR restore CPU separately using last_csr_cpu
-and invalidate it on VCPU reset.
-
-Tested on QEMU TCG with two harts. Without this fix, both the
-guest and KVM_GET_ONE_REG observe the stale VSSCRATCH value
-(0x100) instead of the value set by userspace (0x200).
-With this fix, both observe the expected value (0x200).
-
-Fixes: 1323a5cfe52c ("KVM: riscv: Skip CSR restore if VCPU is reloaded on the same core")
-Signed-off-by: Tan Chi <tanchi25@mails.ucas.ac.cn>
+Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- arch/riscv/include/asm/kvm_host.h | 3 +++
- arch/riscv/kvm/vcpu.c             | 6 +++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ lib/acpi.c | 18 ++++++++++++++----
+ lib/acpi.h |  6 ++++++
+ 2 files changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index bdce08ca4b1..521157a8eb5 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -184,6 +184,9 @@ struct kvm_vcpu_arch {
- 	/* Last Host CPU on which Guest VCPU exited */
- 	int last_exit_cpu;
+diff --git a/lib/acpi.c b/lib/acpi.c
+index 0440cddb9b54..168ec736845c 100644
+--- a/lib/acpi.c
++++ b/lib/acpi.c
+@@ -1,8 +1,8 @@
+ #include "libcflat.h"
+ #include "acpi.h"
  
-+	/* Last Host CPU on which Guest CSRs were restored */
-+	int last_csr_cpu;
+-#ifdef CONFIG_EFI
+-struct acpi_table_rsdp *efi_rsdp = NULL;
++#if defined(CONFIG_EFI)
++static struct acpi_table_rsdp *efi_rsdp;
+ 
+ void set_efi_rsdp(struct acpi_table_rsdp *rsdp)
+ {
+@@ -16,7 +16,12 @@ static struct acpi_table_rsdp *get_rsdp(void)
+ 
+ 	return efi_rsdp;
+ }
+-#else
 +
- 	/* ISA feature bits (similar to MISA) */
- 	DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
++bool acpi_available(void)
++{
++	return efi_rsdp != NULL;
++}
++#elif defined(__i386__) || defined(__x86_64__)
+ static struct acpi_table_rsdp *get_rsdp(void)
+ {
+ 	struct acpi_table_rsdp *rsdp;
+@@ -33,7 +38,12 @@ static struct acpi_table_rsdp *get_rsdp(void)
  
-diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
-index 1fe48918f52..def627cfdf2 100644
---- a/arch/riscv/kvm/vcpu.c
-+++ b/arch/riscv/kvm/vcpu.c
-@@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcpu, bool kvm_sbi_reset)
- 
- 	vcpu->arch.last_exit_cpu = -1;
- 
-+	vcpu->arch.last_csr_cpu = -1;
+ 	return rsdp;
+ }
+-#endif /* CONFIG_EFI */
 +
- 	cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
++bool acpi_available(void)
++{
++	return get_rsdp() != NULL;
++}
++#endif
  
- 	kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
-@@ -601,7 +603,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 	 */
- 	if (vcpu != __this_cpu_read(kvm_former_vcpu))
- 		__this_cpu_write(kvm_former_vcpu, vcpu);
--	else if (vcpu->arch.last_exit_cpu == cpu && !vcpu->arch.csr_dirty)
-+	else if (vcpu->arch.last_csr_cpu == cpu && !vcpu->arch.csr_dirty)
- 		goto csr_restore_done;
+ void *find_acpi_table_addr(u32 sig)
+ {
+diff --git a/lib/acpi.h b/lib/acpi.h
+index a62cd3a96c53..f0f4dbd163af 100644
+--- a/lib/acpi.h
++++ b/lib/acpi.h
+@@ -307,4 +307,10 @@ void set_efi_rsdp(struct acpi_table_rsdp *rsdp);
+ void *find_acpi_table_addr(u32 sig);
+ int acpi_table_parse_madt(enum acpi_madt_type mtype, acpi_table_handler handler);
  
- 	vcpu->arch.csr_dirty = false;
-@@ -640,6 +642,8 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 
- 	kvm_riscv_vcpu_aia_load(vcpu, cpu);
- 
-+	vcpu->arch.last_csr_cpu = cpu;
++#if defined(CONFIG_EFI) || defined(__i386__) || defined(__x86_64__)
++bool acpi_available(void);
++#else
++static inline bool acpi_available(void) { return false; }
++#endif
 +
- csr_restore_done:
- 	kvm_riscv_vcpu_timer_restore(vcpu);
- 
-
-base-commit: ffdc855900a894034a63a46d699e0326dea3c991
+ #endif
 -- 
-2.43.0
+2.56.1
 
 
 -- 
