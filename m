@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A61A606A685
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D268A606A689
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z8eQUqtZ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fid7QPMm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wHNx6EFm;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P3dex7uE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fBl6zv+USo8wkri+iTCwWWD+E8f7nFCA1vKDs/BZwwE=; b=z8eQUqtZs1tuXNM6i2GTeTqoNg
-	F4+PxHLxz6crQHouOnSrSYp12P4mdNdK4F6Sw3Qx/xdV9cFT1xcCb0U6nWZDJk2c4U3v+cl/oQS2W
-	5ivwANvRdHD6ERNCiXyMMMDyU3Y3enEQrKWiQq6UZZpBAgIE1KVDf+VAYoB1dMmJ/hvODqngdk2lJ
-	OUKBpjvB79eO0VW96WQiB2EgKOyrZl1RVJJDKPpzIocFMh5QsbSskcNOjOBs8ylbl/rhpmaTd6Nc1
-	ly5oz6VOO4YVeMukXvQHK2gyNzbMWnhNxaXsK+2HXBqxjbXVE4crdKWegtLXMvvsA/bWYOk9GUk09
-	n8ZwgjJA==;
+	bh=a7Cr3mDIdCI2taVsi/2gQtX5IUFUMy5aA0XAm+Qv7ZE=; b=wHNx6EFm2YZQdurpbd+d+N0Txa
+	mHsyJIN8Lvkdtiyoj/h8l+DBP1jyW7op+Rd4WpER3lPD3t/46l46nWzFPlVngxPNKAOa+NSx4dkMB
+	86nZJQb2z+HpHtltRs83SFqi0zMA8HDR+D8aVR7RhrvlkoeB3DQkdf3vLDbODcbBHB1JBRpED/p/S
+	ksMyQPc4pg4XbSgH/kGJ01un82QCFndG8MJ5R4a5l6GErMaA8eiAOQm5bt6w+N+wY+p864BJDWkPe
+	sO76zFUS2FHFxiNPkW6KRjF+dH5KRhXpqlFU6/a4Xhz/BdtIcuFGWeBAlnrHS/AnY0iWQRApWf//X
+	4S6InoVg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1m-00000006ocV-1Wys;
-	Mon, 07 Dec 2026 18:01:30 +0000
+	id 1xad1n-00000006odm-2NtD;
+	Mon, 07 Dec 2026 18:01:31 +0000
 Received: from out-114.mta0.migadu.com ([2001:41d0:1004:224b::72] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1j-00000006oYa-1MBY
+	id 1xad1j-00000006oZl-3GHv
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:28 +0000
+	Mon, 07 Dec 2026 18:01:29 +0000
 X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Fhgui1dqYnlbKF/ecwjY0GBKPseX1W3H6Yx/P97D+hQ=;
+DKIM-Signature: a=rsa-sha256; bh=rvH86K7u/G6zViaBSWRmGq/56oZ2QFng1Dm7BHYEeTM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666485; v=1; x=1797271285;
- b=fid7QPMmsGEUSeoE0gSproc07rNsVCRAgv/XTeoCs4R/nDHwE7VGNOdTX08SL6tmkGZoK+Se
- eVnYiUOZHx9mdMHs8TomG0wdaHmC77eAPP3sQgPw4houE5iSwCdZDsaaU63bQYTLS08bYbD3bjc
- mV7vYz0R5LS40ChgKPjfysWo=
+ t=1796666486; v=1; x=1797271286;
+ b=P3dex7uEjO3xmgAjKM0j/eHT39ejcQlS/aeYwUwnGBnZ+vv1er+kWEAn9t9WVR7PxDPbCn80
+ EmjoYYYnuahOpp3f7p5tmWKeQdRDg3FSL6J1gEChL0gh4/RcHbTYDzEGBNwPBommEoG8e6uzE91
+ aTc16a+drXJHH4H0dM9sN6fc=
 X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 1386796c16d93f66;
-	Mon, 07 Dec 2026 18:01:25 +0000
-X-Mizu-Trace-ID: 1386796c16d93f66
+Received: by smtp.migadu.com with ESMTPS id b499ab9ea6ff7c00;
+	Mon, 07 Dec 2026 18:01:26 +0000
+X-Mizu-Trace-ID: b499ab9ea6ff7c00
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -48,17 +48,17 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 09/11] riscv: Initialize ISA extensions for all harts at CPU setup
-Date: Mon,  7 Dec 2026 19:00:15 +0100
-Message-ID: <20261207180017.421875-10-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 10/11] riscv: Capture IMSIC addresses at boot time
+Date: Mon,  7 Dec 2026 19:00:16 +0100
+Message-ID: <20261207180017.421875-11-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100127_514909_01753328 
-X-CRM114-Status: GOOD (  11.61  )
+X-CRM114-CacheID: sfid-20261207_100127_966848_F2337747 
+X-CRM114-Status: GOOD (  22.22  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,73 +79,209 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xiang W <wangxiang@iscas.ac.cn>
+Tests may want to use the IMSICs for MSIs and the upcoming BRS tests
+want to confirm IMSICs are present. Provide those tests the S-mode
+interrupt file addresses at boot time. Parse DT IMSIC nodes from
+cpu_set_fdt() via imsic_init(). On ACPI, copy imsic_addr from the
+MADT RINTC entry only when an IMSIC structure is present; ACPI
+requires OSPM to ignore RINTC.imsic_addr otherwise.
 
-Move isa_init() from thread_info_init() into cpu_set_fdt() and
-cpu_set_acpi().
-
-thread_info_init() only promotes sscratch to the current hart's
-thread_info. cpu_has_extension() reads cpus[].isa from the boot
-hart, including for secondaries that have not started yet, so ISA
-parsing has to happen while enumerating CPUs.
-
+Co-authored-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/riscv/processor.c |  1 -
- lib/riscv/setup.c     | 13 +++++++++----
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ lib/riscv/asm/imsic.h     |  8 ++++
+ lib/riscv/asm/processor.h |  1 +
+ lib/riscv/imsic.c         | 87 +++++++++++++++++++++++++++++++++++++++
+ lib/riscv/setup.c         | 13 ++++++
+ riscv/Makefile            |  1 +
+ 5 files changed, 110 insertions(+)
+ create mode 100644 lib/riscv/asm/imsic.h
+ create mode 100644 lib/riscv/imsic.c
 
-diff --git a/lib/riscv/processor.c b/lib/riscv/processor.c
-index aa1ac417f1e9..4a520ef414ea 100644
---- a/lib/riscv/processor.c
-+++ b/lib/riscv/processor.c
-@@ -97,7 +97,6 @@ void thread_info_init(void)
- 	unsigned long hartid = csr_read(CSR_SSCRATCH);
- 	int cpu = hartid_to_cpu(hartid);
- 
--	isa_init(&cpus[cpu]);
- 	csr_write(CSR_SSCRATCH, &cpus[cpu]);
- }
- 
+diff --git a/lib/riscv/asm/imsic.h b/lib/riscv/asm/imsic.h
+new file mode 100644
+index 000000000000..c011b106da8c
+--- /dev/null
++++ b/lib/riscv/asm/imsic.h
+@@ -0,0 +1,8 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _ASMRISCV_IMSIC_H_
++#define _ASMRISCV_IMSIC_H_
++#include <asm/processor.h>
++
++void imsic_init(struct thread_info *ti);
++
++#endif /* _ASMRISCV_IMSIC_H_ */
+diff --git a/lib/riscv/asm/processor.h b/lib/riscv/asm/processor.h
+index 5a1df3557964..fa0c73567dec 100644
+--- a/lib/riscv/asm/processor.h
++++ b/lib/riscv/asm/processor.h
+@@ -16,6 +16,7 @@ struct thread_info {
+ 	unsigned long hartid;
+ 	unsigned long uid;
+ 	unsigned long isa[1];
++	phys_addr_t imsic_pa;		/* S-level interrupt file, INVALID_PHYS_ADDR if none */
+ 	unsigned long sp;
+ 	exception_fn exception_handlers[EXCEPTION_CAUSE_MAX];
+ 	exception_fn interrupt_handlers[INTERRUPT_CAUSE_MAX];
+diff --git a/lib/riscv/imsic.c b/lib/riscv/imsic.c
+new file mode 100644
+index 000000000000..392d9b280e5e
+--- /dev/null
++++ b/lib/riscv/imsic.c
+@@ -0,0 +1,87 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * IMSIC support
++ */
++#include <libcflat.h>
++#include <acpi.h>
++#include <bitops.h>
++#include <devicetree.h>
++#include <asm/imsic.h>
++#include <asm/processor.h>
++
++struct imsic_info {
++	unsigned long hartid;
++	phys_addr_t imsic_pa;
++};
++
++static void imsic_parse_fdt(int cpu_node, u64 hartid, void *data)
++{
++	struct imsic_info *info = (struct imsic_info *)data;
++	const void *fdt = dt_fdt();
++	int intc, node = -1;
++	u32 phandle;
++
++	if (info->hartid != hartid)
++		return;
++
++	info->imsic_pa = INVALID_PHYS_ADDR;
++
++	intc = fdt_subnode_offset(fdt, cpu_node, "interrupt-controller");
++	if (intc < 0)
++		return;
++
++	phandle = fdt_get_phandle(fdt, intc);
++
++	while ((node = fdt_node_offset_by_compatible(fdt, node, "riscv,imsics")) >= 0) {
++		struct dt_pbus_reg reg;
++		const fdt32_t *prop;
++		u64 stride, off;
++		u32 guest_bits;
++		int len, i;
++
++		prop = fdt_getprop(fdt, node, "interrupts-extended", &len);
++		if (!prop)
++			continue;
++
++		/* <phandle irq> pairs, since cpu-intc has #interrupt-cells = 1 */
++		for (i = 0; i + 1 < len / (int)sizeof(fdt32_t); i += 2) {
++			if (fdt32_to_cpu(prop[i]) == phandle &&
++			    fdt32_to_cpu(prop[i + 1]) == IRQ_S_EXT)
++				break;
++		}
++		if (i + 1 >= len / (int)sizeof(fdt32_t))
++			continue;
++
++		prop = fdt_getprop(fdt, node, "riscv,guest-index-bits", &len);
++		guest_bits = prop && len == sizeof(fdt32_t) ? fdt32_to_cpu(*prop) : 0;
++		stride = BIT_ULL(guest_bits) * SZ_4K;
++		off = (i / 2) * stride;
++
++		for (i = 0; dt_pbus_translate_node(node, i, &reg) == 0; i++) {
++			if (off < reg.size) {
++				assert(reg.size - off >= SZ_4K);
++				info->imsic_pa = reg.addr + off;
++				return;
++			}
++			off -= ALIGN(reg.size, stride);
++		}
++		assert_msg(false, "IMSIC interrupt file beyond reg regions");
++	}
++}
++
++void imsic_init(struct thread_info *ti)
++{
++	struct imsic_info info = {
++		.hartid = ti->hartid,
++	};
++	int ret;
++
++	if (acpi_available()) {
++		return;
++	} else {
++		ret = dt_for_each_cpu_node(imsic_parse_fdt, &info);
++		assert(ret == 0);
++	}
++
++	ti->imsic_pa = info.imsic_pa;
++}
 diff --git a/lib/riscv/setup.c b/lib/riscv/setup.c
-index 1dacdf519172..40e481ee3edb 100644
+index 40e481ee3edb..1be7d4bf366a 100644
 --- a/lib/riscv/setup.c
 +++ b/lib/riscv/setup.c
 @@ -17,6 +17,7 @@
  #include <on-cpus.h>
  #include <vmalloc.h>
  #include <asm/csr.h>
-+#include <asm/isa.h>
++#include <asm/imsic.h>
+ #include <asm/isa.h>
  #include <asm/mmu.h>
  #include <asm/page.h>
- #include <asm/processor.h>
-@@ -61,10 +62,13 @@ static int cpu_set_acpi(struct acpi_subtable_header *header)
- 	cpus[cpu].hartid = intc->hart_id;
- 	cpus[cpu].uid = intc->uid;
+@@ -51,6 +52,14 @@ uint64_t timebase_frequency;
+ static struct mem_region riscv_mem_regions[NR_MEM_REGIONS + 1];
  
--	if (intc->flags & ACPI_MADT_ENABLED) {
--		if (!sbi_hart_get_status(cpus[cpu].hartid).error)
--			set_cpu_present(cpu, true);
--	}
-+	if (!(intc->flags & ACPI_MADT_ENABLED))
-+		return 0;
+ #ifdef CONFIG_EFI
++static bool has_imsic = false;
 +
-+	isa_init(&cpus[cpu]);
++static int acpi_find_imsic(struct acpi_subtable_header *header)
++{
++	has_imsic = true;
++	return 0;
++}
 +
-+	if (!sbi_hart_get_status(cpus[cpu].hartid).error)
-+		set_cpu_present(cpu, true);
+ static int cpu_set_acpi(struct acpi_subtable_header *header)
+ {
+ 	int cpu = nr_cpus++;
+@@ -65,6 +74,8 @@ static int cpu_set_acpi(struct acpi_subtable_header *header)
+ 	if (!(intc->flags & ACPI_MADT_ENABLED))
+ 		return 0;
  
- 	return 0;
- }
-@@ -78,6 +82,7 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
++	/* RINTC.imsic_addr is ignored unless an IMSIC MADT structure is present. */
++	cpus[cpu].imsic_pa = has_imsic ? intc->imsic_addr : INVALID_PHYS_ADDR;
+ 	isa_init(&cpus[cpu]);
+ 
+ 	if (!sbi_hart_get_status(cpus[cpu].hartid).error)
+@@ -82,6 +93,7 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
  
  	cpus[cpu].cpu = cpu;
  	cpus[cpu].hartid = regval;
-+	isa_init(&cpus[cpu]);
++	imsic_init(&cpus[cpu]);
+ 	isa_init(&cpus[cpu]);
  
  	if (!sbi_hart_get_status(cpus[cpu].hartid).error)
- 		set_cpu_present(cpu, true);
+@@ -91,6 +103,7 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
+ static void cpu_init_acpi(void)
+ {
+ #ifdef CONFIG_EFI
++	acpi_table_parse_madt(ACPI_MADT_TYPE_IMSIC, acpi_find_imsic);
+ 	acpi_table_parse_madt(ACPI_MADT_TYPE_RINTC, cpu_set_acpi);
+ #else
+ 	assert_msg(false, "ACPI not available");
+diff --git a/riscv/Makefile b/riscv/Makefile
+index 348a30a77df9..f90992ab0b71 100644
+--- a/riscv/Makefile
++++ b/riscv/Makefile
+@@ -39,6 +39,7 @@ cflatobjs += lib/on-cpus.o
+ cflatobjs += lib/vmalloc.o
+ cflatobjs += lib/riscv/bitops.o
+ cflatobjs += lib/riscv/delay.o
++cflatobjs += lib/riscv/imsic.o
+ cflatobjs += lib/riscv/io.o
+ cflatobjs += lib/riscv/isa.o
+ cflatobjs += lib/riscv/mmu.o
 -- 
 2.56.1
 
