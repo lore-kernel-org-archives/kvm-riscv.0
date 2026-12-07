@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4246E606A334
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF95606A339
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NDn9MOuh;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z40V3/48
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IxN2WvBg;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ImL/MHum
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S4DAGkNc14ZviMlzpwRX/60iczsLL7x3vKWLWl4foEI=; b=NDn9MOuhhWI80F/TNTR7o4MHNl
-	CKC8QogE3ows2FwjnCxFd9dzGcFhK337XDFEYO/I7fwOK2JF+mtC13dR878iGUzgkLvq1acw2q4lh
-	svupTn3qKJ5jcqs3KqnBZsrMBq3Dnf+cbsOqCsyRNA0Ak7UW7DjBBntRyRm8rR39kh6oDUYR7U4OR
-	HMn0kJQzujlXWZE6Xz/wtWgNLn05yV2FpzFnemID6P281FjtKBXfKCjNCT++aUbRH/VnbOsU5LxEg
-	B2cMtMGKHUZBhFEAK+cnX0S16vMgMp5FPSR8sLxx6/et97wGnMRZ4YCCmrE/6wOf7ysmi91UvjK/X
-	RisGxheA==;
+	bh=dR0XanRiQbjfMI965yUI9gVGukNQkNeEnQ69LXn9Drc=; b=IxN2WvBgd62vz0QEtMh13A8JMK
+	LT2X+MosGK2mn6Ra/u+Xq8FRA74l4YzCftrfvtqUVbmWNX6Fzc5m9igxSDpu1r/i1PUX8iLi2rAmb
+	zfIB5PJB5jDH77gU7OLSjpUtVkEH5sBRTdPf2IQ8gUfS1+GmyrC5D0YT/0Sl09VjQ2oVOLoFR7WUj
+	FLEbeVvND1ipXORZqdmjvvgAU26fpysvx+ZtCURU8QWBRta7M9GqVVHJXRCb+Rd0CRl5FoNjJogJk
+	/uJItkE81AA3sznJEIZovGU7E7uzDRzxUEo7oSIFeQ2HAwCmqcVKsS0uoamBRJagucxcF+l6RMnTZ
+	brMJF1Hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1g-00000006oWs-02Gt;
-	Mon, 07 Dec 2026 18:01:24 +0000
-Received: from out-108.mta0.migadu.com ([2001:41d0:1004:224b::6c] helo=mta0.migadu.com)
+	id 1xad1i-00000006oYy-0TZH;
+	Mon, 07 Dec 2026 18:01:26 +0000
+Received: from out-111.mta0.migadu.com ([2001:41d0:1004:224b::6f] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1b-00000006oTQ-450B
+	id 1xad1e-00000006oUi-129W
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:21 +0000
+	Mon, 07 Dec 2026 18:01:24 +0000
 X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Rn6UepYTRY4H39qcglFeiskkrdkLksDoBpwYi9Se7Qc=;
+DKIM-Signature: a=rsa-sha256; bh=7jmAFAPJ8C0wsqhN1Nvhv+ewv7VYZWpWWLngwPwQNfQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666478; v=1; x=1797271278;
- b=Z40V3/48nuub/i39qGpQo0qPQ/SvA80WFocaYuy/InoTHm6YyZAe0UVfyLYDQudQWWyj619D
- 8zmFcyIPcF467R3m3zKGCgUbzhruvPGaZoXNeCrR83nTOqdpKnOSfNDdGrla9OnIF6i8b1RKQfg
- l99aLe4cqouphVwzpunXa/Po=
+ t=1796666480; v=1; x=1797271280;
+ b=ImL/MHumBzSQQk7EsIqK37R0cGOYhNBtEWAp36kLK6iLiuT6V9Xj87IyrRPt0/nmsIZFhtP+
+ sLGyqCruwTou+F2BDBCbv2E8aPC7jctutBrsMpmz5Fdkjk/u+ZSAq881IblVJ5MKVxMtmAt7sUs
+ TE66S+rhJsY7qGehQWx5Nc1c=
 X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id ed624d02401a63ef;
-	Mon, 07 Dec 2026 18:01:17 +0000
-X-Mizu-Trace-ID: ed624d02401a63ef
+Received: by smtp.migadu.com with ESMTPS id 808cd24cdb82107e;
+	Mon, 07 Dec 2026 18:01:20 +0000
+X-Mizu-Trace-ID: 808cd24cdb82107e
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -48,17 +48,17 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 04/11] riscv: Add ACPI support for CPU initialization
-Date: Mon,  7 Dec 2026 19:00:10 +0100
-Message-ID: <20261207180017.421875-5-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 06/11] riscv: Add ACPI support for ISA string discovery
+Date: Mon,  7 Dec 2026 19:00:12 +0100
+Message-ID: <20261207180017.421875-7-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100120_152063_84AA8993 
-X-CRM114-Status: GOOD (  15.86  )
+X-CRM114-CacheID: sfid-20261207_100122_928227_D3EB265D 
+X-CRM114-Status: GOOD (  17.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,157 +81,216 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang W <wangxiang@iscas.ac.cn>
 
-When a DT is not provided, discover harts from the MADT RINTC
-subtables (ACPI 6.6 type 24) instead of aborting in cpu_init_acpi().
+When a DT is not provided, walk the RHCT Hart Info nodes and parse
+the referenced ISA String node instead of aborting in isa_init()
+and cpu_has_extension_name().
 
-Parse each RINTC entry for hart_id and ACPI UID, record them in
-thread_info, and mark the CPU present only if it is Enabled in
-the RINTC flags and SBI reports the hart as available.
+Match the current hart by ACPI UID (DT still matches by hartid)
+and feed the ISA string into the existing isa_parse() helper so
+extension detection is shared by both firmware descriptions.
 
-Also add the RINTC MADT structure and the MADT types introduced
-after GENERIC_TRANSLATOR so the RISC-V interrupt controller
-entries can be identified.
+Rename isa_info.hartid to isa_info.id so the same iterator state
+can hold either identifier.
 
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/acpi.h                | 27 ++++++++++++++++++++++++++-
- lib/riscv/asm/processor.h |  1 +
- lib/riscv/setup.c         | 33 +++++++++++++++++++++++++++++----
- 3 files changed, 56 insertions(+), 5 deletions(-)
+ lib/acpi.h      |  28 +++++++++++++
+ lib/riscv/isa.c | 109 ++++++++++++++++++++++++++++++++++++++----------
+ 2 files changed, 116 insertions(+), 21 deletions(-)
 
 diff --git a/lib/acpi.h b/lib/acpi.h
-index f0f4dbd163af..89ae1398cca5 100644
+index 4d3aa017c6f9..79fa2c8868bf 100644
 --- a/lib/acpi.h
 +++ b/lib/acpi.h
-@@ -226,6 +226,19 @@ struct acpi_madt_generic_translator {
- 	u32 reserved2;
+@@ -334,6 +334,34 @@ struct acpi_table_rhct {
+ 	u32 node_offset;
  };
  
-+/* 24: RISC-V Interrupt Controller (RINTC) Structure (ACPI 6.6) */
-+struct acpi_madt_rintc {
-+	struct acpi_subtable_header header;
-+	u8 version;
-+	u8 reserved;		/* reserved - must be zero */
-+	u32 flags;
-+	u64 hart_id;
-+	u32 uid;
-+	u32 ext_intc_id;
-+	u64 imsic_addr;
-+	u32 imsic_size;
++#define ACPI_RHCT_NODE_HEADER_DEF \
++	u16 type;	\
++	u16 length;	\
++	u16 revision;	\
++
++struct acpi_rhct_node {
++	ACPI_RHCT_NODE_HEADER_DEF
++	char data[];
 +};
 +
- /* Values for MADT subtable type in struct acpi_subtable_header */
++enum acpi_rhct_node_type {
++	ACPI_RHCT_NODE_TYPE_ISA_STRING = 0x0,
++	ACPI_RHCT_NODE_TYPE_HART_INFO = 0xFFFF
++};
++
++struct acpi_rhct_node_isa_string {
++	ACPI_RHCT_NODE_HEADER_DEF
++	u16 isa_length;
++	char isa[];
++};
++
++struct acpi_rhct_node_hart_info {
++	ACPI_RHCT_NODE_HEADER_DEF
++	u16 num_offsets;
++	u32 uid;
++	u32 nodes[];
++};
++
+ /* Reset to default packing */
+ #pragma pack()
  
- enum acpi_madt_type {
-@@ -245,7 +258,19 @@ enum acpi_madt_type {
- 	ACPI_MADT_TYPE_GENERIC_MSI_FRAME = 13,
- 	ACPI_MADT_TYPE_GENERIC_REDISTRIBUTOR = 14,
- 	ACPI_MADT_TYPE_GENERIC_TRANSLATOR = 15,
--	ACPI_MADT_TYPE_RESERVED = 16	/* 16 and greater are reserved */
-+	ACPI_MADT_TYPE_MULTIPROC_WAKEUP = 16,
-+	ACPI_MADT_TYPE_CORE_PIC = 17,
-+	ACPI_MADT_TYPE_LIO_PIC = 18,
-+	ACPI_MADT_TYPE_HT_PIC = 19,
-+	ACPI_MADT_TYPE_EIO_PIC = 20,
-+	ACPI_MADT_TYPE_MSI_PIC = 21,
-+	ACPI_MADT_TYPE_BIO_PIC = 22,
-+	ACPI_MADT_TYPE_LPC_PIC = 23,
-+	ACPI_MADT_TYPE_RINTC = 24,
-+	ACPI_MADT_TYPE_IMSIC = 25,
-+	ACPI_MADT_TYPE_APLIC = 26,
-+	ACPI_MADT_TYPE_PLIC = 27,
-+	ACPI_MADT_TYPE_RESERVED = 28	/* 28 and greater are reserved */
+diff --git a/lib/riscv/isa.c b/lib/riscv/isa.c
+index d55e69b05878..f620827c9e6b 100644
+--- a/lib/riscv/isa.c
++++ b/lib/riscv/isa.c
+@@ -13,7 +13,7 @@
+ typedef void (*isa_func_t)(const char *, int, void *);
+ 
+ struct isa_info {
+-	unsigned long hartid;
++	unsigned long id;
+ 	isa_func_t func;
+ 	void *data;
  };
+@@ -75,7 +75,7 @@ static void isa_parse_fdt(int cpu_node, u64 hartid, void *data)
+ 	const struct fdt_property *prop;
+ 	int len;
  
- /* MADT Local APIC flags */
-diff --git a/lib/riscv/asm/processor.h b/lib/riscv/asm/processor.h
-index a3dab064691c..5a1df3557964 100644
---- a/lib/riscv/asm/processor.h
-+++ b/lib/riscv/asm/processor.h
-@@ -14,6 +14,7 @@ typedef void (*exception_fn)(struct pt_regs *);
- struct thread_info {
- 	int cpu;
- 	unsigned long hartid;
-+	unsigned long uid;
- 	unsigned long isa[1];
- 	unsigned long sp;
- 	exception_fn exception_handlers[EXCEPTION_CAUSE_MAX];
-diff --git a/lib/riscv/setup.c b/lib/riscv/setup.c
-index 5073ba1d5051..1dacdf519172 100644
---- a/lib/riscv/setup.c
-+++ b/lib/riscv/setup.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2023, Ventana Micro Systems Inc., Andrew Jones <ajones@ventanamicro.com>
-  */
- #include <libcflat.h>
-+#include <acpi.h>
- #include <alloc.h>
- #include <alloc_page.h>
- #include <alloc_phys.h>
-@@ -48,6 +49,27 @@ uint64_t timebase_frequency;
+-	if (hartid != info->hartid)
++	if (hartid != info->id)
+ 		return;
  
- static struct mem_region riscv_mem_regions[NR_MEM_REGIONS + 1];
+ 	prop = fdt_get_property(dt_fdt(), cpu_node, "riscv,isa", &len);
+@@ -84,44 +84,111 @@ static void isa_parse_fdt(int cpu_node, u64 hartid, void *data)
+ 	isa_parse(prop->data, len, info);
+ }
  
+-static void isa_init_acpi(void)
 +#ifdef CONFIG_EFI
-+static int cpu_set_acpi(struct acpi_subtable_header *header)
++static void isa_parse_acpi(struct acpi_table_rhct *rhct,
++			   struct acpi_rhct_node_hart_info *hart_info, void *data)
+ {
+-	assert_msg(false, "ACPI not supported");
++	struct isa_info *info = (struct isa_info *)data;
++	struct acpi_rhct_node_isa_string *isa_string;
++	struct acpi_rhct_node *node;
++	u32 offset;
++
++	assert(hart_info->length >= sizeof(*hart_info));
++	if (hart_info->uid != info->id)
++		return;
++
++	assert(sizeof(*hart_info) + hart_info->num_offsets * sizeof(hart_info->nodes[0]) <=
++	       hart_info->length);
++	for (int i = 0; i < hart_info->num_offsets; i++) {
++		offset = hart_info->nodes[i];
++		assert(offset >= rhct->node_offset && offset <= rhct->length - sizeof(*node));
++		node = (void *)rhct + offset;
++		assert(node->length >= sizeof(*node) && node->length <= rhct->length - offset);
++		if (node->type == ACPI_RHCT_NODE_TYPE_ISA_STRING) {
++			isa_string = (void *)node;
++			assert(node->length >= sizeof(*isa_string));
++			assert(isa_string->isa_length >= sizeof("rv64"));
++			assert(sizeof(*isa_string) + isa_string->isa_length <= node->length);
++			assert(isa_string->isa[isa_string->isa_length - 1] == '\0');
++			isa_parse(isa_string->isa, isa_string->isa_length, info);
++		}
++	}
++}
++
++static int acpi_rhct_for_each_hart(void (*func)(struct acpi_table_rhct *,
++						struct acpi_rhct_node_hart_info *,
++						void *), void *data)
 +{
-+	int cpu = nr_cpus++;
-+	struct acpi_madt_rintc *intc = (void *)header;
++	struct acpi_rhct_node_hart_info *hart_info;
++	struct acpi_table_rhct *rhct;
++	struct acpi_rhct_node *node;
++	u32 offset;
 +
-+	assert_msg(cpu < NR_CPUS, "Number cpus exceeds maximum supported (%d).", NR_CPUS);
++	rhct = find_acpi_table_addr(RHCT_SIGNATURE);
++	if (!rhct || rhct->length < sizeof(*rhct))
++		return -1;
 +
-+	cpus[cpu].cpu = cpu;
-+	cpus[cpu].hartid = intc->hart_id;
-+	cpus[cpu].uid = intc->uid;
++	offset = rhct->node_offset;
++	if (offset < sizeof(*rhct) || offset > rhct->length)
++		return -1;
 +
-+	if (intc->flags & ACPI_MADT_ENABLED) {
-+		if (!sbi_hart_get_status(cpus[cpu].hartid).error)
-+			set_cpu_present(cpu, true);
++	for (int i = 0; i < rhct->node_count; i++) {
++		if (offset > rhct->length - sizeof(*node))
++			return -1;
++
++		node = (void *)rhct + offset;
++		if (node->length < sizeof(*node) || node->length > rhct->length - offset)
++			return -1;
++
++		if (node->type == ACPI_RHCT_NODE_TYPE_HART_INFO) {
++			hart_info = (void *)node;
++			func(rhct, hart_info, data);
++		}
++
++		offset += node->length;
 +	}
 +
 +	return 0;
 +}
 +#endif
 +
- static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
- {
- 	int cpu = nr_cpus++;
-@@ -63,7 +85,11 @@ static void cpu_set_fdt(int fdtnode __unused, u64 regval, void *info __unused)
- 
- static void cpu_init_acpi(void)
- {
++static void isa_parse_info(int cpu, struct isa_info *info)
++{
++	int ret;
++
++	if (acpi_available()) {
 +#ifdef CONFIG_EFI
-+	acpi_table_parse_madt(ACPI_MADT_TYPE_RINTC, cpu_set_acpi);
++		info->id = cpus[cpu].uid;
++		ret = acpi_rhct_for_each_hart(isa_parse_acpi, info);
++		assert_msg(ret == 0, "ACPI: Failed to parse RHCT");
 +#else
- 	assert_msg(false, "ACPI not available");
++		assert_msg(false, "ACPI not available");
 +#endif
++	} else {
++		info->id = cpus[cpu].hartid;
++		ret = dt_for_each_cpu_node(isa_parse_fdt, info);
++		assert_msg(ret == 0, "DeviceTree: Failed to parse \"riscv,isa\"");
++	}
  }
  
- static void cpu_init(void)
-@@ -71,11 +97,11 @@ static void cpu_init(void)
- 	int ret, me;
+ void isa_init(struct thread_info *ti)
+ {
+ 	struct isa_info info = {
+-		.hartid = ti->hartid,
+ 		.func = isa_bit,
+ 		.data = ti,
+ 	};
+-	int ret;
  
- 	nr_cpus = 0;
--	if (dt_available()) {
-+	if (acpi_available()) {
-+		cpu_init_acpi();
-+	} else {
- 		ret = dt_for_each_cpu_node(cpu_set_fdt, NULL);
- 		assert(ret == 0);
+-	if (acpi_available()) {
+-		isa_init_acpi();
 -	} else {
--		cpu_init_acpi();
- 	}
+-		ret = dt_for_each_cpu_node(isa_parse_fdt, &info);
+-		assert(ret == 0);
+-	}
++	isa_parse_info(ti->cpu, &info);
+ }
  
- 	me = hartid_to_cpu(csr_read(CSR_SSCRATCH));
-@@ -226,7 +252,6 @@ void setup(const void *fdt, phys_addr_t freemem_start)
+ bool cpu_has_extension_name(int cpu, const char *ext)
+ {
+ 	struct isa_info info = {
+-		.hartid = cpus[cpu].hartid,
+ 		.func = isa_name,
+ 		.data = &(struct isa_check){ .ext = ext, },
+ 	};
+ 	struct isa_check *check = info.data;
+-	int ret;
+-
+-	if (dt_available()) {
+-		ret = dt_for_each_cpu_node(isa_parse_fdt, &info);
+-		assert(ret == 0);
+-	} else {
+-		assert_msg(false, "ACPI not supported");
+-	}
  
- #ifdef CONFIG_EFI
- #include <efi.h>
--#include <acpi.h>
- 
- extern unsigned long exception_vectors;
- extern unsigned long boot_hartid;
++	isa_parse_info(cpu, &info);
+ 	return check->found;
+ }
 -- 
 2.56.1
 
