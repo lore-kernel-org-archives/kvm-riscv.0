@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3BC606A6AD
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 13:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E94606A337
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 14:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y4w4vFwL;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=mTL3+lcu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G3kryfpD;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=YuJXCkQG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:References:
+	In-Reply-To:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5mkZiLa9X7C4xrPGpXZQsh31IeR7cmQcvrIKiBj+m20=; b=y4w4vFwLzBtyfQtc5m35mDcW/g
-	pzSOLzV/hnx0iNlS5C+x1mjN6Hrt5Nn/VSbUvYkAfBX4nYf82yNU3NB+utpjBQcJsUj9XcOvPuKvx
-	KaLhKP1eTsUfhQg4q/bttNhRFXzJeU+bBFLsMoPTHCYVPrVETgfnTLr3mSF0buABusVB/uhyHhnF3
-	w6cMGkjo/3pM50n+yjw9/PELtPLsXkuuDr5a1CS1hFgqekwWbNYzkAMlMDzmOIIRVEkLUzrH8Yvix
-	I0Zj3Chhq1JIdG1X+yj0x+3Rp512n7Zn71YgrtJc1sUrGCjgIlfMt5Zr3lfyun6Rl1SQToNOUE6cE
-	Eis62COg==;
+	bh=G4fLlnnvR8b0JK9WH1eG9eq4Rj6giAZitBTZ7/zpAfo=; b=G3kryfpDyiTOHZbho6/09NS2wE
+	DXGY26D66KpDWjcPx+53Bflm4lUirtNlXiEpba9kaPavaVdzua5RiAQzMa3GUcGGGxvsFFSD6EgFx
+	PmUpgtqn+rsoTQWd7o1lYKJCnbh2I9JX5D/c/WYbzcdD2uOu6ESrayGRSojmuv2+V564rSFsZfxoM
+	J4td0ziOMJqON58bX4gqwXKfrvxcUua9JKCedJPB0YZwoFCY/OQgjvRMwC81ZC0dJ/QVB1q6fMAMN
+	LXbgBvHDURR3FuVtj8HvHFBQTx7slOBYDONuaDOzNKcPb+zQmaM8jykS93onRiALB4Edipkuo2cC6
+	98a5n9hA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxI-00000005poW-1s5O;
-	Mon, 07 Dec 2026 13:40:36 +0000
-Received: from mail-japaneastazolkn19012052.outbound.protection.outlook.com ([52.103.43.52] helo=TYPPR03CU001.outbound.protection.outlook.com)
+	id 1xaZRS-00000005vbB-0vhx;
+	Mon, 07 Dec 2026 14:11:46 +0000
+Received: from mail-koreacentralazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d40f::3] helo=SEYPR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaYxE-00000005plw-45Lu;
-	Mon, 07 Dec 2026 13:40:34 +0000
+	id 1xaZRP-00000005vaF-3Txi;
+	Mon, 07 Dec 2026 14:11:45 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gY8mNvjN7pTQgiI2KoklOgRm5/qvAfoKD5wTJQpPHZGqQhl1T4VoV0hYhRTC+bBqrSV5wupOyjYB7MNE/CQ85FCIhkihfNreHmfrkN4+lrbCVDlZQ14ZTP2bITa9p6dPju6bRd1v9OFJBoFr4y488T5MS3tk41aZ0CpA0Vl1cqrRszngAstwiSWfhUkKP+1klze+OABwy/V1REaxINfxiqC8bwyuUZ5G82Zz6rfip+4Kejmstc68Onjnthi23XmIWNMTuFUq/7ffEMRJ6TwHsBk7M3oXjvTF5XMBw6zr6s6cjBonKRx+y4R+ONN+4w/gw74A72DmC4lk9is4v3KExw==
+ b=glSw4/CETewAWmajkCpCdqY7WkeuiDXI6uxqu5saamxwpbvoxYZICJKXZdNuqXBRjIbScyh/CCjcBxgRI39HEsRz158sXRR0qRyV+xS9p6RUbQyBbFdmI+/gYrwiPHuRk8wi/0riU9ZPh8xF28Eh7YEB+G5jd14EnsvajXq2tLBurL2jJTgDKkz5dC29o6esmKShZ2Bkq6xWjl7NCPwqsGZmCuBdQ94Jj0d/vh9iUGRfI/B+D8+8HAODa/bWatH+hRgyVMwc9cchnqL/QIS/OLYCPsnP3iC38szTSu4bRoPlKZodvyCb9r3TSeZa9UkmSXNPfjTHynUK3H3EqwJpgg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=om9Y/qwRpap+kmVW3a3VDLf7VPnGl1hP1f6CZc0tq5Y=;
- b=P2EEZq3AD0gX3gRtR2A/wd8kpgFuy8VWf3cnVAXwdwKW5M83qzo3dwp3mHKGr6tlmlkRKJw7uq0OBiwIfa7zKcXNqVwSj+lN2NeSfUFGBFJtPu4yHp5GwQNpQh405eHkX0wfZPbA4PnR/W6HjvMrh1S4FjkRlJ+O8OZAWeXMMGrkskyXe9i+vDa0r/AAsdNy6yedYtg1gTOM5rirXOEs7M0hogOW8XkVeN40Hb9b/PCSgSqRJNTNURDXOcLr21etPGw6AvKpcTo1E2X2eIGmHMIOz/JVbfROQhVemh8beciOjMUZWZXFcmulBj1w6dvTVq9/6dnpHE5VPSxyinniqw==
+ bh=Ma3FRyIKy34S8N0AGbzRioW8hL1xJqnYmFY8a3g1zBI=;
+ b=lRfrPvOUp3k+jLDJZo2M8qAgs2H1bNbHZWgX7SCRYWVxumjQIPS9p09eWF1upGI4g/yD9Pb0AXpnCmwxbpT8/HJA7waSPvzBUjiyJwMHppc0g9IVX6MY5hnVP/+SVEq/sbESBJPE+vdjPjqEf9c9l9XIGiuq5yc4NRPApI26BWkdlcz+uDa1p0an5HjmYXA5F04lztjGYbQOq/Rg1eLT9h7X9LorwUcyvqvETXfEzVEX19mSQEOBWan0//KB91hbGz4smAL/nzJshkcDgYjzlUAp9Z10OLjqDo8XyOI0mt+A7GMntx2z54Ewpo8s/oo33gn0zKm4VB+5g5F/z9/F2Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=om9Y/qwRpap+kmVW3a3VDLf7VPnGl1hP1f6CZc0tq5Y=;
- b=mTL3+lcuD20KfXRwWZaiMMU7P8XzIei9LeSeHnu/Udsuqn4VZQFWxqVv6fISOkmiknubBRStb4BNR65Y/2ajnOu9M83J5Qz2LOCNOAxWBDMcipsfnJ9zlKfOOZL9NLv/cQANIHNkT4HATDHWJxpbM6+Qq9/HQprcIeYz5YxYpHgh/01njMCRyGu6FHqbxXxhPstQOGVkakmGBNV25NpGWqb+4REDT+pyyRMnnnX96TvwCw5D/P9TjQETKwYeMrZc3AuWbppq6d+7RNqmZpi3l8Qn1evYPXirAUHybUN1LpovH7IqLq6FFqtc/zLFAMDrEBjx86ESo4siSO4BtGVf+g==
+ bh=Ma3FRyIKy34S8N0AGbzRioW8hL1xJqnYmFY8a3g1zBI=;
+ b=YuJXCkQGgw4IPUXN2xRY2GALg71N139TjLQAgMyrZDuw8dsHbA+i9HBvEYNkcm5/tO/wLF23ht8DkQ6GZGwYBvD8h7+Y3HimdEsYcZWpoVGC0ox9N3ekglpNpiG5BFivbSySoWpsyljCV261e78y8s5OeCwtQ7ZFG5/1At8YajrYuSpu43+60kwJL54g3JgMmqLBnCge8w+ZQ9yfodK/AbiAH9KfPMJy5DE4jFTvhsIcaqUO+HETHLq82MN2C2L1NjQjO8KVFaAz7EF/8fagGdHDl8ay+TsBgbJwPJUvCPzF8pbsxC0YPBl2eLG6mWZp/iMJk6lsNasfyFw9nNx45Q==
 Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
- (2603:1096:604:31c::7) by OSQPR01MB7799.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Mon, 7 Dec 2026 13:40:23 +0000
+ (2603:1096:604:31c::7) by OSQPR01MB6047.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Mon, 7 Dec 2026 14:11:30 +0000
 Received: from OSNPR01MB7388.apcprd01.prod.exchangelabs.com
  ([fe80::eff:b90b:51bc:7345]) by OSNPR01MB7388.apcprd01.prod.exchangelabs.com
  ([fe80::eff:b90b:51bc:7345%5]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 13:40:23 +0000
+ 14:11:30 +0000
 From: slack up <yxcnew@outlook.com>
 To: Anup Patel <anup@brainfault.org>,
 	Atish Patra <atish.patra@linux.dev>,
@@ -65,80 +65,82 @@ Cc: Paul Walmsley <pjw@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	Xiaochun Yu <yxcnew@outlook.com>
-Subject: [RFC PATCH v2 0/3] RISC-V: KVM: Preserve resident guest Vector state
-Date: Mon, 7 Dec 2026 13:22:04 +0000
+Subject: [RFC PATCH v2 1/3] riscv: vector: Add a guest owner invalidation hook
+Date: Mon, 7 Dec 2026 13:22:05 +0000
 X-Mailer: git-send-email 2.43.0
-X-ClientProxiedBy: SG2PR04CA0200.apcprd04.prod.outlook.com
- (2603:1096:4:187::15) To OSNPR01MB7388.apcprd01.prod.exchangelabs.com
+In-Reply-To: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+References: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+X-ClientProxiedBy: SE2P216CA0172.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2ca::17) To OSNPR01MB7388.apcprd01.prod.exchangelabs.com
  (2603:1096:604:31c::7)
-Message-ID: <OSNPR01MB7388F697464229D40B6E1127C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
+Message-ID: <OSNPR01MB7388486553C04029BDD453E8C2572@OSNPR01MB7388.apcprd01.prod.exchangelabs.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: OSNPR01MB7388:EE_|OSQPR01MB7799:EE_
+X-MS-TrafficTypeDiagnostic: OSNPR01MB7388:EE_|OSQPR01MB6047:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 1241e1aa-5b3f-4291-945f-0a815c8a3eda
-request-id: 15c1752a-a91f-4e33-6b6d-08df5467a462
-X-MS-Office365-Filtering-Correlation-Id: 15c1752a-a91f-4e33-6b6d-08df5467a462
-X-Microsoft-Antispam: BCL:0;ARA:14566002|41001999006|5072599009|51005399006|5062599005|23021999003|15080799012|24021099003|19110799012|8060799015|260925184616899003|25010399006|440099028|4302099013|3412199025|56899033|12091999003|10035399007|40105399003|1602099012|1710799026;
-X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?wFXb1MNQ2qfMZIRg10TYTuxRwKNrUXygRzyxctzR/JWzl4+c0kDKsp1ALM+C?=
- =?us-ascii?Q?+T+ko30OPJ52FMlLNjLM2z8GkqZqmeT7/AS5l592ymxX3EQLMW68SqWrZd1F?=
- =?us-ascii?Q?tlG9890imgjDpma6eGTS3B+mpB08oLsvtaYl3/IweyoAK4eX85N147Yk57Vv?=
- =?us-ascii?Q?or6f62vKEAbhCBAjhCkH2rrOXsnkBUibZemOHYXCtJBuinzY86sra6uW8Aeo?=
- =?us-ascii?Q?kD9prvdzT68u0s6BricFd1zJ3e4TE0es1ejV/hfJqmQMYzM2ONXZP5AUsAbK?=
- =?us-ascii?Q?gujnUi1Fb1340d6iOV3iDYJmARRFrNyVx5JbmwbqJFgdZQmUPM0qA8/m7jyv?=
- =?us-ascii?Q?VU6UgzGf2OLPLcS5Y4DDKev7S2bTV1CI4d5QWKI/Uv97+KjHb0OstcO/m8Ts?=
- =?us-ascii?Q?hGIkQhtl77fV9vu4IYWE/2zwQMRt68qTWmzRMRBfqvx8RtVzcmWYpzL5P73H?=
- =?us-ascii?Q?nLPHBKtkYbhCbaF6+oTC+SEjj7yDOVBERpiCCJz9E+vOqqB8TV5uHWmne8Dd?=
- =?us-ascii?Q?Dro+bZplKxg0/JWUhoWZR5cLA9gQSHDQvG8UlOPpW3RnWHVI0ZjC1DbvrOyp?=
- =?us-ascii?Q?+Dh9BV3q9s2SyMrYnTlDq9ArVrN9w3dRSe/Z2wz+3WDJAhKLdoKZb8LlKgr+?=
- =?us-ascii?Q?aTotk5ZlyDTqHHNCB4MU6gSfibvxZwArO1San9gZwrZLF0k3EraD15mb8TX+?=
- =?us-ascii?Q?cSmLp4Wtu9hY4h329yBw1L1yRp0NomYQ7ETfIftm0Km/Pm2tAkwhCDmuf3Cw?=
- =?us-ascii?Q?HIDdkarxX/KtaubQUXDs80bKkSrJi8NZy14R2MWiBH+ydRNEtO0BlQ9/xN2x?=
- =?us-ascii?Q?36dNzfzvxdkg/LcgQoe2KIAk28Mtg6JTtyE+Jr/z5REv6340OLsz7o/Giur8?=
- =?us-ascii?Q?T2cHYEcZ3sVRpYLx+89ucMeWFbxKilpX+oM0DKY7IBzbfIw4vuOMJcEbqitp?=
- =?us-ascii?Q?R4HFGrY9s4CwTXYC/nt7mXWxXED7v09xSTkKx31L0DJhU4GON8EZT3utRYvk?=
- =?us-ascii?Q?Frk8nC2ZLXkAEWNrHVGgM3MaACBtIGqvHPzfvrU625lZ9JdV1iQLR9RAynHk?=
- =?us-ascii?Q?R1405GEyCsJwtj+bfcPk/S//rsFEN8xR+NE5BCiXI5gqAIwEU2U=3D?=
+client-request-id: 17b5d324-bd5f-4fab-bf7c-ba7c97558d68
+request-id: a36e6683-47f3-4ba8-b1e2-08df546bfd8b
+X-MS-Office365-Filtering-Correlation-Id: a36e6683-47f3-4ba8-b1e2-08df546bfd8b
+X-Microsoft-Antispam: BCL:0;ARA:14566002|23021999003|41001999006|8060799015|19110799012|5072599009|15080799012|12121999013|24021099003|260925184616899003|25010399006|51005399006|3412199025|440099028|12091999003|40105399003|1710799026;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?9HsIFI717qNBuX8H+EM+e7Rcm/Gb7T+tYDyWQOVk/h0fq40hBCPvTE71awVD?=
+ =?us-ascii?Q?TYHSC0wXxDMml1j9T4n3mZoQL5m8+HD8ry5lbdWKqdijQpmZgTTdDxNmg5Ol?=
+ =?us-ascii?Q?8lFvq9GkkMXW5h9uLizpYYc0AgD99GxHqqE7cV1Hubav1DyXoEahR+XtGme/?=
+ =?us-ascii?Q?AzIg2/7eEnSdzs/JIC1MrT5CTkdvQ2z6PDKGv4hT5uPmicb5uPB5rqCQXUKC?=
+ =?us-ascii?Q?qn0sZ2qogAO7UZLxu//UF+e8NyRO7J4DpRoEiwnh7YKhgUfUfc0889+86Rmg?=
+ =?us-ascii?Q?3f7HZnEcjFvINeR0Dut/j0YhSkXV/nqteAMo3rMPNL/p6MDmWCPNyVBlfbKt?=
+ =?us-ascii?Q?qfeWi8p9zdqqFjJuA76VFnHKKIDYHCnsnkZiFw+wb2ER4a5vYGt3vcX4hNNR?=
+ =?us-ascii?Q?ZvAeJNCzh6g9mrhHEoHWGR00ZPQ6KMe+owxfKkHLWMSsvDqGYbuvSxoInBNZ?=
+ =?us-ascii?Q?EDPWa/qiGkWY6FE44ZQluMEu4f3nATEag03DzRyeMX5vNnXIL+1QsqvKKWTN?=
+ =?us-ascii?Q?Zqhb1QUuSu3U4Qyd9aoTMWpmWlKAo6hqwjArHt4oLVxLw6gttLOhWWQSNfWO?=
+ =?us-ascii?Q?pMk2WSE92OJVMKqFlXc9wHpQEKQACpVC9qgXAJdV7PxSvWkg7bZ24bsoZufc?=
+ =?us-ascii?Q?NQz+58WlhauRDYIPkG2CD09c+K/rNWn2SBA/lTpphFi5SE18AHdKYd8KmF/I?=
+ =?us-ascii?Q?8/T25OWH7eBMl15gPmYgJE27Bca2yGpWwQnOUoNYz+ATPEGd7f+p1shdCCM+?=
+ =?us-ascii?Q?dcvMPzQ9bYBb4Pjfndj91uoSH9ESM4+U3LHxdQl9Ufr6MO4z3nA9VJkS3eiS?=
+ =?us-ascii?Q?ve4vib7u81BrfZgDGe1bZ0buuDYYZ36qmvgz42IwNmeoJTan5e14T2PR/vHR?=
+ =?us-ascii?Q?OX2yQlKa0wTiv8z59y24pJB67VgXj2SUvdHg8eGAQqtwCfHaR710Vp/FG7za?=
+ =?us-ascii?Q?UUkEOWgkpqa0mNh0cr5mJTWYEBx/YLe7X3bcZoEZRnXmAyq8bDEqAhmQOJcL?=
+ =?us-ascii?Q?Bk4mxurGF5L5vJk0WODlJEzQfoP8BXO4kql+N6Jqh0Vygkata/sV67498ENu?=
+ =?us-ascii?Q?Cfvqn9+4?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5VlHMHaleTr9abZclW6RxMk9htSiY4J+g8Ryrqbx4LZCGtRygf5KnlfBVyaV?=
- =?us-ascii?Q?MXNWbUnVHspLHu8VKhSm8th0sUzeGJo9E4lZCf7q+psEkbc2xEm8FzCPuSrh?=
- =?us-ascii?Q?p5BDqaEpJMlE1qGBWD39vuMVtLCXsMLb7yqbbuXNnpwOFmm8ssNahyhJEO5i?=
- =?us-ascii?Q?GEcS/1PlOk9k/+myX+juQB6jftrP/vBaPNmOp/IyMmCeJSoNjZycJ44Uwxn+?=
- =?us-ascii?Q?S1vK7r9Lz4k6iA5WRGL2fQaoqEmHIy4/ptGiNa3M7+vIk8Xu1dQCuMIIfVMw?=
- =?us-ascii?Q?UOJfb+Cy4OEx5C7/GulazrIa8H6uY+Yp2AXAKnMTMiN9LWaTphoKHdJe/wIm?=
- =?us-ascii?Q?jnePMtAMzlHO83oXjChyelrluV9SKjaYMS6gCsSgWOyJUOpEf6XTucFhUise?=
- =?us-ascii?Q?wNzon11UNYpSkdH0+YrTBMDQ2Gc77K/+uLnZUNNyKfCYDpWOsCCujnb5E7Bv?=
- =?us-ascii?Q?KfyX3cwjvpnlzRPzIWzfWDEG5gObqrUtd81hf0ZYuy3Qom3oXwKekMJ/cfdM?=
- =?us-ascii?Q?uqoUHQS9zCW41WuqRjD0ZKjli1rgJWl/BJddBtmh6ru/qyBRCjqwwzeIl+2f?=
- =?us-ascii?Q?NLoeXYz4JPIU7RrvAyF178SJ3UrQA7w84mr7RerLwh3X0kTuP2h2Rvrf/1Rj?=
- =?us-ascii?Q?lV1i+XM1cqWzo+xbj24Yg+h7x19Dq7wvCT5S7eyE/ZBMc/S23RYBFI6Ilb3o?=
- =?us-ascii?Q?nw+V+80U8EtZIa4HV0kRLzrX3GUvCiHf+GL4W1oGUNrGLm6zf45Zo90u39Dl?=
- =?us-ascii?Q?UKtK8tfKOPOExOoEWsMSHksiCvFG8EhjLpFziILjsVtoD/Q2BIeCqzwAl5PE?=
- =?us-ascii?Q?8nJ/4mZhbmnZ64y3aK1wVAI7/cNg+mjyspV5EKhII4zHq5KdPsCQ/FSrOPAr?=
- =?us-ascii?Q?na9ZYeL/Z4phlbiDB1B2AgadFq1DQ4hIxWXV4nQRhCGUkRWnAc7f/aBChWev?=
- =?us-ascii?Q?H1KReHmMDXYapE2azclgQQc0ZMFCeMMPGEx7aVFlIEJW7tJRgp7NubILanQl?=
- =?us-ascii?Q?5jAkLyH025RRxWXFkEJA5b673dBB/tHfO4nJz+P/QoR/fpWb+EVrXzBwun+0?=
- =?us-ascii?Q?bQug0X1zoypbol40Qk2mFMbfBrYY2fKzBlqi2cwPtdumwhxDZR1kihZHSzzU?=
- =?us-ascii?Q?Vuz1/TuKTbF+QXtUGWJN2Fise1coc811en3o/PQBOgvLZULvplvyGPDXMxdF?=
- =?us-ascii?Q?hO8TBGu2iDCO040OHUATLECstb4ClnboYoMkj/HeR9Nm5OxPA6evW3HNZCIc?=
- =?us-ascii?Q?YuskHTOPa7Zw9rXTwRbfKn1sBavrsJQNPqf9MeiJ1di5Lu/zYb6LUgiklPfU?=
- =?us-ascii?Q?a0JfbNA0BiQrN41y3YMeFv9PnHBYVdNS3xtumHrESFDwUWFHbOGqtCXNn5IF?=
- =?us-ascii?Q?Xn/C9bvXgtcGIJ2JlpfzAZS+pKAR?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?VWpCaZFetqyNwRQG6IwpnhrKdvnyAdKncNDgMx6eUYFru0IhIQwGX7mJ6jvB?=
+ =?us-ascii?Q?pi+wNkAbFUWcz5kcTMCv6cABiEnM7e5FtMPqyrmepmdwzCIpzA1H9C6hkb2B?=
+ =?us-ascii?Q?qGiavfA6qgNT6pVoyHTsBASzBkzQO3cqWsgxcOqjJVM8rxU8lEXOCimVBH6/?=
+ =?us-ascii?Q?9RnNU1wQTb73TetyLNJ9siQN7/XONiusqgkuv1M7qsLNEx8WkEsCOSWTidNd?=
+ =?us-ascii?Q?jmeeev3dVluH9FZuH9QrUKSJzUxW+rGg4/U6g5SAyy86G7aOvGoNnd/IhnfD?=
+ =?us-ascii?Q?dMDQQVaRW2XTcrFA3pjjme1bwD4yn4hCZeA9dE0R0bzZT1mIDM9AwL0Pxq+h?=
+ =?us-ascii?Q?UCLzixnho154C9DhhV5asP5yDHuK6gCD5VugCnOeihjv8JtGcIA8G00OKID5?=
+ =?us-ascii?Q?zbhwvkY34FO0m5Imu4/98e3APiZB2rpP8zLo92kHbMRmx34PNLHJEe3BgHmH?=
+ =?us-ascii?Q?1FdTcmyRyvmDM4h4i5vQRiO4OP5eZr274KhSwzce1Z2irzDwMSmzR9UkIznE?=
+ =?us-ascii?Q?h+Gif1ks49/3f8NfBg3tbDlx1Ff7ptc/vxcfjzlvk0JVHpu5DWlaI58YizBE?=
+ =?us-ascii?Q?XMDY2ni3vtlGuNw3MEJm7q7DV16orEDfflE0iu5gL0DId8+qaOO/6pcSx7yT?=
+ =?us-ascii?Q?J4EAHdKuE5Sg+CZwNXF+IhbuLFhccM1G6dHlA7Fy4KlaWHaYait9XWzxADD4?=
+ =?us-ascii?Q?mzqPqKFdqZJBT0gsRKkZcO+9rncEjPv8MtuKId6+1l5GqZIZ0rtQPje0GTRh?=
+ =?us-ascii?Q?Htu6sis4K6DxzJM9UbaA/W+v0N1Ov6YBWkOTfPvOEA1LjbXWxI8IYjXe90E5?=
+ =?us-ascii?Q?0gOUoKSz4ECTohNc1Bzh8xItJ9RkqGh1+OPOjKPJ9tBGSN+msyQ8WqUd/wxG?=
+ =?us-ascii?Q?npGdIYtX4J7Rh0UMrG31upraDrp5bqVpzOs0HoxEh7DkVjmr+hKKO0Pn3Ss+?=
+ =?us-ascii?Q?Va8wiUUV5lWxchArBIgZmZc5U0+pm/jMstuK0DPCGeCLV1Izy4tWeso0Y5FF?=
+ =?us-ascii?Q?bhqHS/87tm1onpo43GQXJcSBi2E8y+yt4PZvNQdaPwK2ZKYJ0k4kYMaNpTvz?=
+ =?us-ascii?Q?IzhEc/nTWA89y4VZeOormORH7+SBnSvrBkwghW2joVk5GgF/Im6nj3tuYr8h?=
+ =?us-ascii?Q?Sxy7OErwPz+vyGAyddL2ZKGWR8NIzFEIxoL+Xoov9mCTtwYLdeUgvrqIVxWC?=
+ =?us-ascii?Q?y5sTdEnsla6nltcn38O9B278Z8qNeveiyoGUJ/vAdbbDDMwFmVp9vPCGTBti?=
+ =?us-ascii?Q?dwP+74LHENbNqfLK6XiXDccdYVHb/HcSzb5lbfARDBEu2UBrNLhoqz2djE8Q?=
+ =?us-ascii?Q?8eIMW8Wb6reImIaRM+CcQ+wuD40XDgxThE+V0mhLeeMNuMphCG+oj1/RKFxm?=
+ =?us-ascii?Q?22Yxge0GDwe60PIYtB+ubR935VGZ?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 15c1752a-a91f-4e33-6b6d-08df5467a462
+X-MS-Exchange-CrossTenant-Network-Message-Id: a36e6683-47f3-4ba8-b1e2-08df546bfd8b
 X-MS-Exchange-CrossTenant-AuthSource: OSNPR01MB7388.apcprd01.prod.exchangelabs.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 13:40:23.1485
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:11:30.7580
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSQPR01MB7799
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSQPR01MB6047
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_054033_037304_B1E2BC72 
-X-CRM114-Status: GOOD (  16.32  )
-X-Spam-Score: -0.8 (/)
+X-CRM114-CacheID: sfid-20261207_061144_019964_842D0106 
+X-CRM114-Status: GOOD (  14.12  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -151,130 +153,220 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Xiaochun Yu <yxcnew@outlook.com>
 
-kvm_arch_vcpu_put() saves the guest Vector state and restores the host
-register file. A later vCPU load on the same hart saves the host again and
-requests a full guest restore, even when no host user touched the Vector
-data registers in between.
+KVM can avoid restoring a guest Vector register file when it remains
+resident on the same hart, but only if every generic Vector user
+invalidates that ownership before touching the registers.
 
-This RFC keeps the guest Vector register file resident across a vCPU
-put/load pair when it is safe to do so. A matching load restores only the
-control CSRs; all uncertain cases retain the existing full-restore path.
+Add a single RCU-protected invalidation callback and guard its call sites
+with a static key. Hook task save and restore, kernel Vector entry, and the
+resume path for preemptible kernel Vector contexts. With no registered
+consumer, the static key leaves the generic paths disabled.
 
-The series is intentionally conservative:
+Do not dispatch the callback from riscv_v_vstate_discard(). The user ecall
+path reaches discard before RCU is watching, and a task can execute in
+userspace with Vector enabled only after riscv_v_vstate_restore() has
+already invalidated a resident guest owner.
 
-- every dirty vCPU put still saves the guest state, so guest memory remains
-  authoritative for migration and userspace access;
-- a per-hart owner records an opaque vCPU identity, an allocation cookie and
-  a state generation, without retaining a dereferenceable vCPU pointer;
-- task Vector save/restore, kernel-mode Vector use, preemptible kernel Vector
-  task resume and CPU state changes invalidate a resident guest before the
-  registers can be reused;
-- reset, dirty saves and KVM_SET_ONE_REG advance the generation;
-- KVM_SET_ONE_REG advances the generation before copy_from_user(), because a
-  partial copy can modify the destination and still return EFAULT;
-- the optimization is guarded by a read-only module parameter and defaults to
-  disabled. The generic invalidation sites are guarded by a static key.
+Also establish RISCV_PREEMPT_V and enable VS before releasing the CPU
+Vector context during the first preemptible kernel Vector entry. This
+closes the scheduling and migration window between invalidating the owner
+on one hart and using Vector on another.
 
-Patch 1 establishes the generic invalidation boundary without changing KVM
-behavior. Patch 2 adds the owner tracking, CSR-only restore and tracepoints.
-Patch 3 adds focused lifetime, ONE_REG and partial-fault regression tests.
+This patch only establishes the invalidation boundary; it does not change
+KVM behavior.
 
-Validation on Torvalds master 19cc08c1a6a6:
+Development note: OpenAI Codex assisted with source analysis,
+implementation drafting, test orchestration and changelog preparation.
 
-- CONFIG_RISCV_ISA_V=y, CONFIG_RISCV_ISA_V_PREEMPTIVE=y and CONFIG_KVM=m:
-  full Image and arch/riscv/kvm/kvm.ko build;
-- CONFIG_RISCV_ISA_V=n and CONFIG_KVM=m: all RISC-V KVM objects and kvm.o
-  build from a clean output directory;
-- all three RISC-V KVM selftests cross-compile;
-- lifetime, ONE_REG and partial-fault tests pass once each with the fast path
-  disabled and enabled;
-- host RVV passes after the fast path is enabled;
-- nested KVM reports enabled=true and present=true, and RVV passes 3/3;
-- the nested smoke trace records 3435/3435 entries, six full restores, 851
-  CSR-only restores and 852 owner hits, with no trace-buffer overwrite;
-- no emergency, alert, critical, error, RCU, warning, oops or call-trace output
-  was present in the L1 dmesg checks.
+Assisted-by: YuanSheng: deepseek-v4-pro
+Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
+Signed-off-by: Xiaochun Yu <yxcnew@outlook.com>
+---
+ arch/riscv/include/asm/vector.h        | 35 +++++++++++++++++++
+ arch/riscv/kernel/kernel_mode_vector.c | 47 +++++++++++++++++++++++++-
+ 2 files changed, 81 insertions(+), 1 deletion(-)
 
-In a controlled A/B run of the same RVV correctness workload, both modes
-passed 30/30 iterations. With the fast path disabled, all 2194 restore events
-were full register-file restores. With it enabled, six restores were full and
-1948 used the CSR-only path, reducing full restore events by 99.7265%. At
-VLEN=256, those 1948 CSR-only events correspond to 1.90234375 MiB of v0-v31
-architectural state that did not need to be reloaded.
-
-These are event-count and architectural-work proxies collected in the nested
-QEMU/KVM test environment. They are not cache or DRAM traffic measurements,
-and are not presented as an execution-time speedup. Absolute latency and
-end-to-end performance still require RISC-V Vector hardware.
-
-Previous RFC:
-
-  https://lore.kernel.org/r/OSQPR01MB63265385597FE472C4209353C2602@OSQPR01MB6326.apcprd01.prod.exchangelabs.com/
-
-Development note: OpenAI Codex was used in an extended interactive session to
-assist with source analysis, implementation and selftest drafting, experiment
-orchestration, patch review and changelog preparation. The build and runtime
-results above were collected from the stated test environment rather than
-inferred by the model.
-
-Changes in v2:
-
-- do not invoke the invalidation callback from riscv_v_vstate_discard(), which
-  can run before RCU is watching on the user ecall path;
-- close a scheduling and migration window during the first preemptible kernel
-  Vector entry by retaining the CPU Vector context until VS is enabled;
-- document kvm.vector_owner_fastpath;
-- keep each selftest Vector access and bare SBI exit in one inline assembly
-  block so a C call cannot clobber caller-saved v0;
-- retain a keeper VM in the lifetime test so last-VM teardown cannot erase the
-  per-hart state that the test is intended to exercise;
-- use common selftest helpers and add focused regression coverage for the
-  corrected boundaries;
-- rebase onto current Torvalds master; the separately posted no-Vector build
-  fix is now present in the base and no longer a prerequisite of this series.
-
-Feedback is especially welcome on whether the generic invalidation callback is
-an acceptable RISC-V Vector/KVM boundary, whether the default-off module
-parameter is useful for the first version, and whether the behavior patch
-should be split further after the interface direction is agreed.
-
-Xiaochun Yu (3):
-  riscv: vector: Add a guest owner invalidation hook
-  RISC-V: KVM: Preserve guest Vector state across vCPU put/load
-  KVM: riscv: selftests: Add Vector owner regression tests
-
- .../admin-guide/kernel-parameters.txt         |   6 +
- arch/riscv/include/asm/kvm_host.h             |   4 +
- arch/riscv/include/asm/kvm_vcpu_vector.h      |  54 +++-
- arch/riscv/include/asm/processor.h            |   1 +
- arch/riscv/include/asm/vector.h               |  35 +++
- arch/riscv/kernel/kernel_mode_vector.c        |  47 +++-
- arch/riscv/kvm/trace.h                        |  97 +++++++
- arch/riscv/kvm/vcpu.c                         |  54 +++-
- arch/riscv/kvm/vcpu_vector.c                  | 248 +++++++++++++++++-
- tools/testing/selftests/kvm/Makefile.kvm      |   3 +
- .../kvm/riscv/vector_owner_fault_test.c       | 110 ++++++++
- .../kvm/riscv/vector_owner_lifetime_test.c    |  94 +++++++
- .../kvm/riscv/vector_owner_onereg_test.c      | 145 ++++++++++
- .../selftests/kvm/riscv/vector_owner_test.h   |  85 ++++++
- 14 files changed, 958 insertions(+), 25 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_fault_test.c
- create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_lifetime_test.c
- create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_onereg_test.c
- create mode 100644 tools/testing/selftests/kvm/riscv/vector_owner_test.h
-
-
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
+index 3381a535a..36bf2b0fe 100644
+--- a/arch/riscv/include/asm/vector.h
++++ b/arch/riscv/include/asm/vector.h
+@@ -9,8 +9,16 @@
+ #include <linux/types.h>
+ #include <uapi/asm-generic/errno.h>
+ 
++enum riscv_v_invalidate_reason {
++	RISCV_V_INVALIDATE_TASK_SAVE,
++	RISCV_V_INVALIDATE_TASK_RESTORE,
++	RISCV_V_INVALIDATE_KERNEL_VECTOR,
++	RISCV_V_INVALIDATE_CPU_STATE,
++};
++
+ #ifdef CONFIG_RISCV_ISA_V
+ 
++#include <linux/jump_label.h>
+ #include <linux/stringify.h>
+ #include <linux/sched.h>
+ #include <linux/sched/task_stack.h>
+@@ -52,6 +60,17 @@ void riscv_v_thread_free(struct task_struct *tsk);
+ void __init riscv_v_setup_ctx_cache(void);
+ void riscv_v_thread_alloc(struct task_struct *tsk);
+ void __init update_regset_vector_info(unsigned long size);
++DECLARE_STATIC_KEY_FALSE(riscv_v_owner_invalidate_key);
++void __riscv_v_owner_invalidate(enum riscv_v_invalidate_reason reason);
++void kvm_riscv_register_vctx_invalidate(void (*func)(enum riscv_v_invalidate_reason reason));
++void kvm_riscv_unregister_vctx_invalidate(void);
++
++static __always_inline void
++riscv_v_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++	if (static_branch_unlikely(&riscv_v_owner_invalidate_key))
++		__riscv_v_owner_invalidate(reason);
++}
+ 
+ static inline u32 riscv_v_flags(void)
+ {
+@@ -303,6 +322,12 @@ static inline void __riscv_v_vstate_discard(void)
+ static inline void riscv_v_vstate_discard(struct pt_regs *regs)
+ {
+ 	if (riscv_v_vstate_query(regs)) {
++		/*
++		 * do_trap_ecall_u() reaches here before RCU is watching, so this
++		 * path cannot dispatch the owner callback. A task can execute in
++		 * userspace with Vector enabled only after riscv_v_vstate_restore()
++		 * has invalidated any resident guest owner.
++		 */
+ 		__riscv_v_vstate_discard();
+ 		__riscv_v_vstate_dirty(regs);
+ 	}
+@@ -312,6 +337,7 @@ static inline void riscv_v_vstate_save(struct __riscv_v_ext_state *vstate,
+ 				       struct pt_regs *regs)
+ {
+ 	if (__riscv_v_vstate_check(regs->status, DIRTY)) {
++		riscv_v_owner_invalidate(RISCV_V_INVALIDATE_TASK_SAVE);
+ 		__riscv_v_vstate_save(vstate, vstate->datap);
+ 		__riscv_v_vstate_clean(regs);
+ 	}
+@@ -323,6 +349,7 @@ static inline void riscv_v_vstate_restore(struct __riscv_v_ext_state *vstate,
+ 	WARN_ON_ONCE(preemptible());
+ 
+ 	if (riscv_v_vstate_query(regs)) {
++		riscv_v_owner_invalidate(RISCV_V_INVALIDATE_TASK_RESTORE);
+ 		__riscv_v_vstate_restore(vstate, vstate->datap);
+ 		__riscv_v_vstate_clean(regs);
+ 	}
+@@ -395,6 +422,13 @@ static inline void __switch_to_vector(struct task_struct *prev,
+ 	}
+ 
+ 	if (riscv_preempt_v_started(next)) {
++		/*
++		 * A preemptible kernel Vector user can be scheduled back after a
++		 * vCPU published a guest owner on this hart. Drop that owner before
++		 * the kernel context resumes or restores and overwrites the register
++		 * file.
++		 */
++		riscv_v_owner_invalidate(RISCV_V_INVALIDATE_KERNEL_VECTOR);
+ 		if (next->thread.riscv_v_flags & RISCV_PREEMPT_V_IN_SCHEDULE) {
+ 			next->thread.riscv_v_flags &= ~RISCV_PREEMPT_V_IN_SCHEDULE;
+ 			riscv_v_enable();
+@@ -425,6 +459,7 @@ static inline bool riscv_v_vstate_ctrl_user_allowed(void) { return false; }
+ #define riscv_v_vstate_discard(regs)		do {} while (0)
+ #define riscv_v_vstate_save(vstate, regs)	do {} while (0)
+ #define riscv_v_vstate_restore(vstate, regs)	do {} while (0)
++#define riscv_v_owner_invalidate(reason)	((void)(reason))
+ #define __switch_to_vector(__prev, __next)	do {} while (0)
+ #define riscv_v_vstate_off(regs)		do {} while (0)
+ #define riscv_v_vstate_on(regs)			do {} while (0)
+diff --git a/arch/riscv/kernel/kernel_mode_vector.c b/arch/riscv/kernel/kernel_mode_vector.c
+index b9481a3e4..ab23c333b 100644
+--- a/arch/riscv/kernel/kernel_mode_vector.c
++++ b/arch/riscv/kernel/kernel_mode_vector.c
+@@ -22,6 +22,13 @@
+ 
+ static void (* __rcu kvm_flush_vector_ctx_callback)(void);
+ 
++/*
++ * KVM may leave a guest Vector register file resident on a hart. Keep the
++ * generic Vector paths unchanged until KVM registers the invalidation hook.
++ */
++static void (* __rcu kvm_invalidate_vector_ctx_callback)(enum riscv_v_invalidate_reason reason);
++DEFINE_STATIC_KEY_FALSE(riscv_v_owner_invalidate_key);
++
+ void kvm_riscv_register_vctx_callback(void (*func)(void))
+ {
+ 	if (WARN_ON_ONCE(rcu_access_pointer(kvm_flush_vector_ctx_callback)))
+@@ -38,6 +45,35 @@ void kvm_riscv_unregister_vctx_callback(void)
+ }
+ EXPORT_SYMBOL_GPL(kvm_riscv_unregister_vctx_callback);
+ 
++void kvm_riscv_register_vctx_invalidate(void (*func)(enum riscv_v_invalidate_reason reason))
++{
++	if (WARN_ON_ONCE(rcu_access_pointer(kvm_invalidate_vector_ctx_callback)))
++		return;
++
++	rcu_assign_pointer(kvm_invalidate_vector_ctx_callback, func);
++	static_branch_enable(&riscv_v_owner_invalidate_key);
++}
++EXPORT_SYMBOL_GPL(kvm_riscv_register_vctx_invalidate);
++
++void kvm_riscv_unregister_vctx_invalidate(void)
++{
++	static_branch_disable(&riscv_v_owner_invalidate_key);
++	rcu_assign_pointer(kvm_invalidate_vector_ctx_callback, NULL);
++	synchronize_rcu();
++}
++EXPORT_SYMBOL_GPL(kvm_riscv_unregister_vctx_invalidate);
++
++void __riscv_v_owner_invalidate(enum riscv_v_invalidate_reason reason)
++{
++	void (*invalidate_callback)(enum riscv_v_invalidate_reason reason);
++
++	rcu_read_lock();
++	invalidate_callback = rcu_dereference(kvm_invalidate_vector_ctx_callback);
++	if (invalidate_callback)
++		invalidate_callback(reason);
++	rcu_read_unlock();
++}
++
+ 
+ static inline void riscv_v_start(u32 flags)
+ {
+@@ -106,6 +142,8 @@ static void __riscv_flush_vector_context(void)
+ {
+ 	void (*vcpu_flush_v_callback)(void);
+ 
++	riscv_v_owner_invalidate(RISCV_V_INVALIDATE_KERNEL_VECTOR);
++
+ 	if (riscv_v_flags() & RISCV_V_VCPU_CTX) {
+ 		rcu_read_lock();
+ 		vcpu_flush_v_callback = rcu_dereference(kvm_flush_vector_ctx_callback);
+@@ -181,8 +219,15 @@ static int riscv_v_start_kernel_context(void)
+ 	/* Transfer the ownership of V from user to kernel, then save */
+ 	get_cpu_vector_context();
+ 	__riscv_flush_vector_context();
+-	put_cpu_vector_context();
++	/*
++	 * put_cpu_vector_context() can schedule. Start the preemptible Vector
++	 * context and turn VS on before releasing the CPU context so a switch
++	 * marks the state as IN_SCHEDULE instead of requesting a restore from
++	 * uninitialized kernel Vector memory.
++	 */
+ 	riscv_v_start(RISCV_PREEMPT_V);
++	riscv_v_enable();
++	put_cpu_vector_context();
+ 	return 0;
+ }
+ 
 -- 
 2.43.0
 
