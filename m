@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3099B606A32F
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53398606A68F
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DTnq1272;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RcccNp96
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h33VfVCD;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QL4HJt+l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Rnt5jjWz9WyyMnc8IBJmXxGHBlorPcURyXmBJEtZ4/8=; b=DTnq1272oHSYEFTW+j1ePAbVHz
-	GjLSrpeExrb6ceSpND6mptWeTtkK/1cs6VFE9X827dyOyhU6tVfPlXLfjlMJ/UKuB2FgL4BXN2YUt
-	e/eiZGvKXWouNj09EdEnejtP9GZlRljbYNLjzpMcgH4z1nsduIwLAvyH8+lVPzsLPixa0dYWbPqj9
-	SwEhXRf6IVPpC5JdMMP30mUcTMKqB7jh94mivwdNBMbrnxa+6HoUY0Uenq9jXPgtYl7uUqStPJmul
-	3Z5ZnIRB5jovGlzoFKCVEF43ZL0H0fOIs9IEwk3/V9SofIax3DBF/bf79vR8MzAoEG7ElBDZkIZ9c
-	pcgSdaUQ==;
+	bh=3+rBgyTViKLYubnIPsVoXXKxieXBIqoWBnHS22EWUH4=; b=h33VfVCDVB9gDsqboH6U218BUX
+	eNlGwd1yjdHhisH4GJJT8ZHpDuC65ZZIhAuCN668UGwh7CBYPS7+NU2jh5I3yLBcQXatvL3IhqshU
+	SHQN7hglz4u3SWE6qGAbNrOFiYoGILQ9NeOPc32/eJrXSDEyXJtYkqn4AWr2M8171i5RNynYk/S/m
+	/aczpLtGSt2iQHZd/2n4pZfdmWQq+Don3QfrgIqJeGMrddk6vUjXS3rBv4t+2O0/23z04vxJE7pVo
+	ySnqofdSX/QqAjeWw06mzdaO842I3H/KCOlwP4isd0/gXB7004DLUbQcrp5upx+i+Na7UhzYgUK5g
+	PlMxC8Xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1e-00000006oVx-3tZR;
-	Mon, 07 Dec 2026 18:01:22 +0000
-Received: from out-217.mta1.migadu.com ([2001:41d0:203:375::d9] helo=mta1.migadu.com)
+	id 1xad1g-00000006oX4-0Fps;
+	Mon, 07 Dec 2026 18:01:24 +0000
+Received: from out-219.mta1.migadu.com ([2001:41d0:203:375::db] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1a-00000006oSk-0Myk
+	id 1xad1d-00000006oUK-0aY4
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:19 +0000
+	Mon, 07 Dec 2026 18:01:23 +0000
 X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=ANdvzXSEM3Tl+LiWluAX4uZapHCz+GtrrUIrs82/IZM=;
+DKIM-Signature: a=rsa-sha256; bh=nn7tEu23Qk1jI/XAv4VI16VzC2oPRWuG//kSUh4iXgg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666476; v=1; x=1797271276;
- b=RcccNp96G+/6v/FTXdzNs49AbpofJbw0XlNMTjE3syAm06H2IWuAl6NkEx99LVBgxsOZfIWg
- 1cdmXOmayDHiPeJOtSbgiIUYCsCwn4jrp0rE0zGESkSkF+Qu+vkO5cFxEY2foYOvxYsBpJ24wTy
- 1xHtdhIWfHXPuyD9R6WPLgT8=
+ t=1796666479; v=1; x=1797271279;
+ b=QL4HJt+ldo3qQut2KUYeRDVsZaaz3S/7hk8pAzzi/IB+fejpzUcV6vU77C11flpK5lQj1Mds
+ RawzYC/oiZe31x62nDnlFqroovYGZjHRfvRAbX9BSVmFIa91xdSs8ayoDEzBazWoA0kmXjk9+bB
+ QbLKzCvfqYYg6gRAEnsZZ3HE=
 X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 1d10fc13ec83bcec;
-	Mon, 07 Dec 2026 18:01:16 +0000
-X-Mizu-Trace-ID: 1d10fc13ec83bcec
+Received: by smtp.migadu.com with ESMTPS id 000890f5f20b737e;
+	Mon, 07 Dec 2026 18:01:19 +0000
+X-Mizu-Trace-ID: 000890f5f20b737e
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -48,17 +48,17 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 03/11] riscv: Initialize the ACPI RSDP from the EFI system table
-Date: Mon,  7 Dec 2026 19:00:09 +0100
-Message-ID: <20261207180017.421875-4-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 05/11] riscv: Add ACPI support for timer frequency discovery
+Date: Mon,  7 Dec 2026 19:00:11 +0100
+Message-ID: <20261207180017.421875-6-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100118_268717_9889EA5D 
-X-CRM114-Status: GOOD (  11.03  )
+X-CRM114-CacheID: sfid-20261207_100121_958073_1A57AF27 
+X-CRM114-Status: GOOD (  12.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,69 +81,103 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang W <wangxiang@iscas.ac.cn>
 
-On EFI boots without a DT, ACPI table lookup needs a valid RSDP.
-Fetch the ACPI 2.0 table from the EFI configuration table and
-register it with set_efi_rsdp() before cpu_init() and
-timer_get_frequency().
+When ACPI is available, read the system time base frequency from the
+RHCT. Otherwise, use the DT /cpus timebase-frequency property.
 
-The RSDP lives in EFI_ACPI_RECLAIM_MEMORY, which the RISC-V
-allocator does not reuse, so there is no need to copy it aside.
+RHCT Time Base Frequency is the ACPI equivalent of the DT property
+and is the same for all harts.
 
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/riscv/setup.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ lib/acpi.h        |  9 +++++++++
+ lib/riscv/timer.c | 35 +++++++++++++++++++++++------------
+ 2 files changed, 32 insertions(+), 12 deletions(-)
 
-diff --git a/lib/riscv/setup.c b/lib/riscv/setup.c
-index a30aa0c4cb80..5073ba1d5051 100644
---- a/lib/riscv/setup.c
-+++ b/lib/riscv/setup.c
-@@ -226,10 +226,31 @@ void setup(const void *fdt, phys_addr_t freemem_start)
+diff --git a/lib/acpi.h b/lib/acpi.h
+index 89ae1398cca5..4d3aa017c6f9 100644
+--- a/lib/acpi.h
++++ b/lib/acpi.h
+@@ -20,6 +20,7 @@
+ #define MADT_SIGNATURE ACPI_SIGNATURE('A','P','I','C')
+ #define SPCR_SIGNATURE ACPI_SIGNATURE('S','P','C','R')
+ #define GTDT_SIGNATURE ACPI_SIGNATURE('G','T','D','T')
++#define RHCT_SIGNATURE ACPI_SIGNATURE('R','H','C','T')
  
- #ifdef CONFIG_EFI
- #include <efi.h>
+ #define ACPI_SIGNATURE_8BYTE(c1, c2, c3, c4, c5, c6, c7, c8) \
+ 	(((uint64_t)(ACPI_SIGNATURE(c1, c2, c3, c4))) |	     \
+@@ -325,6 +326,14 @@ struct acpi_table_gtdt {
+ 	u32 virtual_el2_timer_flags;
+ };
+ 
++struct acpi_table_rhct {
++	ACPI_TABLE_HEADER_DEF
++	u32 flags;
++	u64 time_base_freq;
++	u32 node_count;
++	u32 node_offset;
++};
++
+ /* Reset to default packing */
+ #pragma pack()
+ 
+diff --git a/lib/riscv/timer.c b/lib/riscv/timer.c
+index 18063b7ed98b..2d08cc4c5d60 100644
+--- a/lib/riscv/timer.c
++++ b/lib/riscv/timer.c
+@@ -3,6 +3,7 @@
+  * Copyright (C) 2024, James Raphael Tiovalen <jamestiotio@gmail.com>
+  */
+ #include <libcflat.h>
 +#include <acpi.h>
+ #include <devicetree.h>
+ #include <limits.h>
+ #include <asm/csr.h>
+@@ -15,22 +16,32 @@
  
- extern unsigned long exception_vectors;
- extern unsigned long boot_hartid;
- 
-+static efi_status_t setup_rsdp(efi_bootinfo_t *efi_bootinfo __unused)
-+{
-+	efi_status_t status;
-+	struct acpi_table_rsdp *rsdp;
-+
-+	/*
-+	 * RSDP resides in an EFI_ACPI_RECLAIM_MEMORY region, which is not used
-+	 * by kvm-unit-tests RISC-V memory allocator. So it is not necessary to
-+	 * copy the data structure to another memory region to prevent
-+	 * unintentional overwrite.
-+	 */
-+	status = efi_get_system_config_table(ACPI_20_TABLE_GUID, (void **)&rsdp);
-+	if (status != EFI_SUCCESS)
-+		return status;
-+
-+	set_efi_rsdp(rsdp);
-+
-+	return EFI_SUCCESS;
-+}
-+
- static efi_status_t efi_mem_init(efi_bootinfo_t *efi_bootinfo)
+ void timer_get_frequency(void)
  {
- 	struct mem_region *freemem_mr = NULL, *code, *data;
-@@ -273,6 +294,12 @@ efi_status_t setup_efi(efi_bootinfo_t *efi_bootinfo)
- 		return status;
- 	}
+-	const struct fdt_property *prop;
+-	u32 *data;
+-	int cpus, len;
++	if (acpi_available()) {
++#ifdef CONFIG_EFI
++		struct acpi_table_rhct *rhct;
  
-+	status = setup_rsdp(efi_bootinfo);
-+	if (status != EFI_SUCCESS && !dt_available()) {
-+		printf("Cannot find RSDP in EFI system table\n");
-+		return status;
+-	assert_msg(dt_available(), "ACPI not yet supported");
+-
+-	const void *fdt = dt_fdt();
++		rhct = find_acpi_table_addr(RHCT_SIGNATURE);
++		assert_msg(rhct, "Cannot find ACPI RHCT");
++		timebase_frequency = rhct->time_base_freq;
++#else
++		assert_msg(false, "ACPI not available");
++#endif
++	} else {
++		const struct fdt_property *prop;
++		const void *fdt;
++		u32 *data;
++		int cpus, len;
+ 
+-	cpus = fdt_path_offset(fdt, "/cpus");
+-	assert(cpus >= 0);
++		fdt = dt_fdt();
++		cpus = fdt_path_offset(fdt, "/cpus");
++		assert(cpus >= 0);
+ 
+-	prop = fdt_get_property(fdt, cpus, "timebase-frequency", &len);
+-	assert(prop != NULL && len == 4);
++		prop = fdt_get_property(fdt, cpus, "timebase-frequency", &len);
++		assert(prop != NULL && len == 4);
+ 
+-	data = (u32 *)prop->data;
+-	timebase_frequency = fdt32_to_cpu(*data);
++		data = (u32 *)prop->data;
++		timebase_frequency = fdt32_to_cpu(*data);
 +	}
-+
- 	cpu_init();
- 	timer_get_frequency();
- 	thread_info_init();
+ }
+ 
+ void timer_start(unsigned long duration_us)
 -- 
 2.56.1
 
