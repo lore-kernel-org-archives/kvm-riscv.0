@@ -2,102 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D23FD606A31F
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 06:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66F3606A31D
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 08:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zxMxd40U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vorjNaWh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Al206Yqc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ReS0mI32
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hKJiHuyt038a+U1/0zqLo8bgwTEe/gFugcPM3qvVSwM=; b=zxMxd40UYeDBLcSgmfp5cxAMt5
-	QdoHODxNfawOwsGb62GoREe2KNzGGALAWPnl1230zN71ZKIL8rvucvEle3hCw+uSx8wARAsrM3LMJ
-	Dy1XvOJVgzphQpIQgIO5za6Qm92yl05c9ENapX208eYHCUiG8+rG/Z6D6OAbthJGQnICY55AqiGL3
-	msaug0Y7BL+81cN6EDWnJ6JEa9dj8LKgyiUa9xkz35KbnuVh8Jpfv2C86/gxNUUK0KKRBwZgwFxCY
-	Pt+aGDjOlz1SA2UrFNk9GIxEdcubzmWCqcr+/d+BYL1llyYDJhdKXxu9jHFra8QOHV29HzwYxJO8p
-	UtpYs4Ow==;
+	bh=iZOPHzN122qYaamiWdAv1v+97uiJNbpcbxQzRqNw8nU=; b=Al206YqcogdNge0AnGjnIBF/N3
+	U1iTffvDjmd1YXZSVN11YiMhEubTOxOPxS0zZcOioTFj2po5Thhsxa8mNmXZpi6WsXcImcsJGq/bc
+	7PRht0SKWOCuv6jJTUwRBp8gqG3poOyCbm9G9zAcf8UusQqBZV8md5ZXKbELCHu5i92BMp1/dAF+F
+	Ozl6qk8QcSErcSrL2SYr7Zhf7+9WfrkAXw2g5e+po67xQmWvMfDdk1KP2/CJmw2C1vBYiU4VLgV/l
+	+ND2w5bp4EBtzaSZpx8muSUKSzwgWMaCrLvuo7g/2qxxcYHvfAy3Fbbfh64aC0VIi2MT2tZhbBx6Y
+	S4BmqLdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSHT-00000004iLO-2AiW;
-	Mon, 07 Dec 2026 06:32:59 +0000
-Received: from mail-dy2-x09.google.com ([2607:f8b0:4864:36::9])
+	id 1xaU4h-00000004uni-1bi8;
+	Mon, 07 Dec 2026 08:27:55 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSHR-00000004iKs-1e88
-	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 06:32:58 +0000
-Received: by mail-dy2-x09.google.com with SMTP id 5a478bee46e88-38741546de9so1297657eec.0
-        for <kvm-riscv@lists.infradead.org>; Sun, 06 Dec 2026 22:32:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796625177; x=1797229977; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JPGEdE81ZCBDL0zL3+IIo/7LniyxjL57oEZMoKUNtAw=;
-        b=vorjNaWhTYCDyGi8QXRsTzE+p9/Lofo5L/87bcpc+al/fOU/ZUoSd8lASjpTBVOKvM
-         pj/6pXm2fo+hoYmnBXpVBmfKHTbb1H67g3hSAfKKwW9149CWph5Cg9C4vWYJNfjzJRRB
-         R9BnWpIT2YPDl+dUNk7ZpHjWcejuOAgRTAfT0nOlChe4t/JyWWI8rh3D9v06lhH0SYZk
-         dFQ9ABvy9JJvP6x5awWbT1fqsQ/r0Q5uriKssTCqCmi7NJ/Ys3Jw8S5peRQBEDQwUIXk
-         VTmNWXO45Oq98+iV7oALIetlpwk1HxJWbEMp/OgaihfpyKVGOXjONfUg81fZU6PIaJ1U
-         I6dQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796625177; x=1797229977;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JPGEdE81ZCBDL0zL3+IIo/7LniyxjL57oEZMoKUNtAw=;
-        b=aTqTIawwY0MFF8o5pXeHbIpy/cXYmDsnFeZ+6KELoLtygB7pvlkyFoWOs/HrIiWTFc
-         a6/uL9VOZJrdSVDcJIy0OIrQBa2RRy8BPROz9SChJjO9mpNyKPuzxuIETgxmdWqJ9Apr
-         Fms5uI+MZprBUa3S78WqRq58owufYi0T3clwHfURjAU/CTlOFXmv6O3q2yHyNZUu54QF
-         lZ/7lc+HOhpmi9WZyGy2a3rRBLRT2Dd4Uo0+4dyI5hVtZI6UgMxSojYAcjkLyPcfkFqJ
-         s+R9ZWO9NwgJxRf2ZpALG2ogzRR6+FQP3diujMKhg+E6eAlfQs98kE1kvKbk/AxfOA3K
-         HGlw==
-X-Forwarded-Encrypted: i=1; AL+hErECo0SSZZLwo0IwJo7ygpabNMor+axi1gAln7N4Jv1f+SJfOCYZsBjyXukjDb8eSXgJaYLn7cg4RGE=@lists.infradead.org
-X-Gm-Message-State: AB4q+uFDR1z7lYQ3P+/sYdvF0FyNPAYXORyvtE5HzcakV0xKR2AifBDD
-	wniRv/RheifzQFkSuJFUeovZ0sS2UYbUWqqM75kdsz1qpGCTuIr2Y547
-X-Gm-Gg: AZFdTZc7qS1ic266MVfcD2y1RDuEBg+PqvhIgYrWWjcwoxcPolNr4kA5CCeofJ7GcEN
-	X6iuEs67XwnUuebxVhxSKaEcaizXhom/v4PYq550wMqohSRXgqJdyxc9KSMaVy8sqoiPjAe5DdC
-	W+s189AmFNT/uEegkLgHMST7D6ojmUcv4MIjXMKkMdybxXpbWZU5U9Bqw8aOKwhlQnJ/rw2B+qC
-	UaAMOoat+NDueBKhK9aj+TxLERPDRYzppF/ze9uXWRKpBJJISyl9i1HEM1irGkSqJOHSSMy5bWz
-	5v5PelC1WtIPLL3x762GmAvQzymV8KMRdG9W5SQVCUnu8wBNjdkEa4kM3kr01cES5ZmJwqN2iah
-	iqTNpPbzVSwKffdqa25zpHE1ELv2uclKFJVo49AQSGGYa+2r1eKUQk5Kl5OPNuaD3uh3auPh3Nw
-	R4AXdA3N3RwuFtssr97ZIC4rkkasnq3xwn2ZnDQzxvLzJCwIUziPujZtTFA98kfsNjqcohMYQfx
-	/v/i5IQ6soLUXKPWZOU0irHBJI32mgWuEP29sFCoqkT8p0G9DYq4zjeSnYNGwviPfmKSsdCe608
-	d9JtMR8hnhFgnFO6Mlud5GjU2oVLs1XOBu4anw6wz+0SUpvLg5p1tO4d0LB8ej/R5OmKyjRA367
-	o/xjCBlI=
-X-Received: by 2002:a05:693c:20c9:10b0:386:b26b:d67a with SMTP id 5a478bee46e88-38756aa4c35mr7803622eec.12.1796625176557;
-        Sun, 06 Dec 2026 22:32:56 -0800 (PST)
-Received: from zihui.lxd ([137.132.218.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38751f0f658sm44114411eec.0.2026.12.06.22.32.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 22:32:56 -0800 (PST)
-From: Zihui Guo <youzih27@gmail.com>
-To: Anup Patel <anup@brainfault.org>
-Cc: Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Andrew Jones <andrew.jones@linux.dev>,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org
-Subject: Re: [PATCH] RISC-V: KVM: Do not emulate CSR accesses from VU-mode as VS-mode
-Date: Mon,  7 Dec 2026 06:32:51 +0000
-Message-ID: <20261207063252.3600695-1-youzih27@gmail.com>
+	id 1xaU4d-00000004umB-2lLQ;
+	Mon, 07 Dec 2026 08:27:53 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k5EW3655929;
+	Mon, 7 Dec 2026 08:27:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=6MpnV+3xPiz1Hlr/aylmSqt1yi0gIyQkfTv
+	kF5bm9Ns=; b=ReS0mI32MYc0/LrCEew6uPT3gNipFhNXEVt7FGWP3k1ngLeV6JA
+	sW3lSheGOO4zP7nqRoWj3/l8IS4DMqnyFQdsnMQzTohV6XKjI/640RBpmal6tG67
+	sEQ4m7lfOH5Urz1cLXM0Du68B7sJyCSwJwJjFlFSnxOpXA3zFShnaf/ci9/UT0F+
+	ox47KvgAtMEhR69LK0jKvpVdeFgRVkgxweO+ORcHtmlwDwehUNbG6YMrnhEfFvon
+	nOhEAJb7AmIZ4My212oeHSjChr0bbric73CbmbEgzy1Q5eSU0/wI47Rw44G0XHot
+	c9G/y/x7DteFzMjIqbomLis/33Gyh9XZAcg==
+Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbmwxmxu-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:27:44 +0000 (GMT)
+Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B78PuSC3191628;
+	Mon, 7 Dec 2026 08:27:41 GMT
+Received: from hu-devc-blr-u24-a.qualcomm.com (hu-anuppate-blr.qualcomm.com [10.131.36.165])
+	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6B78ReRq3193730
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 08:27:40 +0000 (GMT)
+Received: by hu-devc-blr-u24-a.qualcomm.com (Postfix, from userid 486687)
+	id 9C8F0248CE; Mon,  7 Dec 2026 13:57:40 +0530 (+0530)
+From: Anup Patel <anup.patel@oss.qualcomm.com>
+To: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+        Atish Patra <atish.patra@linux.dev>,
+        Andrew Jones <andrew.jones@linux.dev>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Anup Patel <anup@brainfault.org>,
+        kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+        linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Kyle Zeng <kylebot@openai.com>, stable@vger.kernel.org,
+        Clement Leger <clement.leger@linux.dev>,
+        Sean Christopherson <seanjc@google.com>,
+        Anup Patel <anup.patel@oss.qualcomm.com>
+Subject: [PATCH v2 1/2] RISC-V: KVM: Flush TLBs before dropping mmu_lock when yielding
+Date: Mon,  7 Dec 2026 13:57:39 +0530
+Message-ID: <20261207082740.2588686-1-anup.patel@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201035408.3734383-1-youzih27@gmail.com>
-References: <20261201035408.3734383-1-youzih27@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: VbZKGT9PM2BeBgWxTwmWhskqbrBBMDW9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyMyBTYWx0ZWRfX+WxKIeQqMUKD
+ yUvqNpOmz5ICY2ufPa0I+vKvOoqTSeHTGJdW7338bZ1iHm9tNN/AxMwfLzU+b7rEkNIidVTdMh/
+ N376QaqU3rviuVGullbCuORPnenjvAo=
+X-Authority-Analysis: v=2.4 cv=ToJzFzXh c=1 sm=1 tr=0 ts=6b166e00 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=LG5T7v2SAAAA:8 a=VwQbUJbxAAAA:8 a=1XWaLZrsAAAA:8
+ a=EUspDBNiAAAA:8 a=mCXxOTYbY-VTo37shZAA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyMyBTYWx0ZWRfXyQ+PlmfKq/kQ
+ XEQexRT4ToVRv/D6NHcxovYO+2TMFq3w5sVE4dTINUaItFm6sgHJrbLYNw1+Ttgxv/kupc1s1gr
+ cnKEyBWwt1pmvCPcMeDNAVfX2JhdZmH6Hb1mksfGz00+NojvQMHQ2ptIM6K5YBDim4FoIB2wu+a
+ QYTAdO4HiE4NqVHFLirMQOC2MRRNEoHYW6vBo0yRSzVvVjw542j4CdFvPCZEDK6Thbbh5EYHY4B
+ O+lnUmOsNih7Fn0E8k4xY6U7TAd0F2VIDgV0SB5JPruXMuAnA0HSUT/0qftYp0a+tjhWuaoJhsz
+ RWBDYW7U0LKt1e8ymEN9UI7+Llal6UIzqnqfLOnYUUWaRt0YXa2h1uxhso2Ck51o5xwq6mKZI9F
+ RxSdvGyCoqqqprPZuZOrXq5sezIcMD2aonol4dcZK8SIWjIivHL62wM87QFRPR6AJ3bF1XkdJLD
+ /ZWXbKOcBNif85qjang==
+X-Proofpoint-ORIG-GUID: VbZKGT9PM2BeBgWxTwmWhskqbrBBMDW9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 spamscore=0 suspectscore=0 impostorscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070023
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_223257_453418_F55C8943 
-X-CRM114-Status: UNSURE (   5.20  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261207_002752_701365_3F96E393 
+X-CRM114-Status: GOOD (  14.53  )
+X-Spam-Score: -2.7 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,29 +115,186 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-One correction to the changelog. KVM emulates these accesses on the
-software IMSIC file, so the effect described in the first bullet
-depends on how the guest's IMSIC is backed. It should read:
+From: Kyle Zeng <kylebot@openai.com>
 
- - sireg and stopei. sireg reads or writes whichever register the guest
-   kernel last selected in siselect: an iprio register in every
-   configuration, an IMSIC register when the guest's IMSIC is emulated
-   in software. In the latter case, "csrrw x0, stopei, x0" in guest user
-   mode also claims and drops the top pending guest external interrupt.
+When unmapping a GPA range, flush TLBs for the processed GPA range *before*
+dropping mmu_lock. The ENTIRE point of holding mmu_lock is to ensure other
+MMU operations will either see the present stage-2 PTEs, or can rely on any
+references to the old PTEs being fully zapped.
 
-The code change stays the same. I can send a v2 with this wording if
-that is easier for you.
+E.g. if a MMU notifier invalidation event runs while the zapping task
+has dropped mmu_lock and yielded, then the MMU notifier task observe
+the missing PTE and return without issuing its own TLB flush, resulting
+in a use-after-free (if the to-be-invalidated page was freed or moved).
 
-Thanks,
-Zihui
+Fixes: 60aa6734f542 ("RISC-V: KVM: Batch stage-2 TLB flushes")
+Cc: stable@vger.kernel.org
+Reviewed-by: Clement Leger <clement.leger@linux.dev>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+[sean: rewrite changelog and drop the comment]
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+[anup: updated kvm_riscv_mmu_iounmap()]
+Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
+---
+Changes since v1:
+ - Address sashiko's comment about TLB re-flushes by further extending
+   kvm_riscv_gstage_unmap_range() and struct kvm_gstage to directly.
+---
+ arch/riscv/include/asm/kvm_gstage.h |  4 ++++
+ arch/riscv/kvm/gstage.c             | 21 +++++++++++++++---
+ arch/riscv/kvm/mmu.c                | 34 ++++++++++++++---------------
+ 3 files changed, 38 insertions(+), 21 deletions(-)
+
+diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm/kvm_gstage.h
+index bff1c3812188..9a20bd795159 100644
+--- a/arch/riscv/include/asm/kvm_gstage.h
++++ b/arch/riscv/include/asm/kvm_gstage.h
+@@ -16,6 +16,8 @@ struct kvm_gstage {
+ 	unsigned long vmid;
+ 	pgd_t *pgd;
+ 	unsigned long pgd_levels;
++	void (*flush_tlbs_range)(struct kvm *kvm, gfn_t gfn, u64 nr_pages);
++	void (*yield)(struct kvm *kvm);
+ };
+ 
+ struct kvm_gstage_mapping {
+@@ -118,6 +120,8 @@ static inline void kvm_riscv_gstage_init(struct kvm_gstage *gstage, struct kvm *
+ 	gstage->vmid = READ_ONCE(kvm->arch.vmid.vmid);
+ 	gstage->pgd = READ_ONCE(kvm->arch.pgd);
+ 	gstage->pgd_levels = kvm->arch.pgd_levels;
++	gstage->flush_tlbs_range = NULL;
++	gstage->yield = NULL;
+ }
+ 
+ #endif
+diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+index 241f4c19ca18..c9641cf5d62e 100644
+--- a/arch/riscv/kvm/gstage.c
++++ b/arch/riscv/kvm/gstage.c
+@@ -453,7 +453,7 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 	u32 ptep_level;
+ 	bool found_leaf;
+ 	unsigned long page_size;
+-	gpa_t addr = start, end = start + size;
++	gpa_t fstart = start, addr = start, end = start + size;
+ 	bool flush = false;
+ 
+ 	while (addr < end) {
+@@ -480,8 +480,23 @@ bool kvm_riscv_gstage_unmap_range(struct kvm_gstage *gstage,
+ 		 * If the range is too large, release the kvm->mmu_lock
+ 		 * to prevent starvation and lockup detector warnings.
+ 		 */
+-		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < end)
+-			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
++		if (gstage->flush_tlbs_range && gstage->yield && may_block &&
++		    addr < end && (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
++			if (flush) {
++				gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
++							 (addr - fstart) >> PAGE_SHIFT);
++				fstart = addr;
++				flush = false;
++			}
++			gstage->yield(gstage->kvm);
++		}
++	}
++
++	if (flush && gstage->flush_tlbs_range) {
++		gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
++					 (addr - fstart) >> PAGE_SHIFT);
++		fstart = addr;
++		flush = false;
+ 	}
+ 
+ 	return flush;
+diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+index e92d564f9c77..1f86f80dac9b 100644
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@ -85,20 +85,22 @@ int kvm_riscv_mmu_ioremap(struct kvm *kvm, gpa_t gpa, phys_addr_t hpa,
+ 	return ret;
+ }
+ 
++static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
++{
++	cond_resched_rwlock_write(&kvm->mmu_lock);
++}
++
+ void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
+ {
+ 	struct kvm_gstage gstage;
+-	bool flush;
+ 
+ 	kvm_riscv_gstage_init(&gstage, kvm);
++	gstage.flush_tlbs_range = kvm_flush_remote_tlbs_range;
++	gstage.yield = riscv_mmu_resched_rwlock_write;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+ 	write_unlock(&kvm->mmu_lock);
+-
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
+ }
+ 
+ static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
+@@ -205,16 +207,14 @@ void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
+ 	gpa_t gpa = slot->base_gfn << PAGE_SHIFT;
+ 	phys_addr_t size = slot->npages << PAGE_SHIFT;
+ 	struct kvm_gstage gstage;
+-	bool flush;
+ 
+ 	kvm_riscv_gstage_init(&gstage, kvm);
++	gstage.flush_tlbs_range = kvm_flush_remote_tlbs_range;
++	gstage.yield = riscv_mmu_resched_rwlock_write;
+ 
+ 	write_lock(&kvm->mmu_lock);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+ 	write_unlock(&kvm->mmu_lock);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+-					    size >> PAGE_SHIFT);
+ }
+ 
+ static void mmu_split_memory_region(struct kvm *kvm, int slot)
+@@ -332,7 +332,6 @@ int kvm_arch_prepare_memory_region(struct kvm *kvm,
+ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ {
+ 	struct kvm_gstage gstage;
+-	bool flush;
+ 
+ 	if (!kvm->arch.pgd)
+ 		return false;
+@@ -340,12 +339,11 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	lockdep_assert_held_write(&kvm->mmu_lock);
+ 
+ 	kvm_riscv_gstage_init(&gstage, kvm);
+-	flush = kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
+-					     (range->end - range->start) << PAGE_SHIFT,
+-					     range->may_block);
+-	if (flush)
+-		kvm_flush_remote_tlbs_range(kvm, range->start,
+-					    range->end - range->start);
++	gstage.flush_tlbs_range = kvm_flush_remote_tlbs_range;
++	gstage.yield = riscv_mmu_resched_rwlock_write;
++	kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
++				     (range->end - range->start) << PAGE_SHIFT,
++				     range->may_block);
+ 	return false;
+ }
+ 
+-- 
+2.43.0
+
 
 -- 
 kvm-riscv mailing list
