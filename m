@@ -2,64 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C88606A32D
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C52606A338
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 22:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GnwJxTMI;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QkbBdn2r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nQmUTl3d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VsxOCizs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=mva71XBWisDimRyoJcjOGR3yAcTI0P7I0uIdSpLgfWE=; b=GnwJxTMIrPb3VXUUojoMhBSgml
-	pu5nrIze8NHJkTRKUJZg2hzhftAUEywm+0lLIRbxiNOXfm2P14Icuwpjx2ISfYa9iALRn+0QgF90u
-	DFGl6F73q8OsQbPmlJcIxbZRaHc8waDnbtgRo4QAxVHQJN9Pkxz+12/yd5P3cAPggoez1jwZY9OxS
-	kivi2fAEHUvVL5MeQEb4K7Q3lLBZ2tSZSwKvpeV2NUtvYgEMBRNDRUGdbJudPGtFBzSmS9qlr98mm
-	Z+I8Ah5d94CzZqTyPXa1LApe3PWjg/QKzkbjs2pK+RA0D608hHXVZaN4/YNCs+kxVwdKT/GflSJMN
-	xWzVE7gQ==;
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
+	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
+	bh=dZkENJAQBWh8LYoEtnCf5f8KAWBY2NAIyXW/j+Smfqo=; b=nQmUTl3dSVlg9iC+VOs70WQ46G
+	v/ERpxv0thKR0UkXGwAh0WBn1sqvGih/dwSLKbdJ093Ch6FztZ8lo4ltFNvp2MT8ad9bFIJMQd7z8
+	j407eGBXvABthczLbe26CqxcWljP1noARqogv2FRUcLTnuy0pgqQTMy8e+bbc14+K2npz8TWQ289a
+	bYnzG+XtDp7Wf/di1CQppBqpfWkVBCNx5sVv8l+rRpVwbH9yzaPL/1Qmlf/Y50l/PMuJQjlGjeTT9
+	40klzI7ow6vewF9lex4Y7aFbr4G6wo2srn+naNq9PrQrJIA7X+3rZoWJcRxGDKyd1PyTGlcabwuxb
+	lZgffwGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1p-00000006ofB-2c3t;
-	Mon, 07 Dec 2026 18:01:33 +0000
-Received: from out-115.mta0.migadu.com ([2001:41d0:1004:224b::73] helo=mta0.migadu.com)
+	id 1xagx7-00000007c1Y-0OFA;
+	Mon, 07 Dec 2026 22:12:57 +0000
+Received: from mail-pl1-x645.google.com ([2607:f8b0:4864:20::645])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1m-00000006obb-1ZJe
+	id 1xagx4-00000007c0g-1btS
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:31 +0000
-X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=n4M4pnVTUp8wGjXRyECXChZ+MvFpXUPXKsW5FLyEct4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666488; v=1; x=1797271288;
- b=QkbBdn2r6inezlxcRUMP8Pf5AVpiLAlyr2FLFQ8cDzv6WHz8fWSNbkwrG/47j3cH1KPH8rjr
- Aedv0ahrfCXlel/HUYsGp9RrqkAVbl8W+YbfyzJzb2mG9nzNJakFZ/pFifgEC4N5uA8rx9KmVsG
- V/eYURRSq3w0gmHWNuQJttZY=
-X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id ebc2689831344090;
-	Mon, 07 Dec 2026 18:01:28 +0000
-X-Mizu-Trace-ID: ebc2689831344090
-X-Migadu-Flow: FLOW_OUT
-From: Andrew Jones <andrew.jones@linux.dev>
-To: kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org
-Cc: wangxiang@iscas.ac.cn,
-	pbonzini@redhat.com,
-	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 11/11] riscv: Add BRS SBI requirement tests
-Date: Mon,  7 Dec 2026 19:00:17 +0100
-Message-ID: <20261207180017.421875-12-andrew.jones@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
-References: <20261207180017.421875-1-andrew.jones@linux.dev>
+	Mon, 07 Dec 2026 22:12:55 +0000
+Received: by mail-pl1-x645.google.com with SMTP id d9443c01a7336-2f040056fd0so1631035ad.1
+        for <kvm-riscv@lists.infradead.org>; Mon, 07 Dec 2026 14:12:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796681573; x=1797286373; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LVx9vxDlm1ckzX0g0jbZio4x3VbgP0rZelTz+C9l3HY=;
+        b=VsxOCizsFqf4HqIg5vZ4UP2kEKtLX4jjmoNRqeuv/BhC824sklIRfNUmqw7TCL3sa1
+         mN/q3wa3Ggg6aMYL4OlXs6E0DtZK2NwGKc1GbUS4F9i2d8EWlw+d7hkZrQ/WmfVaKSr7
+         0PeKhvYNc3xT3iocTJHj3B+5hMklhL+rPFnozglLLOrtW6bGl+Pf3mkqDzxoiMb4ilfQ
+         1rjY4TE5Bcb4sUTjDQF1lcq1zN6werr3GVQy1/K1es95R+kBW4g7f0iGUADFFmPvG3/y
+         safpFrnqZljeqnrlVEaDNV83CsP2syZm0rgews2c6xXGadMl/CSLROcYlqOAgqTIwFW4
+         9r2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796681573; x=1797286373;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LVx9vxDlm1ckzX0g0jbZio4x3VbgP0rZelTz+C9l3HY=;
+        b=wLZ4/nJD6U83FtYJ698p3QI8Bf7395jgpX65CAdgfwdS1XzeqShIZTM56Fhc7pEt8H
+         Yz94TUnioyMEelPcXrEd5R4uD1XyfB6iyui0pg6XQOXB66+Fo5GHHIEEw9beY0pOC56j
+         zAZzgvNvxzDHKLD+uN6VafnYnZTXttu0tFmfmPzgtspFQ+cPYyoFACfox2ptnxK/nUpk
+         r4fg1AXKnqpbafcphfM6cAojwwnQ6sWTvR9MO3yRV36ggjcrWl80yDnxlSI0g+fJp3OG
+         2cCpTkLjtvWsu2Hq7x7O9IBYGBnu895jvCnNixMDwcl5jY9/pH+I9W7FXyRsTbNm//7L
+         ZUcg==
+X-Forwarded-Encrypted: i=1; AL+hErEvWIGp4dGS6bH5lS5vpfewAg5n1eM/j9eC92S8kf14l+Yb9uVESWwZr1XncCHUU4Xe1Te7tbi1+pw=@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMElHT5TG6Zzm+KJEem88qFXVZynSyWFtSF149d7bsBQSe8rIW
+	yBQ7Ai0PJMRRnYkYXDzpHwbybsVYOa1FC5UQX9aXDBN0UPR/Bf49BqUIcOAH8jNingfkHVnc08C
+	aBLBpOw==
+X-Received: from plbll6.prod.google.com ([2002:a17:903:906:b0:2f3:bd0a:f7e3])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:3901:b0:3b0:9409:6969
+ with SMTP id 98e67ed59e1d1-3b84bd4c8a6mr468375a91.19.1796681572529; Mon, 07
+ Dec 2026 14:12:52 -0800 (PST)
+Date: Mon,  7 Dec 2026 14:11:01 -0800
+In-Reply-To: <20261123113435.1170711-1-fuad.tabba@linux.dev>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261123113435.1170711-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <179668116742.58383.3478586518842826851.b4-ty@b4>
+Subject: Re: [PATCH v3 0/3] KVM: Bound KVM_PRE_FAULT_MEMORY by the vCPU's
+ dirty ring
+From: Sean Christopherson <seanjc@google.com>
+To: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Isaku Yamahata <isaku.yamahata@intel.com>, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Alexandru Elisei <alexandru.elisei@arm.com>, Marc Zyngier <maz@kernel.org>, 
+	Oliver Upton <oupton@kernel.org>, kvmarm@lists.linux.dev, 
+	Wei-Lin Chang <weilin.chang@arm.com>, Anup Patel <anup@brainfault.org>, 
+	Atish Patra <atish.patra@linux.dev>, kvm-riscv@lists.infradead.org, 
+	Will Deacon <will@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100130_566346_D1CCEDC4 
-X-CRM114-Status: GOOD (  19.15  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_141254_425815_36DD7DD6 
+X-CRM114-Status: UNSURE (   7.83  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,326 +101,35 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xiang W <wangxiang@iscas.ac.cn>
+On Mon, 23 Nov 2026 11:34:32 +0000, Fuad Tabba wrote:
+> Changes since v2 [1]:
+>   - Added patch 2, which warns in api.rst against calling ioctls other
+>     than KVM_RUN while an exit is pending. (Sean)
+>   - Mentioned riscv as well as arm64 in patch 1's exit_reason
+>     paragraph. (Lorenzo)
+>   - Collected Lorenzo's Acked-by on patch 3. (thanks!)
+> 
+> [...]
 
-Add a riscv-brs unit test for the SBI rules in the RISC-V Boot and
-Runtime Services specification:
+Applied to kvm-x86 generic, thanks!
 
-  SBI_010  spec version must be v2.0 or later
-  SBI_020  HSM must be implemented
-  SBI_030  TIME is required unless Sstc is present
-  SBI_040  IPI is required unless IMSIC is present
-  SBI_050  RFENCE is required unless IMSIC is present
-  SBI_060  PMU is required unless Sscsrind and Ssccfg are all present
-  SBI_070  DBCN is required when ACPI SPCR Interface Type is 0x15
+[1/3] KVM: Stop KVM_PRE_FAULT_MEMORY when the vCPU's dirty ring is full
+      https://github.com/kvm-x86/linux/commit/7c3f1b0b771c
+[2/3] KVM: Warn userspace against ioctls while an exit is pending
+      https://github.com/kvm-x86/linux/commit/fc065602da61
+[3/3] KVM: selftests: Test KVM_PRE_FAULT_MEMORY against a full dirty ring
+      https://github.com/kvm-x86/linux/commit/0a4c6ef2d632
 
-Parse the extra ISA names used as skip conditions, and add the RFNC
-and PMU extension IDs needed to probe those extensions.
-
-Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
-Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
----
- lib/riscv/asm/isa.h |   3 +
- lib/riscv/asm/sbi.h |   8 +-
- lib/riscv/isa.c     |  12 ++-
- riscv/Makefile      |   1 +
- riscv/riscv-brs.c   | 192 ++++++++++++++++++++++++++++++++++++++++++++
- riscv/unittests.cfg |   4 +
- 6 files changed, 215 insertions(+), 5 deletions(-)
- create mode 100644 riscv/riscv-brs.c
-
-diff --git a/lib/riscv/asm/isa.h b/lib/riscv/asm/isa.h
-index fb3af67d3aea..6516c86937af 100644
---- a/lib/riscv/asm/isa.h
-+++ b/lib/riscv/asm/isa.h
-@@ -13,6 +13,9 @@
-  * by name not tracked here with cpu_has_extension_name()
-  */
- enum {
-+	ISA_SSAIA,
-+	ISA_SSCCFG,
-+	ISA_SSCSRIND,
- 	ISA_SSTC,
- 	ISA_MAX,
- };
-diff --git a/lib/riscv/asm/sbi.h b/lib/riscv/asm/sbi.h
-index 289a6a248855..987ea1dec6ed 100644
---- a/lib/riscv/asm/sbi.h
-+++ b/lib/riscv/asm/sbi.h
-@@ -44,13 +44,15 @@
- enum sbi_ext_id {
- 	SBI_EXT_BASE = 0x10,
- 	SBI_EXT_TIME = 0x54494d45,
--	SBI_EXT_IPI = 0x735049,
--	SBI_EXT_HSM = 0x48534d,
-+	SBI_EXT_IPI  = 0x735049,
-+	SBI_EXT_RFNC = 0x52464E43,
-+	SBI_EXT_HSM  = 0x48534d,
- 	SBI_EXT_SRST = 0x53525354,
-+	SBI_EXT_PMU  = 0x504D55,
- 	SBI_EXT_DBCN = 0x4442434E,
- 	SBI_EXT_SUSP = 0x53555350,
- 	SBI_EXT_FWFT = 0x46574654,
--	SBI_EXT_SSE = 0x535345,
-+	SBI_EXT_SSE  = 0x535345,
- 	SBI_EXT_DBTR = 0x44425452,
- };
- 
-diff --git a/lib/riscv/isa.c b/lib/riscv/isa.c
-index f620827c9e6b..da5c3c64b235 100644
---- a/lib/riscv/isa.c
-+++ b/lib/riscv/isa.c
-@@ -40,8 +40,16 @@ static void isa_bit(const char *name, int len, void *data)
- {
- 	struct thread_info *info = (struct thread_info *)data;
- 
--	if (isa_match("sstc", name, len))
--		set_bit(ISA_SSTC, info->isa);
-+#define ISA_MATCH_AND_SET(ext) \
-+	if (isa_match(#ext, name, len)) \
-+		set_bit(ISA_##ext, info->isa)
-+
-+	ISA_MATCH_AND_SET(SSAIA);
-+	ISA_MATCH_AND_SET(SSCCFG);
-+	ISA_MATCH_AND_SET(SSCSRIND);
-+	ISA_MATCH_AND_SET(SSTC);
-+
-+#undef ISA_MATCH_AND_SET
- }
- 
- static void isa_parse(const char *isa_string, int len, struct isa_info *info)
-diff --git a/riscv/Makefile b/riscv/Makefile
-index f90992ab0b71..8b3bb99a2195 100644
---- a/riscv/Makefile
-+++ b/riscv/Makefile
-@@ -15,6 +15,7 @@ tests += $(TEST_DIR)/sbi.$(exe)
- tests += $(TEST_DIR)/selftest.$(exe)
- tests += $(TEST_DIR)/sieve.$(exe)
- tests += $(TEST_DIR)/isa-dbltrp.$(exe)
-+tests += $(TEST_DIR)/riscv-brs.$(exe)
- 
- all: $(tests)
- 
-diff --git a/riscv/riscv-brs.c b/riscv/riscv-brs.c
-new file mode 100644
-index 000000000000..8dd469d9d55b
---- /dev/null
-+++ b/riscv/riscv-brs.c
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * RISC-V BRS SBI requirement tests
-+ *
-+ * Copyright (C) 2026, Institute of Software, CAS., Xiang W <wangxiang@iscas.ac.cn>
-+ */
-+
-+#include <libcflat.h>
-+#include <devicetree.h>
-+#include <asm/sbi.h>
-+#include <asm/isa.h>
-+#include <asm/smp.h>
-+#include <acpi.h>
-+
-+static void check_sbi_010(void)
-+{
-+	struct sbiret ret;
-+	unsigned long major, minor;
-+
-+	report_prefix_push("SBI_010");
-+
-+	ret = sbi_get_spec_version();
-+	if (ret.error) {
-+		report_fail("sbi_get_spec_version failed with %ld", ret.error);
-+	} else {
-+		major = ret.value >> SBI_SPEC_VERSION_MAJOR_SHIFT;
-+		major = major & SBI_SPEC_VERSION_MAJOR_MASK;
-+		minor = ret.value & SBI_SPEC_VERSION_MINOR_MASK;
-+
-+		report(sbi_mk_version(major, minor) >= sbi_mk_version(2, 0),
-+			"SBI spec version is v2.0 or later (current %lu.%lu)", major, minor);
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_020(void)
-+{
-+	report_prefix_push("SBI_020");
-+	report(sbi_probe(SBI_EXT_HSM), "HSM extension is implemented");
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_030(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_030");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSTC)) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("Sstc is present, TIME is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_TIME), "TIME extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_040(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_040");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSAIA)) {
-+			has = false;
-+			break;
-+		}
-+		if (cpus[cpu].imsic_pa == INVALID_PHYS_ADDR) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("IMSIC is present, IPI is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_IPI), "IPI extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_050(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_050");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSAIA)) {
-+			has = false;
-+			break;
-+		}
-+		if (cpus[cpu].imsic_pa == INVALID_PHYS_ADDR) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has)
-+		report_skip("IMSIC is present, RFENCE is not mandated");
-+	else
-+		report(sbi_probe(SBI_EXT_RFNC), "RFENCE extension is implemented");
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_060(void)
-+{
-+	int cpu;
-+	bool has = true;
-+
-+	report_prefix_push("SBI_060");
-+
-+	for_each_present_cpu(cpu) {
-+		if (!cpu_has_extension(cpu, ISA_SSCSRIND)) {
-+			has = false;
-+			break;
-+		}
-+		if (!cpu_has_extension(cpu, ISA_SSCCFG)) {
-+			has = false;
-+			break;
-+		}
-+	}
-+
-+	if (has) {
-+		/*
-+		 * TODO: OE_SBI_060_010 also requires Smcsrind and Smcdeleg,
-+		 * but they are M-mode extensions and not present in the S-mode
-+		 * ISA string (DT or RHCT). Revisit if BRS clarifies how to detect them.
-+		 */
-+		report_skip("Sscsrind and Ssccfg are present, PMU is not mandated");
-+	} else {
-+		report(sbi_probe(SBI_EXT_PMU), "PMU extension is implemented");
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+static void check_sbi_070(void)
-+{
-+	report_prefix_push("SBI_070");
-+
-+	if (acpi_available()) {
-+#ifdef CONFIG_EFI
-+		struct spcr_descriptor *spcr;
-+
-+		spcr = find_acpi_table_addr(SPCR_SIGNATURE);
-+		if (spcr == NULL) {
-+			report_skip("SPCR is not present, DBCN is not mandated");
-+		} else {
-+			if (spcr->interface_type == 0x15) {
-+				report(sbi_probe(SBI_EXT_DBCN), "DBCN extension is implemented");
-+			} else {
-+				report_skip("SPCR interface type is %#x (not 0x15), DBCN is not mandated",
-+					    spcr->interface_type);
-+			}
-+		}
-+#else
-+		report_skip("ACPI not available, DBCN is not mandated");
-+#endif
-+	} else {
-+		report_skip("ACPI not available, DBCN is not mandated");
-+	}
-+
-+	report_prefix_pop();
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	report_prefix_push("riscv-brs");
-+
-+	check_sbi_010();
-+	check_sbi_020();
-+	check_sbi_030();
-+	check_sbi_040();
-+	check_sbi_050();
-+	check_sbi_060();
-+	check_sbi_070();
-+
-+	return report_summary();
-+}
-diff --git a/riscv/unittests.cfg b/riscv/unittests.cfg
-index 9e9f58d9c406..990f03db0385 100644
---- a/riscv/unittests.cfg
-+++ b/riscv/unittests.cfg
-@@ -22,3 +22,7 @@ groups = sbi
- [dbltrp]
- file = isa-dbltrp.flat
- groups = isa sbi
-+
-+[riscv-brs]
-+file = riscv-brs.flat
-+groups = riscv-brs nodefault
--- 
-2.56.1
-
+--
+https://github.com/kvm-x86/linux/tree/next
 
 -- 
 kvm-riscv mailing list
