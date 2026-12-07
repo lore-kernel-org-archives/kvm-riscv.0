@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF95606A339
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A297606A334
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IxN2WvBg;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ImL/MHum
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rg03iNJR;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k+U9hjP/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dR0XanRiQbjfMI965yUI9gVGukNQkNeEnQ69LXn9Drc=; b=IxN2WvBgd62vz0QEtMh13A8JMK
-	LT2X+MosGK2mn6Ra/u+Xq8FRA74l4YzCftrfvtqUVbmWNX6Fzc5m9igxSDpu1r/i1PUX8iLi2rAmb
-	zfIB5PJB5jDH77gU7OLSjpUtVkEH5sBRTdPf2IQ8gUfS1+GmyrC5D0YT/0Sl09VjQ2oVOLoFR7WUj
-	FLEbeVvND1ipXORZqdmjvvgAU26fpysvx+ZtCURU8QWBRta7M9GqVVHJXRCb+Rd0CRl5FoNjJogJk
-	/uJItkE81AA3sznJEIZovGU7E7uzDRzxUEo7oSIFeQ2HAwCmqcVKsS0uoamBRJagucxcF+l6RMnTZ
-	brMJF1Hw==;
+	bh=/MHBLgoxpzPnQK4C9FW2K5zIBoW05rh9+AxyVDEFSxw=; b=rg03iNJRw1GbglO0xQNL29x62B
+	604W9uzC4oXz2U2FijRgtPPcmOfDs3cR13U6bj5ZW9TmefYJgPhXvQoP8bA4ipughB+zxdfmI8+ZK
+	aNPunjG1RILFq6H7mObl2FzvxKdXDaSaUjxvb1E1rPIgBV3WBPMPM1+1Ky4DUVNI8aBv8K3xrUKFU
+	c9OCyB5E03GRmin/xNBc2Cv3Y2zhUEOzipUfz9cxmsO39d0YZiJDyWShzEmniHRBFwJjBFHlR083A
+	lM5I5RMBw9M3rQ941qQDZ16sDOkGr1+ovYIim37d1EOkilyU43jl+2W/IL1f6xe8SFU6jJ3CPdm8D
+	GWlBuFWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1i-00000006oYy-0TZH;
-	Mon, 07 Dec 2026 18:01:26 +0000
-Received: from out-111.mta0.migadu.com ([2001:41d0:1004:224b::6f] helo=mta0.migadu.com)
+	id 1xad1j-00000006oa7-0x8t;
+	Mon, 07 Dec 2026 18:01:27 +0000
+Received: from out-222.mta1.migadu.com ([2001:41d0:203:375::de] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1e-00000006oUi-129W
+	id 1xad1g-00000006oVh-1KhG
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:24 +0000
+	Mon, 07 Dec 2026 18:01:25 +0000
 X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=7jmAFAPJ8C0wsqhN1Nvhv+ewv7VYZWpWWLngwPwQNfQ=;
+DKIM-Signature: a=rsa-sha256; bh=fM+64mbosBNRdwC+5g+aFRepxhL/Vx8YMVAaVRH1yyE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666480; v=1; x=1797271280;
- b=ImL/MHumBzSQQk7EsIqK37R0cGOYhNBtEWAp36kLK6iLiuT6V9Xj87IyrRPt0/nmsIZFhtP+
- sLGyqCruwTou+F2BDBCbv2E8aPC7jctutBrsMpmz5Fdkjk/u+ZSAq881IblVJ5MKVxMtmAt7sUs
- TE66S+rhJsY7qGehQWx5Nc1c=
+ t=1796666482; v=1; x=1797271282;
+ b=k+U9hjP/Kpn5Ya8z6lhhMNzfLbDMmEAOGhRAiIHdzp7qaNmQp8IfQKwDB560/mgjRuN6wyCc
+ KeMvqAK4wKRmY6nsIruR7aA5Us+fMcKVbIyNe3Mq4R1ICjMEh68gUUQvQJy/7i41uv1cVHZTB0i
+ o085SaMNu1xuoL9kaRnZJSc8=
 X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 808cd24cdb82107e;
-	Mon, 07 Dec 2026 18:01:20 +0000
-X-Mizu-Trace-ID: 808cd24cdb82107e
+Received: by smtp.migadu.com with ESMTPS id b303a1cb1f7df084;
+	Mon, 07 Dec 2026 18:01:22 +0000
+X-Mizu-Trace-ID: b303a1cb1f7df084
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -48,17 +48,17 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 06/11] riscv: Add ACPI support for ISA string discovery
-Date: Mon,  7 Dec 2026 19:00:12 +0100
-Message-ID: <20261207180017.421875-7-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 07/11] riscv: Fall back to SBI DBCN when no UART is available
+Date: Mon,  7 Dec 2026 19:00:13 +0100
+Message-ID: <20261207180017.421875-8-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100122_928227_D3EB265D 
-X-CRM114-Status: GOOD (  17.16  )
+X-CRM114-CacheID: sfid-20261207_100124_841101_35A989F5 
+X-CRM114-Status: GOOD (  13.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,216 +81,138 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang W <wangxiang@iscas.ac.cn>
 
-When a DT is not provided, walk the RHCT Hart Info nodes and parse
-the referenced ISA String node instead of aborting in isa_init()
-and cpu_has_extension_name().
+Console setup currently relies on UART initialization. On EFI/ACPI
+systems without a supported MMIO UART, initialization fails even when
+the SBI DBCN console is available.
 
-Match the current hart by ACPI UID (DT still matches by hartid)
-and feed the ISA string into the existing isa_parse() helper so
-extension detection is shared by both firmware descriptions.
+Probe SBI_EXT_DBCN during console initialization. Use the UART when it
+is successfully initialized; if no UART is available, fall back to
+SBI_EXT_DBCN_CONSOLE_WRITE when DBCN is supported. Report when early
+printing may not work because the initialized UART differs from the
+early UART base, or because DBCN is used instead.
 
-Rename isa_info.hartid to isa_info.id so the same iterator state
-can hold either identifier.
+Rename uart_lock to console_lock, since it protects both console
+backends.
 
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/acpi.h      |  28 +++++++++++++
- lib/riscv/isa.c | 109 ++++++++++++++++++++++++++++++++++++++----------
- 2 files changed, 116 insertions(+), 21 deletions(-)
+ lib/riscv/io.c | 51 ++++++++++++++++++++++++++++++--------------------
+ 1 file changed, 31 insertions(+), 20 deletions(-)
 
-diff --git a/lib/acpi.h b/lib/acpi.h
-index 4d3aa017c6f9..79fa2c8868bf 100644
---- a/lib/acpi.h
-+++ b/lib/acpi.h
-@@ -334,6 +334,34 @@ struct acpi_table_rhct {
- 	u32 node_offset;
- };
+diff --git a/lib/riscv/io.c b/lib/riscv/io.c
+index 966ed85fff9b..bed5b620caf3 100644
+--- a/lib/riscv/io.c
++++ b/lib/riscv/io.c
+@@ -29,7 +29,12 @@
+ static volatile u8 *uart0_base = UART_EARLY_BASE;
+ static u32 uart0_reg_width = 1;
+ static u32 uart0_reg_shift;
+-static struct spinlock uart_lock;
++static struct spinlock console_lock;
++#ifdef CONFIG_SBI_CONSOLE
++static bool use_dbcn = true;
++#else
++static bool use_dbcn;
++#endif
  
-+#define ACPI_RHCT_NODE_HEADER_DEF \
-+	u16 type;	\
-+	u16 length;	\
-+	u16 revision;	\
-+
-+struct acpi_rhct_node {
-+	ACPI_RHCT_NODE_HEADER_DEF
-+	char data[];
-+};
-+
-+enum acpi_rhct_node_type {
-+	ACPI_RHCT_NODE_TYPE_ISA_STRING = 0x0,
-+	ACPI_RHCT_NODE_TYPE_HART_INFO = 0xFFFF
-+};
-+
-+struct acpi_rhct_node_isa_string {
-+	ACPI_RHCT_NODE_HEADER_DEF
-+	u16 isa_length;
-+	char isa[];
-+};
-+
-+struct acpi_rhct_node_hart_info {
-+	ACPI_RHCT_NODE_HEADER_DEF
-+	u16 num_offsets;
-+	u32 uid;
-+	u32 nodes[];
-+};
-+
- /* Reset to default packing */
- #pragma pack()
+ static u32 uart0_read(u32 num)
+ {
+@@ -72,16 +77,15 @@ static void uart0_init_fdt(void)
+ 				break;
+ 		}
  
-diff --git a/lib/riscv/isa.c b/lib/riscv/isa.c
-index d55e69b05878..f620827c9e6b 100644
---- a/lib/riscv/isa.c
-+++ b/lib/riscv/isa.c
-@@ -13,7 +13,7 @@
- typedef void (*isa_func_t)(const char *, int, void *);
+-#ifdef CONFIG_SBI_CONSOLE
+-		uart0_base = NULL;
+-		return;
+-#else
+ 		if (ret) {
++			if (sbi_probe(SBI_EXT_DBCN)) {
++				use_dbcn = true;
++				return;
++			}
+ 			printf("%s: Compatible uart not found in the device tree, aborting...\n",
+ 			       __func__);
+ 			abort();
+ 		}
+-#endif
+ 	} else {
+ 		const fdt32_t *val;
+ 		int len;
+@@ -103,20 +107,28 @@ static void uart0_init_fdt(void)
  
- struct isa_info {
--	unsigned long hartid;
-+	unsigned long id;
- 	isa_func_t func;
- 	void *data;
- };
-@@ -75,7 +75,7 @@ static void isa_parse_fdt(int cpu_node, u64 hartid, void *data)
- 	const struct fdt_property *prop;
- 	int len;
- 
--	if (hartid != info->hartid)
-+	if (hartid != info->id)
- 		return;
- 
- 	prop = fdt_get_property(dt_fdt(), cpu_node, "riscv,isa", &len);
-@@ -84,44 +84,111 @@ static void isa_parse_fdt(int cpu_node, u64 hartid, void *data)
- 	isa_parse(prop->data, len, info);
- }
- 
--static void isa_init_acpi(void)
-+#ifdef CONFIG_EFI
-+static void isa_parse_acpi(struct acpi_table_rhct *rhct,
-+			   struct acpi_rhct_node_hart_info *hart_info, void *data)
+ static void uart0_init_acpi(void)
  {
 -	assert_msg(false, "ACPI not supported");
-+	struct isa_info *info = (struct isa_info *)data;
-+	struct acpi_rhct_node_isa_string *isa_string;
-+	struct acpi_rhct_node *node;
-+	u32 offset;
-+
-+	assert(hart_info->length >= sizeof(*hart_info));
-+	if (hart_info->uid != info->id)
++	assert_msg(sbi_probe(SBI_EXT_DBCN), "ACPI UART not supported");
++	use_dbcn = true;
+ }
+ 
+ void io_init(void)
+ {
++	if (use_dbcn) {
++		assert_msg(sbi_probe(SBI_EXT_DBCN), "SBI DBCN console not available");
 +		return;
-+
-+	assert(sizeof(*hart_info) + hart_info->num_offsets * sizeof(hart_info->nodes[0]) <=
-+	       hart_info->length);
-+	for (int i = 0; i < hart_info->num_offsets; i++) {
-+		offset = hart_info->nodes[i];
-+		assert(offset >= rhct->node_offset && offset <= rhct->length - sizeof(*node));
-+		node = (void *)rhct + offset;
-+		assert(node->length >= sizeof(*node) && node->length <= rhct->length - offset);
-+		if (node->type == ACPI_RHCT_NODE_TYPE_ISA_STRING) {
-+			isa_string = (void *)node;
-+			assert(node->length >= sizeof(*isa_string));
-+			assert(isa_string->isa_length >= sizeof("rv64"));
-+			assert(sizeof(*isa_string) + isa_string->isa_length <= node->length);
-+			assert(isa_string->isa[isa_string->isa_length - 1] == '\0');
-+			isa_parse(isa_string->isa, isa_string->isa_length, info);
-+		}
-+	}
-+}
-+
-+static int acpi_rhct_for_each_hart(void (*func)(struct acpi_table_rhct *,
-+						struct acpi_rhct_node_hart_info *,
-+						void *), void *data)
-+{
-+	struct acpi_rhct_node_hart_info *hart_info;
-+	struct acpi_table_rhct *rhct;
-+	struct acpi_rhct_node *node;
-+	u32 offset;
-+
-+	rhct = find_acpi_table_addr(RHCT_SIGNATURE);
-+	if (!rhct || rhct->length < sizeof(*rhct))
-+		return -1;
-+
-+	offset = rhct->node_offset;
-+	if (offset < sizeof(*rhct) || offset > rhct->length)
-+		return -1;
-+
-+	for (int i = 0; i < rhct->node_count; i++) {
-+		if (offset > rhct->length - sizeof(*node))
-+			return -1;
-+
-+		node = (void *)rhct + offset;
-+		if (node->length < sizeof(*node) || node->length > rhct->length - offset)
-+			return -1;
-+
-+		if (node->type == ACPI_RHCT_NODE_TYPE_HART_INFO) {
-+			hart_info = (void *)node;
-+			func(rhct, hart_info, data);
-+		}
-+
-+		offset += node->length;
 +	}
 +
-+	return 0;
-+}
-+#endif
-+
-+static void isa_parse_info(int cpu, struct isa_info *info)
-+{
-+	int ret;
-+
-+	if (acpi_available()) {
-+#ifdef CONFIG_EFI
-+		info->id = cpus[cpu].uid;
-+		ret = acpi_rhct_for_each_hart(isa_parse_acpi, info);
-+		assert_msg(ret == 0, "ACPI: Failed to parse RHCT");
-+#else
-+		assert_msg(false, "ACPI not available");
-+#endif
-+	} else {
-+		info->id = cpus[cpu].hartid;
-+		ret = dt_for_each_cpu_node(isa_parse_fdt, info);
-+		assert_msg(ret == 0, "DeviceTree: Failed to parse \"riscv,isa\"");
-+	}
+ 	if (acpi_available())
+ 		uart0_init_acpi();
+ 	else
+ 		uart0_init_fdt();
+ 
+-	if (uart0_base != UART_EARLY_BASE) {
+-		printf("WARNING: early print support may not work. "
+-		       "Found uart at %p, but early base is %p.\n",
+-		       uart0_base, UART_EARLY_BASE);
++	if (use_dbcn) {
++		printf("WARNING: early console used UART at %p, switching to DBCN.\n",
++		       UART_EARLY_BASE);
++	} else if (uart0_base != UART_EARLY_BASE) {
++		printf("WARNING: early console used UART at %p, found UART at %p.\n",
++		       UART_EARLY_BASE, uart0_base);
+ 	}
  }
  
- void isa_init(struct thread_info *ti)
+@@ -127,31 +139,30 @@ void sbi_puts(const char *s)
+ 	unsigned long hi = upper_32_bits(addr);
+ 	unsigned long lo = lower_32_bits(addr);
+ 
+-	spin_lock(&uart_lock);
++	spin_lock(&console_lock);
+ 	sbi_ecall(SBI_EXT_DBCN, SBI_EXT_DBCN_CONSOLE_WRITE, strlen(s), lo, hi, 0, 0, 0);
+-	spin_unlock(&uart_lock);
++	spin_unlock(&console_lock);
+ }
+ 
+ void uart0_puts(const char *s);
+ void uart0_puts(const char *s)
  {
- 	struct isa_info info = {
--		.hartid = ti->hartid,
- 		.func = isa_bit,
- 		.data = ti,
- 	};
--	int ret;
- 
--	if (acpi_available()) {
--		isa_init_acpi();
--	} else {
--		ret = dt_for_each_cpu_node(isa_parse_fdt, &info);
--		assert(ret == 0);
--	}
-+	isa_parse_info(ti->cpu, &info);
+ 	assert(uart0_base);
+-	spin_lock(&uart_lock);
++	spin_lock(&console_lock);
+ 	while (*s) {
+ 		while (!(uart0_read(UART_LSR_OFFSET) & UART_LSR_THRE))
+ 			;
+ 		uart0_write(0, *s++);
+ 	}
+-	spin_unlock(&uart_lock);
++	spin_unlock(&console_lock);
  }
  
- bool cpu_has_extension_name(int cpu, const char *ext)
+ void puts(const char *s)
  {
- 	struct isa_info info = {
--		.hartid = cpus[cpu].hartid,
- 		.func = isa_name,
- 		.data = &(struct isa_check){ .ext = ext, },
- 	};
- 	struct isa_check *check = info.data;
--	int ret;
--
--	if (dt_available()) {
--		ret = dt_for_each_cpu_node(isa_parse_fdt, &info);
--		assert(ret == 0);
--	} else {
--		assert_msg(false, "ACPI not supported");
--	}
- 
-+	isa_parse_info(cpu, &info);
- 	return check->found;
+-#ifdef CONFIG_SBI_CONSOLE
+-	sbi_puts(s);
+-#else
+-	uart0_puts(s);
+-#endif
++	if (use_dbcn)
++		sbi_puts(s);
++	else
++		uart0_puts(s);
  }
+ 
+ /*
 -- 
 2.56.1
 
