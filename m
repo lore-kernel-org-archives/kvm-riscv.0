@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A297606A334
-	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F58A606A333
+	for <kvm-riscv@archiver.kernel.org>; Mon,  7 Dec 2026 18:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rg03iNJR;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k+U9hjP/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aN3F1hKi;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeH59xAA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,33 +14,33 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/MHBLgoxpzPnQK4C9FW2K5zIBoW05rh9+AxyVDEFSxw=; b=rg03iNJRw1GbglO0xQNL29x62B
-	604W9uzC4oXz2U2FijRgtPPcmOfDs3cR13U6bj5ZW9TmefYJgPhXvQoP8bA4ipughB+zxdfmI8+ZK
-	aNPunjG1RILFq6H7mObl2FzvxKdXDaSaUjxvb1E1rPIgBV3WBPMPM1+1Ky4DUVNI8aBv8K3xrUKFU
-	c9OCyB5E03GRmin/xNBc2Cv3Y2zhUEOzipUfz9cxmsO39d0YZiJDyWShzEmniHRBFwJjBFHlR083A
-	lM5I5RMBw9M3rQ941qQDZ16sDOkGr1+ovYIim37d1EOkilyU43jl+2W/IL1f6xe8SFU6jJ3CPdm8D
-	GWlBuFWw==;
+	bh=lR4JYeDBFGPdfxdlDTVfWz5/uHUoYWO3Sobt7UyY92M=; b=aN3F1hKiza0C9l8IeatqNAuuNX
+	E4+1/kIbNpkW66WUvLbItTdU/FYTkfsy15ty7D4hXQq2TOsixnO98qMvCInbdfLEtyVGTgnaqQtV9
+	n6X87G1UbN4eqUQexw6YmxDh8xKsn6fjoV7tZsXPV6EmUvYe5Lbq3BuZEASMi/uCrmWRdWprWKcOC
+	84ZlinjTkmFPhA53J1nrKERxdxhhBNhMVwC1iqYi9Ds+yEU5Mnuu1sVXxUXgFHXXNHbHND2oFqz62
+	OBS+GnUl/yHn78LYbHkMmDsIorcbNwKnXuTgvGaopfN2JXMU2Xr1jREDgVuXEZLQfdoAuIYWwwh+N
+	0ErXFd+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1j-00000006oa7-0x8t;
-	Mon, 07 Dec 2026 18:01:27 +0000
-Received: from out-222.mta1.migadu.com ([2001:41d0:203:375::de] helo=mta1.migadu.com)
+	id 1xad1k-00000006ob5-1K1Y;
+	Mon, 07 Dec 2026 18:01:28 +0000
+Received: from out-112.mta0.migadu.com ([2001:41d0:1004:224b::70] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xad1g-00000006oVh-1KhG
+	id 1xad1h-00000006oWl-0MOk
 	for kvm-riscv@lists.infradead.org;
-	Mon, 07 Dec 2026 18:01:25 +0000
+	Mon, 07 Dec 2026 18:01:26 +0000
 X-Envelope-To: kvm-riscv@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=fM+64mbosBNRdwC+5g+aFRepxhL/Vx8YMVAaVRH1yyE=;
+DKIM-Signature: a=rsa-sha256; bh=/CRv47YNUX8UHmGiFubdCdmE2botfquvIeCDimCPP7w=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796666482; v=1; x=1797271282;
- b=k+U9hjP/Kpn5Ya8z6lhhMNzfLbDMmEAOGhRAiIHdzp7qaNmQp8IfQKwDB560/mgjRuN6wyCc
- KeMvqAK4wKRmY6nsIruR7aA5Us+fMcKVbIyNe3Mq4R1ICjMEh68gUUQvQJy/7i41uv1cVHZTB0i
- o085SaMNu1xuoL9kaRnZJSc8=
+ t=1796666483; v=1; x=1797271283;
+ b=jeH59xAAwA7fijlWorKn+dp0+hKqglTcYoj6udYFmghxzPypeH80dBh3fawFh1bSGzw1NDPH
+ FfNkZyQ7jCa1RTiYuA3CK2zRgRJT+O4Tyya/0HCWg2srfKI70jTN4Vhs3UfGj8a55Y0w0ebi6db
+ SRln+U3WnloWyTk5/TYN3E8Q=
 X-Envelope-To: kvm-riscv@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id b303a1cb1f7df084;
-	Mon, 07 Dec 2026 18:01:22 +0000
-X-Mizu-Trace-ID: b303a1cb1f7df084
+Received: by smtp.migadu.com with ESMTPS id d1bb3ee741edbe1a;
+	Mon, 07 Dec 2026 18:01:23 +0000
+X-Mizu-Trace-ID: d1bb3ee741edbe1a
 X-Migadu-Flow: FLOW_OUT
 From: Andrew Jones <andrew.jones@linux.dev>
 To: kvm@vger.kernel.org,
@@ -48,17 +48,18 @@ To: kvm@vger.kernel.org,
 Cc: wangxiang@iscas.ac.cn,
 	pbonzini@redhat.com,
 	thuth@redhat.com
-Subject: [kvm-unit-tests PATCH v4 07/11] riscv: Fall back to SBI DBCN when no UART is available
-Date: Mon,  7 Dec 2026 19:00:13 +0100
-Message-ID: <20261207180017.421875-8-andrew.jones@linux.dev>
+Subject: [kvm-unit-tests PATCH v4 08/11] riscv: efi: Allow ACPI boots
+Date: Mon,  7 Dec 2026 19:00:14 +0100
+Message-ID: <20261207180017.421875-9-andrew.jones@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207180017.421875-1-andrew.jones@linux.dev>
 References: <20261207180017.421875-1-andrew.jones@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_100124_841101_35A989F5 
-X-CRM114-Status: GOOD (  13.71  )
+X-CRM114-CacheID: sfid-20261207_100125_278111_BBFF9F07 
+X-CRM114-Status: UNSURE (   6.55  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,138 +82,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiang W <wangxiang@iscas.ac.cn>
 
-Console setup currently relies on UART initialization. On EFI/ACPI
-systems without a supported MMIO UART, initialization fails even when
-the SBI DBCN console is available.
+riscv/efi/run rejected EFI_USE_ACPI=y because CPU, timer and ISA
+discovery aborted without a DT. Those paths can now walk MADT and
+RHCT, so drop the early exit.
 
-Probe SBI_EXT_DBCN during console initialization. Use the UART when it
-is successfully initialized; if no UART is available, fall back to
-SBI_EXT_DBCN_CONSOLE_WRITE when DBCN is supported. Report when early
-printing may not work because the initialized UART differs from the
-early UART base, or because DBCN is used instead.
+The existing runner already adds -machine acpi=off when
+EFI_USE_ACPI!=y. QEMU virt defaults to ACPI enabled, so no extra
+acpi=on flag is required. DT boots are unchanged: they still pass
+acpi=off.
 
-Rename uart_lock to console_lock, since it protects both console
-backends.
+Tested with:
+
+  EFI_USE_ACPI=y EFI_UEFI=/path/to/RISCV_VIRT_CODE.fd \
+    ./riscv/efi/run riscv/riscv-brs.efi
 
 Signed-off-by: Xiang W <wangxiang@iscas.ac.cn>
 Signed-off-by: Andrew Jones <andrew.jones@linux.dev>
 ---
- lib/riscv/io.c | 51 ++++++++++++++++++++++++++++++--------------------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ riscv/efi/run | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/lib/riscv/io.c b/lib/riscv/io.c
-index 966ed85fff9b..bed5b620caf3 100644
---- a/lib/riscv/io.c
-+++ b/lib/riscv/io.c
-@@ -29,7 +29,12 @@
- static volatile u8 *uart0_base = UART_EARLY_BASE;
- static u32 uart0_reg_width = 1;
- static u32 uart0_reg_shift;
--static struct spinlock uart_lock;
-+static struct spinlock console_lock;
-+#ifdef CONFIG_SBI_CONSOLE
-+static bool use_dbcn = true;
-+#else
-+static bool use_dbcn;
-+#endif
+diff --git a/riscv/efi/run b/riscv/efi/run
+index b9b75440c659..a53b3a2ccb81 100755
+--- a/riscv/efi/run
++++ b/riscv/efi/run
+@@ -39,11 +39,6 @@ if [ ! -f "$EFI_UEFI" ]; then
+ 	exit 2
+ fi
  
- static u32 uart0_read(u32 num)
- {
-@@ -72,16 +77,15 @@ static void uart0_init_fdt(void)
- 				break;
- 		}
+-if [ "$EFI_USE_ACPI" = "y" ]; then
+-	echo "ACPI not available"
+-	exit 2
+-fi
+-
+ # Remove the TEST_CASE from $@
+ shift 1
  
--#ifdef CONFIG_SBI_CONSOLE
--		uart0_base = NULL;
--		return;
--#else
- 		if (ret) {
-+			if (sbi_probe(SBI_EXT_DBCN)) {
-+				use_dbcn = true;
-+				return;
-+			}
- 			printf("%s: Compatible uart not found in the device tree, aborting...\n",
- 			       __func__);
- 			abort();
- 		}
--#endif
- 	} else {
- 		const fdt32_t *val;
- 		int len;
-@@ -103,20 +107,28 @@ static void uart0_init_fdt(void)
- 
- static void uart0_init_acpi(void)
- {
--	assert_msg(false, "ACPI not supported");
-+	assert_msg(sbi_probe(SBI_EXT_DBCN), "ACPI UART not supported");
-+	use_dbcn = true;
- }
- 
- void io_init(void)
- {
-+	if (use_dbcn) {
-+		assert_msg(sbi_probe(SBI_EXT_DBCN), "SBI DBCN console not available");
-+		return;
-+	}
-+
- 	if (acpi_available())
- 		uart0_init_acpi();
- 	else
- 		uart0_init_fdt();
- 
--	if (uart0_base != UART_EARLY_BASE) {
--		printf("WARNING: early print support may not work. "
--		       "Found uart at %p, but early base is %p.\n",
--		       uart0_base, UART_EARLY_BASE);
-+	if (use_dbcn) {
-+		printf("WARNING: early console used UART at %p, switching to DBCN.\n",
-+		       UART_EARLY_BASE);
-+	} else if (uart0_base != UART_EARLY_BASE) {
-+		printf("WARNING: early console used UART at %p, found UART at %p.\n",
-+		       UART_EARLY_BASE, uart0_base);
- 	}
- }
- 
-@@ -127,31 +139,30 @@ void sbi_puts(const char *s)
- 	unsigned long hi = upper_32_bits(addr);
- 	unsigned long lo = lower_32_bits(addr);
- 
--	spin_lock(&uart_lock);
-+	spin_lock(&console_lock);
- 	sbi_ecall(SBI_EXT_DBCN, SBI_EXT_DBCN_CONSOLE_WRITE, strlen(s), lo, hi, 0, 0, 0);
--	spin_unlock(&uart_lock);
-+	spin_unlock(&console_lock);
- }
- 
- void uart0_puts(const char *s);
- void uart0_puts(const char *s)
- {
- 	assert(uart0_base);
--	spin_lock(&uart_lock);
-+	spin_lock(&console_lock);
- 	while (*s) {
- 		while (!(uart0_read(UART_LSR_OFFSET) & UART_LSR_THRE))
- 			;
- 		uart0_write(0, *s++);
- 	}
--	spin_unlock(&uart_lock);
-+	spin_unlock(&console_lock);
- }
- 
- void puts(const char *s)
- {
--#ifdef CONFIG_SBI_CONSOLE
--	sbi_puts(s);
--#else
--	uart0_puts(s);
--#endif
-+	if (use_dbcn)
-+		sbi_puts(s);
-+	else
-+		uart0_puts(s);
- }
- 
- /*
 -- 
 2.56.1
 
