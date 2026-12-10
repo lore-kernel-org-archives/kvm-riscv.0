@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595FA606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A7E606A31D
 	for <kvm-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 13:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r/05ytiN;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pvmjMEQ2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZTIqsz/B;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gy7yxBV7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2kp5oVRDJy7+qt2s59Hq64CPRE7ToIQU/SqEXXdlyJc=; b=r/05ytiNLeaZtTMIlBRp5k0mha
-	2NWl2a8/cxVbkPNiaR8g56uDvfRnuZmdmXoBZ+hu+CmZsco9mUu5L4rt+Srtzpyxv9akgo1B9+hEM
-	0HhjXiYuWOIDmmTBIkpsrEt2A5ViawsH9L1X8NCsXYDjTmaQanGrv/zQaUAAMdvGO6HLHqzrSATv8
-	LcsmEzhv17JCJscEp7W9Aha4AcaCcfkzIBbUqnSJl30he0yAhk6R9N1w/EH9T+vZQZSE1JUKVBTWL
-	Kwf++9q6q0e9z/ktEgI0PvNuD38N+BlieWWvEIisQfyEznXIj5bvXXuADf9bN4MvMKPo1UpVsKaTL
-	vmiYa9VQ==;
+	bh=ljGeIWNFT/Ayg1VIZd+pnGeN0AFTO75X16aeq2PWh9o=; b=ZTIqsz/BFSMH6doy/GMKpH63Jl
+	WuzRQU0OowTUmUq2kruPgxahAFENIGTw1Lkw3AJone2NaHBlT3UkS/Z7ebe7I4qPtg4TzToO1MV1C
+	UMlV33YENxJLjRLpCiVVik3/4Lv1cB2Ya4r9UAhA0BvMoEik1wSd0ILLrRsAgM79rc2bUOJybqdiI
+	ul8xApNo+TA87tMqaRMNoOJ/t9SONqc70OZ/193aNcYXCpIQPHl9e/qdssH4BUZRlJuUXqt2BodFM
+	UJ08c+g/v5Xrv+qcdYX4bQdafPJo07n2oBLkP6VKsbjqOqf1KVia/zeOaC2Hjb5YCjVil4XlxZ390
+	6Oo68iyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeYN-0000000FJQf-0OZY;
+	id 1xbeYM-0000000FJQH-3sGj;
 	Thu, 10 Dec 2026 13:51:23 +0000
-Received: from out30-124.freemail.mail.aliyun.com ([115.124.30.124])
+Received: from out30-130.freemail.mail.aliyun.com ([115.124.30.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeYI-0000000FJNO-24pE;
+	id 1xbeYI-0000000FJNc-18ed;
 	Thu, 10 Dec 2026 13:51:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796910671; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=xlF7/hGIswlwuTf/3O82iPGkmbuNXFeLHRTd6Q4CK+Q=;
-	b=pvmjMEQ2dTAeyQfsneQtMhQY0gTVuVGATnzaH/yPwNZ8bdrdLfQa3hBBS8E30HFqo2eJviRnFDnbV4WLCje6OV3YEwQeSBLjOdYbVJMVrwO5Vd5pSy/mW1I0TiWjjDtqL1fBC1sX7RQJQcjBLDSq08wSL66IbiiDnY1XBDwNdKc=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XGwpMmV_1796910668;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMmV_1796910668 cluster:ay36)
+	t=1796910674; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=L7nyEyulkh83KQxkSOLA26dfUTmVzFEVt1GSUDYgPpo=;
+	b=gy7yxBV7IGxLRnSaD/XSyEM3skJkYFqq30vpGOHjFJ/pyLQGHP4Jq5BEAEs9dh7LlduS9sBt0bsBsIFSvAUuwxaFdyrK9u32QQ0vynox7zWRRXk8xe2qqeHrjytc3eqIAOwN1dnW26lk2j+iEiFTUIlBhqzV4+ACXi4CthJbX1A=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R421e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=28;SR=0;TI=SMTPD_---0XGwpMnt_1796910671;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMnt_1796910671 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 21:51:09 +0800
+          Thu, 10 Dec 2026 21:51:12 +0800
 From: fangyu.yu@linux.alibaba.com
 To: tomasz.jeznach@linux.dev,
 	joro@8bytes.org,
@@ -65,20 +65,18 @@ Cc: fangyu.yu@linux.alibaba.com,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	kvm-riscv@lists.infradead.org,
-	Andrew Jones <andrew.jones@oss.qualcomm.com>,
-	Nutty Liu <nutty.liu@hotmail.com>
-Subject: [PATCH v8 01/10] iommu/generic_pt: Fix the RISC-V supported feature mask
-Date: Thu, 10 Dec 2026 21:50:50 +0800
-Message-Id: <20261210135059.47699-2-fangyu.yu@linux.alibaba.com>
+	kvm-riscv@lists.infradead.org
+Subject: [PATCH v8 03/10] iommupt: Add RISC-V dirty tracking PTE ops
+Date: Thu, 10 Dec 2026 21:50:52 +0800
+Message-Id: <20261210135059.47699-4-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 References: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_055118_951869_8C5181A8 
-X-CRM114-Status: UNSURE (   6.31  )
+X-CRM114-CacheID: sfid-20261210_055118_515970_41092341 
+X-CRM114-Status: UNSURE (   6.89  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: kvm-riscv@lists.infradead.org
@@ -101,36 +99,86 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Andrew Jones <andrew.jones@oss.qualcomm.com>
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-The RISC-V format advertises Svpbmt to its users, but omits the feature
-from PT_SUPPORTED_FEATURES. Add it there so configurations which enable
-Svpbmt pass generic page-table feature validation.
+Implement the three dirty-tracking hooks required by the generic page
+table framework for the RISC-V format:
 
-Fixes: f196a8668797 ("iommu/riscv: Advertise Svpbmt support to generic page table")
-Signed-off-by: Andrew Jones <andrew.jones@oss.qualcomm.com>
-Tested-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+  pt_entry_is_write_dirty():
+    Check the D bit (bit 7) in the PTE.
+
+  pt_entry_make_write_clean():
+    Clear the D bit across the full contiguous range.
+
+  pt_entry_make_write_dirty():
+    Atomically set D via try_cmpxchg64() on a single PTE.
+
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 ---
- drivers/iommu/generic_pt/fmt/iommu_riscv64.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/iommu/generic_pt/fmt/riscv.h | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
 
-diff --git a/drivers/iommu/generic_pt/fmt/iommu_riscv64.c b/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-index b18fc4d109f5..1bb74114fb02 100644
---- a/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-+++ b/drivers/iommu/generic_pt/fmt/iommu_riscv64.c
-@@ -7,7 +7,8 @@
- #define PT_SUPPORTED_FEATURES                                  \
- 	(BIT(PT_FEAT_SIGN_EXTEND) | BIT(PT_FEAT_FLUSH_RANGE) | \
- 	 BIT(PT_FEAT_RISCV_SVNAPOT_64K) |                      \
--	 BIT(PT_FEAT_DETAILED_GATHER))
-+	 BIT(PT_FEAT_DETAILED_GATHER) |                        \
-+	 BIT(PT_FEAT_RISCV_SVPBMT))
- #define PT_FORCE_ENABLED_FEATURES BIT(PT_FEAT_DETAILED_GATHER)
+diff --git a/drivers/iommu/generic_pt/fmt/riscv.h b/drivers/iommu/generic_pt/fmt/riscv.h
+index d4445e463fa9..2f4838eb44af 100644
+--- a/drivers/iommu/generic_pt/fmt/riscv.h
++++ b/drivers/iommu/generic_pt/fmt/riscv.h
+@@ -223,6 +223,55 @@ static inline void riscvpt_attr_from_entry(const struct pt_state *pts,
+ }
+ #define pt_attr_from_entry riscvpt_attr_from_entry
  
- #include "iommu_template.h"
++/*
++ * Dirty tracking: RISC-V PTEs use D (bit 7) as the hardware dirty bit.
++ * When Svnapot 64K is active a leaf entry spans 16 consecutive PTEs; we
++ * must check / clear all of them so that no dirty indication is lost.
++ */
++static inline bool riscvpt_entry_is_write_dirty(const struct pt_state *pts)
++{
++	unsigned int num_contig_lg2 = riscvpt_entry_num_contig_lg2(pts);
++	const pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) +
++		log2_set_mod(pts->index, 0, num_contig_lg2);
++	const pt_riscv_entry_t *end = tablep + log2_to_int(num_contig_lg2);
++
++	for (; tablep != end; tablep++)
++		if (READ_ONCE(*tablep) & RISCVPT_D)
++			return true;
++	return false;
++}
++#define pt_entry_is_write_dirty riscvpt_entry_is_write_dirty
++
++static inline void riscvpt_entry_make_write_clean(struct pt_state *pts)
++{
++	unsigned int num_contig_lg2 = riscvpt_entry_num_contig_lg2(pts);
++	pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) +
++		log2_set_mod(pts->index, 0, num_contig_lg2);
++	pt_riscv_entry_t *end = tablep + log2_to_int(num_contig_lg2);
++
++	for (; tablep != end; tablep++)
++		WRITE_ONCE(*tablep, READ_ONCE(*tablep) & ~(pt_riscv_entry_t)RISCVPT_D);
++}
++#define pt_entry_make_write_clean riscvpt_entry_make_write_clean
++
++static inline bool riscvpt_entry_make_write_dirty(struct pt_state *pts)
++{
++	pt_riscv_entry_t *tablep =
++		pt_cur_table(pts, pt_riscv_entry_t) + pts->index;
++	pt_riscv_entry_t new = pts->entry | RISCVPT_D;
++
++	return try_cmpxchg64(tablep, &pts->entry, new);
++}
++#define pt_entry_make_write_dirty riscvpt_entry_make_write_dirty
++
++static inline bool riscvpt_dirty_supported(struct pt_common *common)
++{
++	return pt_feature(common, PT_FEAT_RISCV_S2);
++}
++#define pt_dirty_supported riscvpt_dirty_supported
++
+ /* --- iommu */
+ #include <linux/generic_pt/iommu.h>
+ #include <linux/iommu.h>
 -- 
 2.50.1
 
