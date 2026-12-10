@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAF9606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF00A60A2609
 	for <kvm-riscv@archiver.kernel.org>; Thu, 10 Dec 2026 13:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ifb1a/r4;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=C5gdJDNi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1eYE2Jtj;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uoIrSg6S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FbXkXrDCSPHgw0U4vweReGrdU00o8XdWsUbFP5C0VXM=; b=Ifb1a/r4FtgUflmQZwH2HvqoBq
-	/HIetOiCEd/m/EtRTINMzOHfwrloFa1tmvpYc9T5QRxymfKnQfqwhCruFuPAVjHYRHFTLgsw0oq3v
-	W1cbKJKTxaWu5X/Dd6lGHLmdcSdV7G/Q0HcMB+5LIzWK2xMFw92ybiAaNMlGEMC/1mIGfgU0XXuwX
-	57nqspbchxG/HdUtZsqFz9ManYqHsEq2aStTYnKBjae3e+6fDrDcTXTeqVgkVdITnv8SH1of0Wofp
-	Kk6fCCQrpjJuJnQmmld6bhpt5PxJFFjRDPRhH8AsGf4M+0TB+IIymJQKM5PThyZkTxw75UfVElcVi
-	lg77ep3Q==;
+	bh=VFAGqKxw4Q9wbisSszgw1G4wHgRlbtLgR/eixG0U9Qk=; b=1eYE2JtjfboV6F5F9UdQpbebVr
+	vI0CIzZJqVrb/3hS/sve0YS4sb9dqTLmIaSkY/283I5SzrzWZTJJqDIxQ1P0Aux2ItlxTVKmH8ZRg
+	NQwVJl3tEv+3drrC/jE3V5sb3tjuvYm7gz6iKiCtOoO6mbEtTo3NGCa0L3sNLMkaVT4O1E/p5xIpW
+	3gszhv05co6PxqeUoLigk3Ba4kFptHc/AjEM051ZpZt8LO0aXZ3x4jnA+hAXML7DBLM+bRJGNaD4q
+	ifDku8tncejLPm8K5mm2Yqlf19Qrr+fSaSaxuCL5jAGJKy85xuP9bvXN5GtureDFRW6sevE/c4pL8
+	bnows+og==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeYU-0000000FJaS-0SBH;
+	id 1xbeYU-0000000FJb5-1bRe;
 	Thu, 10 Dec 2026 13:51:30 +0000
-Received: from out30-132.freemail.mail.aliyun.com ([115.124.30.132])
+Received: from out30-133.freemail.mail.aliyun.com ([115.124.30.133])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeYO-0000000FJOu-0MYR;
-	Thu, 10 Dec 2026 13:51:25 +0000
+	id 1xbeYO-0000000FJPR-3xCx;
+	Thu, 10 Dec 2026 13:51:26 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796910679; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=epjD2oyASITcTo4UAtmeSothUvvvIPeLRFwO3FEc1K8=;
-	b=C5gdJDNiHpbYE8tVmoRgUVn42hVvy9lFY12l6wMSCDn0PBk8KzjPSZiHelvTO87jK2OQxw0Vdnw4bhnSYiKQdaaAhEhnvA0jXu6G8CRba/U3VcN5/b9O7VzsIKogVbp1zPvmRPTZuweTh84lwBJTUMXcH9DOVeNSRHImmkBdWjQ=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R271e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=30;SR=0;TI=SMTPD_---0XGwpMpL_1796910676;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMpL_1796910676 cluster:ay36)
+	t=1796910681; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=ygBOy/v2KUIlh9h0P/JvuIgktIviEIVMrxkD0JPIWww=;
+	b=uoIrSg6SJgho03Eq4RRl0+xV1dTTH+m2ABl8BYRy4juG0kyaIKyRFuwJ6yaQ6wJpdTXIz5XPp7e6+3bnG2ELGIjC71ia6mVqUsUhyOt3JpEas2QnVel3sdVyIX7fW3bk74/KOasdXAkrgpMqAu8K+PP2rpclALq3fVafTBZR+rQ=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=28;SR=0;TI=SMTPD_---0XGwpMq2_1796910678;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMq2_1796910678 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 21:51:17 +0800
+          Thu, 10 Dec 2026 21:51:19 +0800
 From: fangyu.yu@linux.alibaba.com
 To: tomasz.jeznach@linux.dev,
 	joro@8bytes.org,
@@ -65,21 +65,18 @@ Cc: fangyu.yu@linux.alibaba.com,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	kvm-riscv@lists.infradead.org,
-	Tomasz Jeznach <tjeznach@rivosinc.com>,
-	Andrew Jones <ajones@ventanamicro.com>
-Subject: [PATCH v8 06/10] RISC-V: KVM: Enable KVM_VFIO interfaces on RISC-V arch
-Date: Thu, 10 Dec 2026 21:50:55 +0800
-Message-Id: <20261210135059.47699-7-fangyu.yu@linux.alibaba.com>
+	kvm-riscv@lists.infradead.org
+Subject: [PATCH v8 07/10] iommu/riscv: Add domain_alloc_paging_flags for second-stage domain
+Date: Thu, 10 Dec 2026 21:50:56 +0800
+Message-Id: <20261210135059.47699-8-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 References: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_055124_713764_94840FAA 
-X-CRM114-Status: UNSURE (   4.07  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261210_055125_179554_3AB2EEF8 
+X-CRM114-Status: GOOD (  13.57  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,29 +98,178 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tomasz Jeznach <tjeznach@rivosinc.com>
+From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-Enable KVM/VFIO support on RISC-V architecture.
+Replace .domain_alloc_paging with .domain_alloc_paging_flags so callers
+can pass allocation flags to select the appropriate page-table type.
 
-Signed-off-by: Tomasz Jeznach <tjeznach@rivosinc.com>
-Signed-off-by: Andrew Jones <ajones@ventanamicro.com>
+When IOMMU_HWPT_ALLOC_NEST_PARENT or IOMMU_HWPT_ALLOC_DIRTY_TRACKING is
+set in @flags, allocate a second-stage (iohgatp) domain.
+
+When @flags is 0 the behaviour is identical to the previous
+domain_alloc_paging: first-stage (iosatp) domain.
+
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
 ---
- arch/riscv/kvm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iommu/riscv/iommu.c | 107 ++++++++++++++++++++++++++++--------
+ 1 file changed, 84 insertions(+), 23 deletions(-)
 
-diff --git a/arch/riscv/kvm/Kconfig b/arch/riscv/kvm/Kconfig
-index f7e4d0f9b156..869d0db6b9f8 100644
---- a/arch/riscv/kvm/Kconfig
-+++ b/arch/riscv/kvm/Kconfig
-@@ -28,6 +28,7 @@ config KVM
- 	select KVM_GENERIC_HARDWARE_ENABLING
- 	select KVM_GENERIC_PRE_FAULT_MEMORY
- 	select VIRT_XFER_TO_GUEST_WORK
-+	select KVM_VFIO
- 	select SCHED_INFO
- 	select GUEST_PERF_EVENTS if PERF_EVENTS
- 	help
+diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
+index 5546dfcd976c..61dfde11ba13 100644
+--- a/drivers/iommu/riscv/iommu.c
++++ b/drivers/iommu/riscv/iommu.c
+@@ -1381,25 +1381,74 @@ static const struct iommu_domain_ops riscv_iommu_paging_domain_ops = {
+ 	.flush_iotlb_all = riscv_iommu_iotlb_flush_all,
+ };
+ 
+-static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
++static int riscv_iommu_init_domain_s1(struct device *dev,
++				      struct riscv_iommu_domain *domain,
++				      struct pt_iommu_riscv_64_cfg *cfg)
+ {
+-	struct pt_iommu_riscv_64_cfg cfg = {};
+-	struct riscv_iommu_domain *domain;
+-	struct riscv_iommu_device *iommu;
+-	int ret;
++	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
+ 
+-	iommu = dev_to_iommu(dev);
++	cfg->common.features |= BIT(PT_FEAT_SIGN_EXTEND);
+ 	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV57) {
+-		cfg.common.hw_max_vasz_lg2 = 57;
++		cfg->common.hw_max_vasz_lg2 = 57;
+ 	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV48) {
+-		cfg.common.hw_max_vasz_lg2 = 48;
++		cfg->common.hw_max_vasz_lg2 = 48;
+ 	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV39) {
+-		cfg.common.hw_max_vasz_lg2 = 39;
++		cfg->common.hw_max_vasz_lg2 = 39;
+ 	} else {
+ 		dev_err(dev, "cannot find supported page table mode\n");
+-		return ERR_PTR(-ENODEV);
++		return -ENODEV;
+ 	}
+-	cfg.common.hw_max_oasz_lg2 = 56;
++
++	domain->pscid = ida_alloc_range(&riscv_iommu_pscids, 1,
++					RISCV_IOMMU_MAX_PSCID, GFP_KERNEL);
++	if (domain->pscid < 0)
++		return -ENOMEM;
++
++	return 0;
++}
++
++/*
++ * Second-stage (iohgatp) page table for KVM VFIO device pass-through and dirty
++ * tracking. The GPA space is 2 bits wider than the corresponding first-stage VA
++ * space (x4 root page table), so hw_max_vasz_lg2 values are 41/50/59.
++ */
++static int riscv_iommu_init_domain_s2(struct device *dev,
++				      struct riscv_iommu_domain *domain,
++				      struct pt_iommu_riscv_64_cfg *cfg)
++{
++	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
++
++	cfg->common.features |= BIT(PT_FEAT_RISCV_S2);
++	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV57X4) {
++		cfg->common.hw_max_vasz_lg2 = 59;
++	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV48X4) {
++		cfg->common.hw_max_vasz_lg2 = 50;
++	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV39X4) {
++		cfg->common.hw_max_vasz_lg2 = 41;
++	} else {
++		dev_err(dev, "cannot find supported page table mode\n");
++		return -ENODEV;
++	}
++
++	domain->gscid = ida_alloc_range(&riscv_iommu_gscids, 1,
++					RISCV_IOMMU_MAX_GSCID, GFP_KERNEL);
++	if (domain->gscid < 0)
++		return -ENOMEM;
++
++	return 0;
++}
++
++static struct iommu_domain *
++riscv_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
++				      const struct iommu_user_data *user_data)
++{
++	struct pt_iommu_riscv_64_cfg cfg = {};
++	struct riscv_iommu_domain *domain;
++	struct riscv_iommu_device *iommu;
++	int ret;
++
++	if (user_data)
++		return ERR_PTR(-EOPNOTSUPP);
+ 
+ 	domain = kzalloc_obj(*domain);
+ 	if (!domain)
+@@ -1407,12 +1456,13 @@ static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
+ 
+ 	INIT_LIST_HEAD_RCU(&domain->bonds);
+ 	spin_lock_init(&domain->lock);
++	iommu = dev_to_iommu(dev);
++	cfg.common.hw_max_oasz_lg2 = 56;
+ 	/*
+ 	 * 6.4 IOMMU capabilities [..] IOMMU implementations must support the
+ 	 * Svnapot standard extension for NAPOT Translation Contiguity.
+ 	 */
+-	cfg.common.features = BIT(PT_FEAT_SIGN_EXTEND) |
+-			      BIT(PT_FEAT_FLUSH_RANGE) |
++	cfg.common.features = BIT(PT_FEAT_FLUSH_RANGE) |
+ 			      BIT(PT_FEAT_RISCV_SVNAPOT_64K) |
+ 			      BIT(PT_FEAT_DETAILED_GATHER);
+ 	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SVPBMT)
+@@ -1420,19 +1470,30 @@ static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
+ 	domain->riscvpt.iommu.nid = dev_to_node(iommu->dev);
+ 	domain->domain.ops = &riscv_iommu_paging_domain_ops;
+ 
+-	domain->pscid = ida_alloc_range(&riscv_iommu_pscids, 1,
+-					RISCV_IOMMU_MAX_PSCID, GFP_KERNEL);
+-	if (domain->pscid < 0) {
+-		riscv_iommu_free_paging_domain(&domain->domain);
+-		return ERR_PTR(-ENOMEM);
++	switch (flags) {
++	case 0:
++		ret = riscv_iommu_init_domain_s1(dev, domain, &cfg);
++		break;
++	case IOMMU_HWPT_ALLOC_NEST_PARENT:
++	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING:
++	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING | IOMMU_HWPT_ALLOC_NEST_PARENT:
++		ret = riscv_iommu_init_domain_s2(dev, domain, &cfg);
++		break;
++	default:
++		ret = -EOPNOTSUPP;
++		break;
+ 	}
++	if (ret)
++		goto err_free;
+ 
+ 	ret = pt_iommu_riscv_64_init(&domain->riscvpt, &cfg, GFP_KERNEL);
+-	if (ret) {
+-		riscv_iommu_free_paging_domain(&domain->domain);
+-		return ERR_PTR(ret);
+-	}
++	if (ret)
++		goto err_free;
+ 	return &domain->domain;
++
++err_free:
++	riscv_iommu_free_paging_domain(&domain->domain);
++	return ERR_PTR(ret);
+ }
+ 
+ static int riscv_iommu_attach_blocking_domain(struct iommu_domain *iommu_domain,
+@@ -1567,7 +1628,7 @@ static const struct iommu_ops riscv_iommu_ops = {
+ 	.identity_domain = &riscv_iommu_identity_domain,
+ 	.blocked_domain = &riscv_iommu_blocking_domain,
+ 	.release_domain = &riscv_iommu_blocking_domain,
+-	.domain_alloc_paging = riscv_iommu_alloc_paging_domain,
++	.domain_alloc_paging_flags = riscv_iommu_domain_alloc_paging_flags,
+ 	.device_group = riscv_iommu_device_group,
+ 	.probe_device = riscv_iommu_probe_device,
+ 	.release_device	= riscv_iommu_release_device,
 -- 
 2.50.1
 
