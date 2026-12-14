@@ -2,105 +2,157 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DE0606A688
-	for <kvm-riscv@archiver.kernel.org>; Fri, 11 Dec 2026 09:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC328606A31D
+	for <kvm-riscv@archiver.kernel.org>; Mon, 14 Dec 2026 14:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=icdofYxB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lo7OJQPZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z77WoJV4;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=N84Qo6e1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FjDbCMKXpW1fEYBl3pkQOxLhoA1y1mVCNeyRE7bByL8=; b=icdofYxBu6iNDmrLdY5isaguSi
-	PszIjXAjn3oYBCHCkpUukL2Bx6rC8ySOnaO2L+hu54TOpPpaY63SGTG/LTr3yhsAzT16+DwPhv0T6
-	eTfonYHlEiBGbSwvmCoX+tk3gRC03NlEWqL84uGkKV6/OPaBmUgOpbSMfFOJh1ndUBSmY1zLwdUM0
-	fakWq4TMQBn/5Uk4dvUz/HsKV/9rLVTgA+ijxQ9WwpREeomERXHpph5wF8QiYJ9EhOrF5hF6Hm2KK
-	3H/6VIODL+edkqhsZhj5g3aDITGmF5hszJJaSa46MHdWfHATlLJh3ljzjGAYEAFAW5KhIc2wAGCJ/
-	eUBLXybQ==;
+	bh=XWpRfh5rSHPokeDHaefuD9HT37AKqK6IUlMfygVhs9k=; b=Z77WoJV4aVn45Q2qqmKHR+brZq
+	BeNwUH+7URqg/2M5IiWnAXoaPQMPqalC+Q/wvN/jPCirRjIjJHaukUG8443/O27pfko5GZXuBNIu0
+	tPPdhxM6oBV2Arr9t3WnV/jjzLLigKkV/K+HhoGECYji6yDh5J7qm/9jfD/urTfCwPGqimLj1yR9G
+	bqT7LHcvCotL6+jw+1FDjtCCQ2Ix6SxY6WhWqqxusVkWUHfH6aX0MQbG841mBvd+IZIHmU/RQmu3f
+	EpJhWUj7mNwdJZ5s8VPKP3LPwq7A/LO01kAGkr3hqAQSfd/8rPiT4JkVnWt1PXhQoqLRqDnBGPQm+
+	OA/Ci/yQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxIl-00000000Jr9-2COe;
-	Fri, 11 Dec 2026 09:52:31 +0000
-Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
+	id 1xd7EV-00000007rR1-1Gb7;
+	Mon, 14 Dec 2026 14:40:55 +0000
+Received: from mail-eastus2azolkn190100000.outbound.protection.outlook.com ([2a01:111:f403:d109::] helo=BN1PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbxIi-00000000Jqf-3pPv
-	for kvm-riscv@lists.infradead.org;
-	Fri, 11 Dec 2026 09:52:30 +0000
-Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2efe591a1f6so2769475ad.2
-        for <kvm-riscv@lists.infradead.org>; Fri, 11 Dec 2026 01:52:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796982748; x=1797587548; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pMe1qIxDVdee74dvDyHr/EuuZjMWx2ffqZEn6rrZtVo=;
-        b=lo7OJQPZFbl49VE2lslUPMylJiYGV5dagh2Uo/BnAi+anI/uMkMJRAft0yPa01ON4v
-         AC0vDsFcUEzqpTVnB9GUhS9rlReD0WpSA3MpoJp3e3KJcJKANVfKS/c9uHhD5Qt1W4LM
-         rZLNa4xPKSqmKl9ewEo0Xdx4rGowALieJ+vCH/TU0+d0IFUtazueweMV2xRlb4W6o55q
-         ucHFAX1vOYUr8Ccl8VFBLvdnS0EQRPm+sVXHYDMz3fPlYm0kliQ+m54VaAJmAZDkPxxK
-         Kq1uKT9Ho6j3OdxmF3h4bYBTIQW/i/QmaODk9dMCuF5TjCbZ+Ye7n+yVFE6aeD3p9iK+
-         MpSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796982748; x=1797587548;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pMe1qIxDVdee74dvDyHr/EuuZjMWx2ffqZEn6rrZtVo=;
-        b=u14THkUQwcRartyKSpqTGSr5Jq4S9Ln1Lz6hJ2ZAxEpZLRzYjj2IxsXeOTSvMqBMXU
-         5N8RsbBy1qbDW3D2rhruCj9+BrSmqmlLVL84IS/2lQYqHapLwPf74PgVIT87d8LsMaiX
-         +rlRO9682tyh1wK+BbR7PDtDv2tiCT2jDb9Ic881korsUSw7XPEFy/+UROiJLPCKsoak
-         6ft9SV/9OX7ZblOLPiGQU+DjXDowFww03pxC+Xf8ucwo+wx5Wg7QGQkuAN98LNWhRV04
-         QIkaGKjSsNqQ0bkUUh0DCA58CF2xRHl2F3t2ADIznYMbCS0mzBJd0QUSu3n9vVxzszYz
-         qB/w==
-X-Forwarded-Encrypted: i=1; AL+hErGyXzkQF4Vq2csDmS02sbehNG8NQmSVDaxtxgXV6OL6T0+stST5pFnGnqscMF9dX4KWCuAqE+9hjn4=@lists.infradead.org
-X-Gm-Message-State: AB4q+uED2hBX53uzRAd3oqJAzs/RcNiop/nYpBLnyM7v60mZFEZ89/ke
-	nG1yyXrnRiNxttedHjJ/RiBl2TC8iUEGaiqZYFnJRTFK5vT+sEJUNb8f
-X-Gm-Gg: AZFdTZePERKa8xbBZgYQx+dQ1f5bs/RovpEFYUwboDxz+oIJUJy3aIaTMieLiEU8YTk
-	xsqKxkJWtWOcFAUDE38iDEyF3OVkx1jpuQvWJzbtLIOENh9l8/aPdHhLX6u+nCGOpj6yda9IvmB
-	YjeXlCdnhPIeHWtrhVZKRl2qqq/0wg3MzUa6nlJx1OYz5mah63DTntJQ/+Uda8gschZPLfX652D
-	/r/nZG4XzaPDTiXJ8VBVmKp3smszK3s23BkguEg3zvxsXtV4ka4VHuC2aZpLSUBM3qf9zg+XW0c
-	yg/niNFcvH5CUUIJBZyBE9PLF90uHOMckZ6G4XUO3jsmsPo17aSsTmM5AQt0UTIdRp5Q95dx1Ym
-	cUbgvH2OHexJBEbVgFBD8b4iyiM83unuquuvS7VzucLd7NewoisRGzI5yRfLqDMlMmPMjKUdQvD
-	ujtrsxZN6G89kiPAzVu9EACSSUIBULRtmsEZhFI//RGxLu83zgq/VhTeKgPzzVb7F1AscZARv5+
-	B+aVdoSNsmA1Nj+zH46sMx+Kfk+cxO+59K81n4JhqhnqgkgewOtii6mC2Vk2LgKUq7J4Ug4onlq
-	67/W5pYk2ES/NNVq8XmSWw42FwDOlIanLT8v9MbGZS/aZ7lQxFEEacSkQcLObas=
-X-Received: by 2002:a17:902:ef06:b0:2e9:3f41:4212 with SMTP id d9443c01a7336-2f47b7f0e56mr20920885ad.13.1796982747780;
-        Fri, 11 Dec 2026 01:52:27 -0800 (PST)
-Received: from a-virtual-machine.localdomain ([218.194.32.161])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d976410sm13535465ad.17.2026.12.11.01.52.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:52:27 -0800 (PST)
-From: "Yuhang.Chen" <yhchen312@gmail.com>
-To: Anup Patel <anup@brainfault.org>
-Cc: Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Quan Zhou <zhouquan@iscas.ac.cn>,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	"Yuhang.Chen" <yhchen312@gmail.com>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH v4] RISC-V: KVM: Add WFI trap policy control
-Date: Fri, 11 Dec 2026 17:52:17 +0800
-Message-Id: <20261211095217.604873-1-yhchen312@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <CAAhSdy2v1zL2e3o4m5ofkvby1N6hWLLVUirmz1_kY5+uoj=oWw@mail.gmail.com>
-References: <CAAhSdy2v1zL2e3o4m5ofkvby1N6hWLLVUirmz1_kY5+uoj=oWw@mail.gmail.com>
+	id 1xd7ER-00000007rPm-3VAo;
+	Mon, 14 Dec 2026 14:40:53 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Devihg+wb0KYElFoKTCFZU347tIufNq2f+PNyeY5IDWR/dlUDjNbx4HFUu3ECDzAVv7aaksvWPxXc+QkVtE2KKI1kbz/MTc3orRGkUYeIzudhMaR+YPnlCD2uwDff/yhC9FvZKJFGztJppZvCFtEDHKBeCbjdF3/qJWFzwWMQiOM5svoWj+lN7bpJrLOv64ltYwTbN9B61OtwGIE/AIf21IvemO1+HbDsOcT7KG3wTFuAirxurTuEGTao/gYTt+/YqZdzeg106XpLQtbjtdhP4dY2lBsTTD/z9jQi5II5/3BK2lCcw4Qt3nojsbnR+UZ+0bcSoAa0eQCH0h+4NVMEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=H8/NYu3KlJLfAMG7hCM7A9pqeg31wpbv/3TXbPoc6Qc=;
+ b=vAJ3EP5iRCRDn1GL4ULNjSSsocmkR+isrDmU1J/toyZzaSC44VSYTgTIzFygKm8QAa/ET2Fh/qJvdBnqUpNrbpj7s7q01cTHf1UKh8Wx8R3dCrrn5tPOAV+WXUHkOoMoJdryESXoYmLvWJQ0BmNVqf3JTqyHMstWq9yfbK+EWoL3wIr50QffmM0fjHLPNQsTtvPob46G+huskLN0WdKZZi45+zvYgDPKZR/u6GsXFrzd6FGnkiVRVpmEMJvkGB+Cf2S1PzcfH0pfVqXD695n9k0gLCLsjFigPNcOxgQ9qKoy/buvL6vt4QALhutmQrPvHeWUF4+Ka7HrhDSLuRUJ/w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=H8/NYu3KlJLfAMG7hCM7A9pqeg31wpbv/3TXbPoc6Qc=;
+ b=N84Qo6e1naY/CKIyxP3hhQo7weKt2YjrlpxDgRnHxWIV/gtV6MMsUpICorpSwx3wY8lBZqIBTiYYlCptioChAvE0MLvYsrUK7oiOKPNOtjQfL3gGx+I2hzhDhojdxSUKD3cObtGXOb+QLbTA4rhiolmvNwA6wsrg30GsJ2I6MFGWw6Z+6CCqQ2zlVK2IDoz4ceT3HlSnWuvXg4N5FxiPZyh641vP52SBLmwvNFvHcfcmByWoihq/e3YwSwPN2J43RanEohvUZ+4ErCG7BJ6M2OzlX28UZJ196chHfhL/feNrekud3rVoHP4PC9/4wjwAERYx5ldlJz4RDM6yy7/G1w==
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com (2603:10b6:4:b1::39) by
+ CH4PR20MB187194.namprd20.prod.outlook.com (2603:10b6:610:522::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 14:40:45 +0000
+Received: from DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f]) by DM5PR20MB2134.namprd20.prod.outlook.com
+ ([fe80::e2cb:726e:b28:262f%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 14:40:44 +0000
+From: lite luna <NicoleBarnes6102@outlook.com>
+To: "anup@brainfault.org" <anup@brainfault.org>, "atish.patra@linux.dev"
+	<atish.patra@linux.dev>, "pjw@kernel.org" <pjw@kernel.org>,
+	"palmer@dabbelt.com" <palmer@dabbelt.com>, "aou@eecs.berkeley.edu"
+	<aou@eecs.berkeley.edu>, "alex@ghiti.fr" <alex@ghiti.fr>
+CC: "kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"kvm-riscv@lists.infradead.org" <kvm-riscv@lists.infradead.org>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] RISC-V: KVM: Preserve SBI STA shmem when writing shmem_hi=0
+ on RV64
+Thread-Topic: [PATCH] RISC-V: KVM: Preserve SBI STA shmem when writing
+ shmem_hi=0 on RV64
+Thread-Index: AQHdi9j3tIN68t/j6EGx8vp7enAtEA==
+Date: Mon, 14 Dec 2026 14:40:44 +0000
+Message-ID: <DM5PR20MB2134213F600DCF841FD0D2B0D2502@DM5PR20MB2134.namprd20.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM5PR20MB2134:EE_|CH4PR20MB187194:EE_
+x-ms-office365-filtering-correlation-id: 707e9428-0496-4daf-d2ef-08df59f03c50
+x-microsoft-antispam: BCL:0;ARA:14566002|19101099003|25010399006|4140399003|19110799012|39105399006|8060799015|8062599012|31061999003|24121999003|41001999006|22091999003|15030799006|15080799012|40105399003|260806224601699006|18071099003|26121999007|102099032|440099028|3412199025;
+x-microsoft-antispam-message-info: =?gb2312?B?MERZY052SkJyelJ3czRra0V5SkEzSnI4OTFqdmJUb0pyVmxIam5xQlN3MlAy?=
+ =?gb2312?B?UjZxVWkwL01DeUxtSVpOc2FIMklObEp0UlZjK3dXNTBkSHNoWVBZeVMyUWVC?=
+ =?gb2312?B?M0FuT2tSTDdvaitEVGUrMmFzZ0l5dmxEVHErWDBRTS9xQy9Kcm42UXhXaU0x?=
+ =?gb2312?B?Vm4yWGZib0dpZ05HM0podDZ1WEdzU1FrSEpqcDdTMjVhWlhsL0FtUHJ5R2xk?=
+ =?gb2312?B?TWRWai9mYklMQnkybDJUSVZ1YmxTeE9FZjBZNlJwZGJ5TzRSZzVtSCsxMFNG?=
+ =?gb2312?B?anRGUkM2QzEyNk9PWlkwVFlXMVB3bG0vSjFUU0o0RVdwYVl4VGRLUEt6bTBU?=
+ =?gb2312?B?aVhXNGNHNnVueE9KRzBiQ2UraFl3UW1xcnB0MWRwdTNUc3JZb2lMMWcyekN1?=
+ =?gb2312?B?SzdnVWE2ZnlubFdtQUIvVUkvY3BtZGZwbEp6YXMvSmxORDFXb1o1NjV5OUxU?=
+ =?gb2312?B?cFZQeStyNXdFMjlFZDNMWTVHYm1ERDFHc213ZUhzVEpyZTBQMlFoMVZYdkls?=
+ =?gb2312?B?ZWQ0QjVHL1M3cGtPV0hMeHFQQ3ZKN3VCL0t2TE9UYkFUZTRiMlhQMDI2cG1H?=
+ =?gb2312?B?M2xWS05aVjVESGJjVVdDakFZdmdqbHVaejI1TnBJOEtmM3NlYkNGZXJZYWRU?=
+ =?gb2312?B?U2s0TTJFZ09TMFBVQWR4eGl5NzhTWU4vQUUxVWhRT0lRRFc2dDFieEh5VkI3?=
+ =?gb2312?B?OFZDZk1ZUnZleGQ5Wk9yeEN2VlU1ZnBmOFVVN1F3ZDZUbWUwOUF0RVBUSEtH?=
+ =?gb2312?B?Yk5YaXQ1MHQ4c1hPOHdoMHB3RkxxbFkvRTdiNzVzblYwNiswaWcyK3ZiM2Vy?=
+ =?gb2312?B?Y0tHMktqUll1d0ZJQmthSGNkRVAxem0rMjlpOVJIVC9XT1hqUjUxSTJVOGFn?=
+ =?gb2312?B?azFZcVB1UjRkQVRTRld3aVhhTmw0dWtuakJ2NzZacHFYL1p4T1BkZlpib3do?=
+ =?gb2312?B?U3p5UkVhUFhFdFBnbmovOURQN1d4LzRZMW1iR1Q2ZTQyZUIrSm5BaEdWZVlV?=
+ =?gb2312?B?ODQ5cHZ1N2VkR3U0OXQxYkZzYlRBM0JIUlBPWTA0RjRDYXRzRkhROUc1ZVRZ?=
+ =?gb2312?B?S3BHUE1od05YNGhIdnBBa0RSelA1TlVvTXlibW83Q0l3TFVxYUZET1R0eHBM?=
+ =?gb2312?B?QlBHa3ptUWw5b1lhQ29TQmNYajRxWE1HOFpYRCt1S09xWmdJNGRNcVEwaXZP?=
+ =?gb2312?B?T0F5WlBFR1RMMEpiNU83M0xsdWp3NjRhakNvOEVWL25tOEFnUSt6NFp0eW9w?=
+ =?gb2312?B?NllTaDhxdkE3eWJhRmxIM2dlZGtUZXZrT0NQYVdsYnBiMGcybGpoR0QvRWIx?=
+ =?gb2312?B?RFR3MGhYMFRVY3l2N0RyZzJ1dUxGZnZROXNwZk5iS3U5YjR2a2NCYm42dlZG?=
+ =?gb2312?B?ZTZYbjA0OWttNTh1VGc4L25Rb3dva1Jpem5yL3g1TVJBeW0zQWg4VFlzc2RF?=
+ =?gb2312?B?Wmt4ZGxhZExGWkJiS3hWalk0T2pEaWJFOU9GcW9WS1I1eHdwbTlFQmVrQmpF?=
+ =?gb2312?B?U2w5bXgxOXVzbDUxV0Z1VHdCc242dCtKUkJoTTNGVlVYcHE4U3Y5QW9iR3ZP?=
+ =?gb2312?Q?HdNhko/PQFN0E/NJPoKX2ocUQ=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?gb2312?B?NmNFNFlKc05pdXl3c3kzLytKR1VaSGo4MDNBZko1N3JNdVh6R0lZODQ0eHd3?=
+ =?gb2312?B?NzVqam14TDZFZVNUNTA4Q0IveUNJL2FqYVNJeTNpaDA2ZHloNlNOTU9GNHdm?=
+ =?gb2312?B?d09Sa1dhOHV0Yyt2NVM0ZlZtRjVWN0didnFGbGd6dHNvVysySlhPNWdjWjg4?=
+ =?gb2312?B?KzE3dTdXd2YxVllWbk9LREhrZDJTRDlhU3R5R05IUVo2dm52N280bVRyQWFU?=
+ =?gb2312?B?T3RDcVBmS1dFQ3E0QjdJWEQ1dXF0OWNMUXNYNjdIa2JvT0JLTmNmMEdCZXdN?=
+ =?gb2312?B?aEZTSkM5U3RjWGFnU3NtRnNkL0k3azkrNHhhZFB2aWN3UzBZOVpoUXRSQU1x?=
+ =?gb2312?B?ejd6eXlpb0szOHVTbUsxZWNEUG9vSms3NWFhODB0ZkYzSkRnWmFxazBnU05E?=
+ =?gb2312?B?VHNqMndMbTQ3bXg5SVRLVXM3T2Z2KzVlUGRLZThLTnM4WmkxeTZtM04xcElP?=
+ =?gb2312?B?bk1nTjBWSlNCaGxlSzQ2NFdld0gvZ3VZQ1I4YWJYYjlVZHNCQzhiL0hGQzBq?=
+ =?gb2312?B?ZE1JOVdZYmhRMXNUQjFFY1c2NlgrTnRldi9xcnZOQitmMGtkWlRmUnVZdnps?=
+ =?gb2312?B?TzNrbWkxU2l5RHNzdmxZOFpTeUUzcFNBQzAvWE54TDVTZk1iVXpHYTBmeEl1?=
+ =?gb2312?B?bmVqLzdaMkcxTnZjYkE1R0lCY1dHbnhjN3VieEx1TlREcnhJREhSTFNYWmxx?=
+ =?gb2312?B?TU14ZVVKaytQWUJ0WEtYN1VqaXd2RG56RGRmNkJkQUNhU0ZqemRaUEhQdXhV?=
+ =?gb2312?B?MTZOOVNBMlpMeCtueUZIUEJzY1liSWt3UE0vS1Q5WW5SaVVoTEdPdm03YW1Q?=
+ =?gb2312?B?TjVlNlJGUE1jWTZBNGxveGhwWjVmSmVwNlRUZStuNk92T3VFeEFiM01QTE9q?=
+ =?gb2312?B?UzJFMXQ2d3o0bVY1djVud3FJUm4rVzhWMGRTNXNzdGZUc1RsVkNnY1d4SEtn?=
+ =?gb2312?B?YTJqTWJDV0xXeFo4aTV5MEs3MlhPRzVlNFV3d1cyeUZERndmNTFFb1VXdkRH?=
+ =?gb2312?B?WHpyWTRiOVBINGVYSjZKSlZMNmlEMi9jdFdIQlNiajVHK0FPVDgvSUFMMVVI?=
+ =?gb2312?B?eGZtZDFGMm95QTQwWEVmMFdDcUFQbCtuWTJVY2R5bGV3MmpQcXJsSDBtaHpW?=
+ =?gb2312?B?b0MzTlViaVVpYTdTTVRCcmR1bmN0RjZhSWR4bFN6aW91RWdLWWJKUUFGYTkz?=
+ =?gb2312?B?NzFTM0RwK3VBUVhPdld2YTk2NzlqMnBVR0hkSmR6M2E5WC9WandRNVA2SHIw?=
+ =?gb2312?B?NTQ3c0ZWM2pVMlpUVWV3NWdXbWk2TXlmOHNKQUMyTVhwWldFNFNOR1JNK01z?=
+ =?gb2312?B?M0xCanJ5UFlyNDhSRVFjcnZuK2ZkYVR1c2pXcEYvVFlkVEJSRFgxbFVOUzJD?=
+ =?gb2312?B?aUswSVZCOHQ5S1FPcXhLME9hT0NuZCtBU2VyUGQ3bUJ0WWZoSlJsallKMndM?=
+ =?gb2312?B?ZkpTUGFmTk91Z2l5RzNud3JFVDF0OGttaTh5SUJscGp5YlZyelc4aWRBVmlC?=
+ =?gb2312?B?amlmNVpkYjk4b1RjZWxGc2FvTW5Xbi9VSlRWellsZXhsYmFWRHlnMG1HN0pt?=
+ =?gb2312?B?S3FJbEdlcVMvR2NHYk84RCsyWTBXaDk5Vmh1dmt4VXhmNkRMcWdBcTV6b0dl?=
+ =?gb2312?B?OHVwRlBxd1pwa25tSzZqZnRuQzJJMzFFWVVYYnl1R1k0TUQxbnNLdXY0TjVX?=
+ =?gb2312?B?b05ZdnZHZUhkR0hOY1p4anZ6Z1h6OG9xYmljakNJQjBPMlNwem1xditzeWx6?=
+ =?gb2312?B?dFlJdmt1S0IvY1M3NjA5YjR2VjRydm90YUJyR1Q3cWRzc3paalh2UHdlR3lT?=
+ =?gb2312?B?TVpNZy8weUowcHkrNGNNRW4ydnhRYWRuRi9YQ1lpeHlxcm9VSnJwdk9DWlpp?=
+ =?gb2312?Q?qF8DIWxafwxbL?=
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM5PR20MB2134.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 707e9428-0496-4daf-d2ef-08df59f03c50
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 14:40:44.8784
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR20MB187194
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_015228_959167_6B556019 
-X-CRM114-Status: GOOD (  21.79  )
+X-CRM114-CacheID: sfid-20261214_064051_900989_50F0901C 
+X-CRM114-Status: UNSURE (   9.48  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,222 +166,55 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a WFI trap policy control for RISC-V KVM.
+From: luna lite <nicolebarnes6102@outlook.com>
 
-The default "trap" policy keeps HSTATUS.VTW set and preserves the
-existing behavior.  The "auto" policy clears HSTATUS.VTW only when the
-vCPU is the sole runnable task on the current CPU.  This can avoid a
-WFI-related virtualization exit in that scheduling condition while
-retaining trapping when another runnable task needs the CPU.
+In kvm_sbi_ext_sta_set_reg(), new_shmem starts as INVALID_GPA. On
+64-bit kernels, writing shmem_hi with value 0 leaves new_shmem at
+INVALID_GPA, breaks out of the switch, and overwrites
+vcpu->arch.sta.shmem with INVALID_GPA before returning 0.
 
-Re-evaluate the policy before each guest entry so that HSTATUS.VTW is
-updated from the runnable-task state for that entry.
+Userspace restoring STA registers via KVM_SET_ONE_REG writes shmem_lo
+and then shmem_hi as 0 on RV64, which disables steal-time accounting
+after migration.
 
-Register the policy with the standard module parameter mechanism using
-module_param_cb().  Built-in KVM accepts kvm.wfi_trap_policy= on the
-kernel command line, and a loadable KVM module accepts
-wfi_trap_policy= through modprobe.
+Return 0 directly when shmem_hi is 0 on 64-bit kernels while keeping
+-EINVAL for non-zero values and leaving 32-bit behavior unchanged.
 
-The callbacks validate the policy values and expose the current value
-through sysfs.  They use kp->arg to access the registered policy state.
-
-Assisted-by: YuanSheng:deepseek-v4-pro
-Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
-Signed-off-by: Yuhang.Chen <yhchen312@gmail.com>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202608051354.KYOXP5po-lkp@intel.com/
-
+Fixes: fa9681ed5c6a ("RISC-V: KVM: Validate SBI STA shmem alignment in kvm_sbi_ext_sta_set_reg()")
+Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
 ---
-Changes in v4:
-- Replace early_param() with module_param_cb() so the policy works
-  for built-in and modular KVM.
-- Use kernel_param_ops callbacks with kp->arg to parse and report the
-  policy value.
-- Document kvm.wfi_trap_policy= for built-in KVM and
-  wfi_trap_policy= for modprobe kvm.
-- Retain the per-entry HSTATUS.VTW update from v3.
+Tested on RISC-V 64-bit QEMU virt with -cpu rv64,h=true, CONFIG_KVM=y,
+CONFIG_KASAN=y, and CONFIG_PROVE_LOCKING=y via KVM_SET_ONE_REG and
+KVM_GET_ONE_REG on SBI STA shmem_lo and shmem_hi.
 
-Changes in v3:
-- Guard the early_param() parser for CONFIG_KVM=m builds.
-- Re-evaluate the policy before every guest entry to avoid stale
-  HSTATUS.VTW state after the runnable-task set changes.
+ arch/riscv/kvm/vcpu_sbi_sta.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changes in v2:
-- Drop the unconditional "notrap" mode.
-- Add the "auto" mode, which only permits native WFI when the vCPU is
-  the sole runnable task.
-
-Validation:
-- Build CONFIG_KVM=y as a complete RISC-V Image with W=1.
-- Build CONFIG_KVM=m as a complete Image modules build with strict
-  modpost and without KBUILD_MODPOST_WARN=1.  Module.symvers and
-  kvm.ko were generated.
-- Run the five built-in steady-state tests under QEMU 10.1.5 TCG.
-- Load kvm.ko in the RISC-V Linux guest with finit_module(), verify the
-  default, trap, and auto options against the sysfs value, and verify
-  rejection of an invalid option with EINVAL.
-- Run a three-stage competition test in one VM/vCPU.  The observed WFI
-  exit behavior changes as the same-CPU competitor appears and exits.
-- Run checkpatch.pl, git diff --check, and git apply --check.
-
-The builds and experiments were run on commit
-c43f2366632d52e8c2a0a0299cfd72edd7473a81.  This commit-message refresh
-has the same source tree and was not rebuilt or rerun.
-
-The module tests use finit_module() and do not execute the exact
-guest-side modprobe command.  The validation does not include physical
-RISC-V hardware.  The dynamic test observes the behavior of the
-per-entry call site but does not isolate per-entry and per-load
-implementations.  W=1 success does not establish that every kernel
-file is warning-free.
-
-v1: https://lore.kernel.org/all/20260709115610.287420-1-yhchen312@gmail.com/
-v2: https://lore.kernel.org/all/20260804024707.2400404-1-yhchen312@gmail.com/
-Link: https://lore.kernel.org/lkml/CAAhSdy2v1zL2e3o4m5ofkvby1N6hWLLVUirmz1_kY5+uoj=oWw@mail.gmail.com/
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3a..09cac6d51 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3319,6 +3319,23 @@ Kernel parameters
+diff --git a/arch/riscv/kvm/vcpu_sbi_sta.c b/arch/riscv/kvm/vcpu_sbi_sta.c
+index 60e50296a..e807c4335 100644
+--- a/arch/riscv/kvm/vcpu_sbi_sta.c
++++ b/arch/riscv/kvm/vcpu_sbi_sta.c
+@@ -204,8 +204,8 @@ static int kvm_sbi_ext_sta_set_reg(struct kvm_vcpu *vcpu, unsigned long reg_num,
  
- 			notrap: clear WFI instruction trap
- 
-+	kvm.wfi_trap_policy=
-+			[KVM,RISCV] Control when to set the WFI instruction trap
-+			for RISC-V KVM VMs. Traps are allowed but not
-+			guaranteed by the CPU architecture.
-+
-+			trap: always set the WFI instruction trap.
-+
-+			auto: clear the WFI instruction trap only when the
-+			current CPU has a single runnable task.
-+			Otherwise, keep the trap enabled so KVM can halt
-+			the vCPU.
-+
-+			The default is trap. For built-in KVM, use
-+			kvm.wfi_trap_policy= on the kernel command line.
-+			For a modular KVM, pass wfi_trap_policy= to
-+			modprobe kvm.
-+
- 	kvm_cma_resv_ratio=n [PPC,EARLY]
- 			Reserves given percentage from system memory area for
- 			contiguous memory allocation for KVM hash pagetable
-diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
-index 570b6864e..4361216a8 100644
---- a/arch/riscv/kvm/vcpu.c
-+++ b/arch/riscv/kvm/vcpu.c
-@@ -12,8 +12,10 @@
- #include <linux/kdebug.h>
- #include <linux/module.h>
- #include <linux/percpu.h>
-+#include <linux/string.h>
- #include <linux/vmalloc.h>
- #include <linux/sched/signal.h>
-+#include <linux/sched/stat.h>
- #include <linux/fs.h>
- #include <linux/kvm_host.h>
- #include <asm/cacheflush.h>
-@@ -26,6 +28,69 @@
- 
- static DEFINE_PER_CPU(struct kvm_vcpu *, kvm_former_vcpu);
- 
-+enum kvm_riscv_wfi_trap_policy {
-+	KVM_RISCV_WFI_TRAP,
-+	KVM_RISCV_WFI_AUTO,
-+};
-+
-+static enum kvm_riscv_wfi_trap_policy kvm_riscv_wfi_trap_policy __read_mostly =
-+	KVM_RISCV_WFI_TRAP;
-+
-+static int kvm_riscv_wfi_trap_policy_set(const char *val,
-+					 const struct kernel_param *kp)
-+{
-+	enum kvm_riscv_wfi_trap_policy *policy = kp->arg;
-+
-+	if (sysfs_streq(val, "trap"))
-+		*policy = KVM_RISCV_WFI_TRAP;
-+	else if (sysfs_streq(val, "auto"))
-+		*policy = KVM_RISCV_WFI_AUTO;
-+	else
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int kvm_riscv_wfi_trap_policy_get(char *buffer,
-+					 const struct kernel_param *kp)
-+{
-+	enum kvm_riscv_wfi_trap_policy *policy = kp->arg;
-+
-+	if (*policy == KVM_RISCV_WFI_AUTO)
-+		return sysfs_emit(buffer, "auto\n");
-+
-+	return sysfs_emit(buffer, "trap\n");
-+}
-+
-+static const struct kernel_param_ops kvm_riscv_wfi_trap_policy_ops = {
-+	.set = kvm_riscv_wfi_trap_policy_set,
-+	.get = kvm_riscv_wfi_trap_policy_get,
-+};
-+module_param_cb(wfi_trap_policy, &kvm_riscv_wfi_trap_policy_ops,
-+		&kvm_riscv_wfi_trap_policy, 0444);
-+MODULE_PARM_DESC(wfi_trap_policy, "WFI trap policy (trap or auto)");
-+
-+static bool kvm_riscv_vcpu_wfi_should_trap(void)
-+{
-+	switch (kvm_riscv_wfi_trap_policy) {
-+	case KVM_RISCV_WFI_AUTO:
-+		return !single_task_running();
-+	case KVM_RISCV_WFI_TRAP:
-+	default:
-+		return true;
-+	}
-+}
-+
-+static void kvm_riscv_vcpu_update_wfi_trap(struct kvm_vcpu *vcpu)
-+{
-+	struct kvm_cpu_context *cntx = &vcpu->arch.guest_context;
-+
-+	if (kvm_riscv_vcpu_wfi_should_trap())
-+		cntx->hstatus |= HSTATUS_VTW;
-+	else
-+		cntx->hstatus &= ~HSTATUS_VTW;
-+}
-+
- void kvm_riscv_clear_former_vcpu(void)
- {
- 	/*
-@@ -86,6 +151,7 @@ static void kvm_riscv_vcpu_context_reset(struct kvm_vcpu *vcpu,
- 	cntx->sstatus = SR_SPP | SR_SPIE;
- 
- 	cntx->hstatus |= HSTATUS_VTW;
-+	/* Keep WFI trapping enabled until the next guest entry updates policy. */
- 	cntx->hstatus |= HSTATUS_SPVP;
- 	cntx->hstatus |= HSTATUS_SPV;
- }
-@@ -997,6 +1063,9 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
- 		 */
- 		kvm_riscv_local_tlb_sanitize(vcpu);
- 
-+		/* Re-evaluate the policy to avoid stale HSTATUS.VTW on re-entry. */
-+		kvm_riscv_vcpu_update_wfi_trap(vcpu);
-+
- 		trace_kvm_entry(vcpu);
- 
- 		guest_timing_enter_irqoff();
+ 			new_shmem = ((gpa_t)value << 32);
+ 			new_shmem |= lo;
+-		} else if (value != 0) {
+-			return -EINVAL;
++		} else {
++			return value ? -EINVAL : 0;
+ 		}
+ 		break;
+ 	default:
 
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 kvm-riscv mailing list
 kvm-riscv@lists.infradead.org
