@@ -2,92 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C383C606A339
-	for <kvm-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 14:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 745C9606A32F
+	for <kvm-riscv@archiver.kernel.org>; Sat, 19 Dec 2026 18:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fg3cuqkB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=bOOks5O7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nRh+3ixd;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=IB0XfsGG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	MIME-Version:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Unsubscribe-Post:List-Owner;
-	bh=LHbAFXLVV9byZ5fZFjxAS9OEDZMWcWxMT8BqxHlUCzU=; b=Fg3cuqkBsvJmO2XLGEjcPt/aRN
-	ZfIY3ETOjFTgXt6IKgDy86vEVnOVQYfxUy9EyeyHJ503ke2TUKglqLRy4+b9ESZxb8CkvNCzYXU4A
-	1Dg3Eq1nYHnyKMeI20Tpmaei0e9xuxffB72DkTLG+4ZXXvAQooXzKJbRsBnFt2Nf7eVLtUQaks3E+
-	8o6tQvpvILepDMuTwJ6oIRpca+MfL96ts9rV4VxFPNAMRBYW+ufStoek78701gbpS6VR6tXsrBO5q
-	BrAuD42mw7DxnTOZYGEs2l6ugUqwqPoLE1l0ihYZ5pCFvbmJJERCCikkJUkt9tMcdRTArNp+4bQZ6
-	jVG+rlhg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=YtgwJ6gXwQaqik96S/scWK8qtUKjszFzTwusooeHtQE=; b=nRh+3ixdSEVWbAzRJUMStTftFt
+	WNPOW+4JCpTho5NI7XbaAMFhzYFNiRMphwwcNrFehKLD+aJ/VgIrtLJZvTOSqzDvfM9xjAv25PAv3
+	hh25xShrDyIlLUz3sDkKPaUMNZkfa1pmap9FlgXno7nbtozh9P2bgQvSVPoH/NdkHLabsoldhiVLX
+	DfA9XkEkp9RKy6q4OiunO07CS1BV5LzT2msbvwmIqpGmK+li8ppkHKTg7isplQSMCzgKtSDCs8uCX
+	clpF1i8OgYywZWI+5kzxXWPd7KYxswxAXEFzWPGMrZCIptnsjT69CNdU5ga23iPbS59V1hNntfdcT
+	/V6+1wbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevkn-00000004zYW-1i7n;
-	Sat, 19 Dec 2026 14:49:45 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+	id 1xez8j-00000005EPx-35fe;
+	Sat, 19 Dec 2026 18:26:41 +0000
+Received: from relay.yourmailgateway.de ([46.38.247.119])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevkk-00000004zXb-1J4t
-	for kvm-riscv@lists.infradead.org;
-	Sat, 19 Dec 2026 14:49:44 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso816849f8f.3
-        for <kvm-riscv@lists.infradead.org>; Sat, 19 Dec 2026 06:49:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797691780; x=1798296580; darn=lists.infradead.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fpUrTTZU2F8VoKX1jhKV2Hp3eI7I3kU0vgXY7NkWQ3A=;
-        b=bOOks5O7ZRkErklCdeNs7WhFqmYK4rN2F6vXgA0LSRa6AGxLkbGiRKJEOYs9rK/v4Y
-         1cMIkACDlY8ANOMfzNCeiz8AI1BnmjKzr18x8M1+mveMO3fwa1MwKPQ+jfp/b0oiU0qj
-         hoJH+UxUhwEEvpZ5F62vux68welGn6+sqfLSQCi/f7a4rgPN1xLOA3t++2DoP5I7w9pt
-         9pvLc6SHaz7mzJ85k59NKi1l20eC5OpaPH+VyyjpcfFIX7Jx1oNaOqf8dTFOPtSxji8F
-         yQnNe2C7jQCQ+s5BtYKEDtZECWKV5fQZmhjvzmQFcT63HPwE5mYgA1fTapk+xjfgK9tT
-         AX+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797691780; x=1798296580;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fpUrTTZU2F8VoKX1jhKV2Hp3eI7I3kU0vgXY7NkWQ3A=;
-        b=ks3uKuVTYSP0s4yvuM+IA+C0jyC02As9qViFkGZxkvByRfKmcygbqiHlvrkkAMhc/b
-         Ksh5za3lpwM0rbXwSG/g4p4RDQjJKeJWQWnkdNhdli8dGcm3o7wCPj7YemM7hifkZj7G
-         2g965/SbvcJ9sZbxJLrU2BbiYBVQGJ1cAbYIINO7Qb0FA/HU/XzSejaQNbKpKd8wyHoX
-         PgS6tnq7NdYvfAYCJ4blheZOv6YP2vn4AKmRMuUl+R1CMuvMqFYqXnMB6cH13nLCrFTG
-         2paE3r9yrfu4GReQD0wL7ZBlFUPCUNwSHxrx7XEwWXrgLpaRtED2hH9v2GZNOk6Fbznx
-         jUJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGrLTRWVPWz+CShl2Wl4HBZKL+bQP3V00/MoCJCm5cKoasre7huVAYsQyG6KnGoo4hDISm5wKbraE=@lists.infradead.org
-X-Gm-Message-State: AB4q+uEJXd/u/UA04Z2ybEn4/qIwa5oiShpjcnWNyx3Qeqx9Bv3HRftF
-	WtcB9BJVpwTlyoAvSlXPz9x/8NGFKiVrkKGelanr4KSzuY3CBPI3rDxQN7PpsJc1iVg=
-X-Gm-Gg: AZFdTZdkrtxU3lp8LWK9Znz/Q7rb93sTzQR4Jgm5iXU8y78JjQj/h5k6SK0NP9Tj9dL
-	mDAZadukkUAc64dVAcWce8OmAS+4hxsAfyA8qUoicPtpK4yrGTfF6gYHsXzvJ1uOUv2fxhNL1LU
-	EXF/L7JTnXhxIk3q/TAYGmQdJYj2DnPsOSU67Oz50vafyzZzg8E+oSO1QrZNhaxOAqViroEfvie
-	CqJM9s77Xwq++CzoXFjQwMDLekmRTh9C3tTz0qkm74jYUM9FFrIm57ccamt/EwFdQAf9waDygwv
-	kwXYTeCARk5h+v2+fM6o1kknjIhGqNvFBPFy5Wkv5w20qIWRGZLJL1cOPpW42v754/c+fTIy51G
-	9it/cTxUsj8xzEUeuy/MBoQYxhbYqgRuh8vg1LdsftTSN4uqsNTGjWmJjoVJCWyafmhs1IYVcc/
-	3pM6WQ6Ej9JDPR2esASckFVvG69Sb5NGKtPRNm9N7YaXcPrf5YQRyQwtcqiUn4RcyWq+rquHIZm
-	B/DMBjr9WMhCdyKkJeXU7tSTMGflUjMEXLf8+fzyI7RM0M3v9rD+4ihmmUyLDeKivDgVNljQce4
-	5ziCYt8HrVeaR2OiH1aXf+W6NVHIXKCvEXUPDMULGmBiUgUB4sSi32Uy
-X-Received: by 2002:adf:e18d:0:b0:48e:6812:5ef1 with SMTP id ffacd0b85a97d-4eee38b9342mr3542681f8f.25.1797691780008;
-        Sat, 19 Dec 2026 06:49:40 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e03e7sm4240957f8f.33.2026.12.19.06.49.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 06:49:39 -0800 (PST)
-Date: Sat, 19 Dec 2026 15:49:36 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
-Cc: Atish Patra <atish.patra@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>, 
-	kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	regressions@lists.linux.dev, linux-next@vger.kernel.org
-Subject: [REGRESSION, next] build failure in commit 664c6a508d93
-Message-ID: <ayaW_d8BYlI9X970@monoceros>
+	id 1xez8f-00000005EPW-1JFl;
+	Sat, 19 Dec 2026 18:26:39 +0000
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jsCdy2tjrz8L62;
+	Sat, 19 Dec 2026 19:26:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797704790;
+	bh=wiJx8qPahGDaee7vk/WuiepMvRFlmiNTeKnDLtW5Z88=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IB0XfsGGlqmrAejSAAgrQRN9cE8MU+XhKS/QjnfWIGh7o+HNGkTbkt6ZLEY3chY0C
+	 UX4J/19+SylrhT+Xw97hhNeleLj0grbQR+i2qpE6SwWUOLWGBZU+e/gk7BQ+r2rC72
+	 Ye3ZtAnxsolo4f/YAhhegM/zPlQbnskxVZ0KwXEv8qegalEtTvy4X/d/Kk8iQ20s6P
+	 aV8qtxJRDrlThdOVl5FpbrxEC5JaVey8lPRvWSvvgpOkXNSzcPpbDgPWNDSTl3YWUA
+	 +ivswKAEWsFb0z46s31bci6WvYFBLWASJu1hUfxbKcQQlt+F+MNwCAlmdYA0zXFhcZ
+	 V4ipenJS2lI3A==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jsCdy28NVz4xvk;
+	Sat, 19 Dec 2026 19:26:30 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Score: -2.898
+X-Spam-Level: 
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jsCdq02kvz8vK8;
+	Sat, 19 Dec 2026 19:26:22 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 88CDE5F77A;
+	Sat, 19 Dec 2026 19:26:21 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <cdad483b-fbde-48ea-8550-bae5194543a1@leemhuis.info>
+Date: Sat, 19 Dec 2026 19:26:20 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION, next] build failure in commit 664c6a508d93
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Anup Patel <anup@brainfault.org>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>
+Cc: Atish Patra <atish.patra@linux.dev>, Alexandre Ghiti <alex@ghiti.fr>,
+ kvm@vger.kernel.org, kvm-riscv@lists.infradead.org,
+ linux-riscv@lists.infradead.org, regressions@lists.linux.dev,
+ linux-next@vger.kernel.org
+References: <ayaW_d8BYlI9X970@monoceros>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <ayaW_d8BYlI9X970@monoceros>
+X-PPP-Message-ID: <179770478215.3689737.15139654071368902172@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: 88CDE5F77A
+X-Rspamd-Action: no action
+X-NC-CID: xRws7y5Qp2l7+2kObIph0kyn5DGHNuo1iuDNR0QFgk9qPZqY+sg=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_064942_437356_40456303 
-X-CRM114-Status: UNSURE (   8.01  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261219_102637_932715_DB8EB5EC 
+X-CRM114-Status: GOOD (  14.03  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -98,88 +98,37 @@ List-Post: <mailto:kvm-riscv@lists.infradead.org>
 List-Help: <mailto:kvm-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
  <mailto:kvm-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============6891297602536200197=="
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---===============6891297602536200197==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kyhjju4lpvdomayh"
-Content-Disposition: inline
-
-
---kyhjju4lpvdomayh
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: [REGRESSION, next] build failure in commit 664c6a508d93
-MIME-Version: 1.0
-
-Hello,
-
-starting with commit next-20261218~57^2~1 =3D 664c6a508d93 ("RISC-V: KVM:
-Introduce gstage TLB flush and yield callbacks") (which is also in
-next-20261217) a build failure is introduced for an ARCH=3Driscv allmodconf=
-ig build:
-
-  CC [M]  arch/riscv/kvm/mmu.o
-arch/riscv/kvm/mmu.c: In function =E2=80=98kvm_arch_flush_shadow_memslot=E2=
-=80=99:
-arch/riscv/kvm/mmu.c:210:14: error: unused variable =E2=80=98flush=E2=80=99=
- [-Werror=3Dunused-variable]
-  210 |         bool flush;
-      |              ^~~~~
-
-#regzbot introduced: 664c6a508d930cafd9d3c7d7d63d693eed30a180
-
-The commit originates from
-
-	https://github.com/kvm-riscv/linux.git riscv_kvm_next
-
-and as of now is still in that branch.
-
-The fix is to just remove that line.
-
-I didn't find the mail thread where this commit originates, so this
-report is sent in a new thread.
-
-Best regards
-Uwe
-
---kyhjju4lpvdomayh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsmmX0ACgkQj4D7WH0S
-/k4V/gf/Xzkqa88GNyEmWlv98UUsg5tdvM/fftFW1mLsv0sr4zI7PevWd5RfDkye
-iJspcHqfHtr6aqn+bAbHqxHO8iW35kzQsscRSiefjEgFpYMyS9tVvsAo7E/pIaE2
-SibxvCd4hszOd4cfCOB/C2JL72GCTXHe+64KvyHFrpbF0Y5MM4mHoZ7GXQxO1Ae+
-5s2ofOR59M7fDCw9MbpoeJS0b+oE7H0eVxndsWHvxtXvduQ8pIHEvm5v7A6ipWQR
-U9d2034nUL9ZHz7LkJvtejheX+dD7Ke+ip5na+5DyaNNEG4ghXZauOriG/HUp4XB
-UYdE5CKd3fgJ9P5mJfXObq8ukDamIA==
-=XmFC
------END PGP SIGNATURE-----
-
---kyhjju4lpvdomayh--
-
-
---===============6891297602536200197==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
--- 
-kvm-riscv mailing list
-kvm-riscv@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/kvm-riscv
-
---===============6891297602536200197==--
-
+T24gMTkuMTIuMjYgMTU6NDksIFV3ZSBLbGVpbmUtS8O2bmlnIHdyb3RlOgo+IHN0YXJ0aW5nIHdp
+dGggY29tbWl0IG5leHQtMjAyNjEyMTh+NTdeMn4xID0gNjY0YzZhNTA4ZDkzICgiUklTQy1WOiBL
+Vk06Cj4gSW50cm9kdWNlIGdzdGFnZSBUTEIgZmx1c2ggYW5kIHlpZWxkIGNhbGxiYWNrcyIpICh3
+aGljaCBpcyBhbHNvIGluCj4gbmV4dC0yMDI2MTIxNykgYSBidWlsZCBmYWlsdXJlIGlzIGludHJv
+ZHVjZWQgZm9yIGFuIEFSQ0g9cmlzY3YgYWxsbW9kY29uZmlnIGJ1aWxkOgo+IAo+ICAgQ0MgW01d
+ICBhcmNoL3Jpc2N2L2t2bS9tbXUubwo+IGFyY2gvcmlzY3Yva3ZtL21tdS5jOiBJbiBmdW5jdGlv
+biDigJhrdm1fYXJjaF9mbHVzaF9zaGFkb3dfbWVtc2xvdOKAmToKPiBhcmNoL3Jpc2N2L2t2bS9t
+bXUuYzoyMTA6MTQ6IGVycm9yOiB1bnVzZWQgdmFyaWFibGUg4oCYZmx1c2jigJkgWy1XZXJyb3I9
+dW51c2VkLXZhcmlhYmxlXQo+ICAgMjEwIHwgICAgICAgICBib29sIGZsdXNoOwo+ICAgICAgIHwg
+ICAgICAgICAgICAgIF5+fn5+Cj4gCj4gI3JlZ3pib3QgaW50cm9kdWNlZDogNjY0YzZhNTA4ZDkz
+MGNhZmQ5ZDNjN2Q3ZDYzZDY5M2VlZDMwYTE4MAoKRldJVywgdGhlcmUgd2FzIGFuIGVhcmxpZXIg
+cmVwb3J0OgpodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjEyMTcxODM5MDcuR0E1OTk5
+NzVAYXgxNjIvCgpBbmQgQW51cCBQYXRlbCBhZmFpY3MgcHJvdmlkZWQgYSByb3VnaCBwYXRjaCBm
+b3IgaXQgaGVyZToKaHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsLzIwMjYxMjE3MTgzOTA3LkdB
+NTk5OTc1QGF4MTYyLwoKQ2lhbywgVGhvcnN0ZW4KCiNyZWd6Ym90IGR1cDogaHR0cHM6Ly9sb3Jl
+Lmtlcm5lbC5vcmcvYWxsLzIwMjYxMjE3MTgzOTA3LkdBNTk5OTc1QGF4MTYyLwojcmVnemJvdCBt
+b25pdG9yOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwvMjAyNjEyMTcxODM5MDcuR0E1OTk5
+NzVAYXgxNjIvCgo+IFRoZSBjb21taXQgb3JpZ2luYXRlcyBmcm9tCj4gCj4gCWh0dHBzOi8vZ2l0
+aHViLmNvbS9rdm0tcmlzY3YvbGludXguZ2l0IHJpc2N2X2t2bV9uZXh0Cj4gCj4gYW5kIGFzIG9m
+IG5vdyBpcyBzdGlsbCBpbiB0aGF0IGJyYW5jaC4KPiAKPiBUaGUgZml4IGlzIHRvIGp1c3QgcmVt
+b3ZlIHRoYXQgbGluZS4KPiAKPiBJIGRpZG4ndCBmaW5kIHRoZSBtYWlsIHRocmVhZCB3aGVyZSB0
+aGlzIGNvbW1pdCBvcmlnaW5hdGVzLCBzbyB0aGlzCj4gcmVwb3J0IGlzIHNlbnQgaW4gYSBuZXcg
+dGhyZWFkLgo+IAo+IEJlc3QgcmVnYXJkcwo+IFV3ZQo+IAo+IAo+IF9fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCj4gbGludXgtcmlzY3YgbWFpbGluZyBsaXN0
+Cj4gbGludXgtcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwo+IGh0dHA6Ly9saXN0cy5pbmZyYWRl
+YWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtcmlzY3YKCgotLSAKa3ZtLXJpc2N2IG1haWxp
+bmcgbGlzdAprdm0tcmlzY3ZAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFk
+ZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2t2bS1yaXNjdgo=
