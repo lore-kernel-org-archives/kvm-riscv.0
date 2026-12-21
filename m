@@ -2,86 +2,54 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4AB606A31A
-	for <kvm-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 04:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80183606A6A3
+	for <kvm-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 07:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zee1TDUe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aNH0xmdM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KRMRyMyn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9gGvEI95DhcKYw3cmbnraW2bsKXDVucK/SJCUqBp/so=; b=Zee1TDUeUR6BYuO1G41g9vIVq7
-	DXkNsyE9dxoSN1x7flOq/GjwUAPAAcpb5Ji3qQe/Jqmhw7HlC4+QXAFWmM3F8npUu4ENodaIYJaO/
-	mmIKa0tzjS3Ur2j1Kck53vZ07jhRc+/tQBAKKcOmpLGTzqXM/3KvDCGgj9bWN77ieOCI2TN7A4ykw
-	/PWsLcg57LHaLpsqAvNXUYc+x2e7LIf/yJ+PPyqHJdHz/SzfhmNsLPVpKRogNNtMJ9uGWL8nBlbVU
-	ZGP/opxuvTf1CI9cY0al0C9qdEIadQxG3y8sLPNS7ZWuln+ZN67wXwECChKbDGQgUU0ibnBuIGLvv
-	tuJibFPA==;
+	bh=hT23WyZbiw4JUzqpaQnhTuGd5aWw0wweOIN5uHwky/M=; b=KRMRyMynn75O69xXUcClODzK2q
+	m+6uSN6O/oWYbRUYZ90s4KnZgzhCGTlE54DzglmShQihRb+bVGj4WlPVtM2rBHZc6Ps75pujlHNkq
+	DIgvmJyfxrvw21Bj5tJ0YGvPFLPgJOPbN3qsST4pL9Ggef2GMTTK2YdXIbtG8X0u419ZkXCc6sQv3
+	AN6dqiUkGk01YxCDcy76Q2U+BnBFlwy5DBlwV/aMSjc0DeTsHrQZRKIb13FmDh/u7r4Dybauycu/O
+	Hs7iNzqMqIEGpLsRuzV+ojpe9lQHa6AALyIBr4PE/YA2jztvMPV2Nw5c3l5ZEGzQP0RTQs6RvEaxq
+	Xl6/j5Rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfV3G-00000007ALM-04F9;
-	Mon, 21 Dec 2026 04:31:10 +0000
-Received: from mgamail.intel.com ([192.198.163.9])
+	id 1xfXxi-00000007Lw8-283H;
+	Mon, 21 Dec 2026 07:37:38 +0000
+Received: from out28-52.mail.aliyun.com ([115.124.28.52])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfV37-00000007AKD-3dSH;
-	Mon, 21 Dec 2026 04:31:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797827462; x=1829363462;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=AJHW2LzSeVThTGNNOknDQ0HmSZTD3xZjhyqbovP4yH0=;
-  b=aNH0xmdMDp0AJQzL4UyKl9T5RrUAnWO3BCrkE+/Vo5stX/1O59DiXQjD
-   +GcWzNzFmzrD5SORrvfaom2Fg9oKyNbV2T+rbsPCl6imz1KJUIl6JfpKH
-   VnYn9571vZG+ay4mGa+GNLeoWK6YQxdMC1GdyEHRWG4+YT7aWT+L2PAHE
-   U9xMy85anXsGAxZq7FaWjRYNkxpDEqk7rf1lHaj+9XdCSCiGfT6gw4DER
-   TTRWYDNDXD6rl3QLspZrCL3YPIYqNcTy1H9uSxdLgVZlpY0fy+oe/aaw2
-   Fj0+TL/byxrjpxOL50GOjS2ajuPECHUqnQip5P6xJHZPY4JG3g7Ci3cP4
-   Q==;
-X-CSE-ConnectionGUID: jN/qdwOLSlWiLa9buv2YzA==
-X-CSE-MsgGUID: L6Z46haVR3aw9YzVySq2eg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6765474"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6765474"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 20:31:00 -0800
-X-CSE-ConnectionGUID: ByeW8wyST9Oevsykg0ZrMQ==
-X-CSE-MsgGUID: WW6BANsyQ0iqGDnq8TMyvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18641165"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 20 Dec 2026 20:30:56 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfV2z-000000000Jn-3zwN;
-	Mon, 21 Dec 2026 04:30:53 +0000
-Date: Mon, 21 Dec 2026 05:30:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	linux-riscv@lists.infradead.org, kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Anup Patel <anup@brainfault.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	=?iso-8859-1?Q?Cl=E9ment_L=E9ger?= <clement.leger@linux.dev>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Atish Patra <atish.patra@linux.dev>,
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Subject: Re: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-Message-ID: <20261221052721.8BQgEnNE-lkp@intel.com>
-References: <20261220140727.1258131-7-clement.leger@linux.dev>
+	id 1xfXxc-00000007LsK-0zdY;
+	Mon, 21 Dec 2026 07:37:37 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.08251986|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0837815-0.00042426-0.915794;FP=7584630052611514366|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxJg_1797838648;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxJg_1797838648 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 15:37:28 +0800
+From: Ruoqing He <ruoqing.he@lingcage.com>
+To: kvm-riscv@lists.infradead.org
+Cc: kvm@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	anup@brainfault.org,
+	atish.patra@linux.dev,
+	palmer@dabbelt.com,
+	andrew.jones@linux.dev,
+	Ruoqing He <ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 0/10] KVM: riscv: Add PVM backend without H extension
+Date: Mon, 21 Dec 2026 07:36:35 +0000
+Message-ID: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261220140727.1258131-7-clement.leger@linux.dev>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_203104_123073_AD88176C 
-X-CRM114-Status: GOOD (  11.09  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261220_233732_615528_94B2B117 
+X-CRM114-Status: GOOD (  14.21  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,106 +59,188 @@ List-Post: <mailto:kvm-riscv@lists.infradead.org>
 List-Help: <mailto:kvm-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
  <mailto:kvm-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cl=E9ment,
+Hi all,
 
-kernel test robot noticed the following build errors:
+This series adds a Pagetable-based Virtual Machine (PVM) backend for
+RISC-V KVM. With PVM, hosts without the Hypervisor (H) extension can run
+Linux guests through /dev/kvm. The event model follows the x86 PVM
+specification and uses PVCS.
 
-[auto build test ERROR on kvm/next]
-[also build test ERROR on linus/master v7.4 next-20261218]
-[cannot apply to kvm-riscv/riscv_kvm_next kvm/queue mst-vhost/linux-next kv=
-m/linux-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+RISC-V KVM uses G-stage page tables on H-extension hardware and has no
+software shadow MMU, so this series adds an Sv39 shadow MMU for PVM.
+The backend implements the existing RISC-V KVM UAPI, so VMMs like QEMU
+do not need PVM-specific changes. The guest kernel is built with
+CONFIG_PVM_GUEST=y to run paravirtualized S-mode in U-mode.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cl-ment-L-ger/RISCV-=
-KVM-run-vcpu-reset-in-sleepable-process-context/20261220-150719
-base:   https://git.kernel.org/pub/scm/virt/kvm/kvm.git next
-patch link:    https://lore.kernel.org/r/20261220140727.1258131-7-clement.l=
-eger%40linux.dev
-patch subject: [PATCH 6/7] RISCV: KVM: add SBI SSE extension support
-config: riscv-nommu_k210_defconfig (https://download.01.org/0day-ci/archive=
-/20261221/20261221052721.8BQgEnNE-lkp@intel.com/config)
-compiler: clang version 19.1.7 (https://github.com/llvm/llvm-project cd7080=
-29e0b2869e80abe31ddb175f7c35361f90)
-reproduce (this is a W=3D1 build): (https://download.01.org/0day-ci/archive=
-/20261221/20261221052721.8BQgEnNE-lkp@intel.com/reproduce)
+Patch 1 splits the H-extension code out of kvm.ko into kvm-riscv-h.ko
+and adds kvm_riscv_ops. kvm.ko no longer creates /dev/kvm by itself;
+load kvm-riscv-h.ko or kvm-pvm.ko to get /dev/kvm. Only one backend
+module can be loaded at a time. Patches 2 and 3 add the UAPI header
+and the specification.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new versio=
-n of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221052721.8BQgEnNE-lkp=
-@intel.com/
+Patches 4 and 5 add the shadow MMU and kvm-pvm.ko. Both guest S-mode
+and guest U-mode run in hardware U-mode with two shadow page tables.
+Host kernel PGD slots are aliased with PTE_U=0. The shadow MMU pins
+host pages, uses rmap for mmu_notifier invalidation and dirty-log write
+protection, and supports 2 MiB shadow pages.
 
-All errors (new ones prefixed by >>):
+Patch 6 enables the shared in-kernel AIA in emulated mode and emulates
+S-mode AIA CSRs. Patch 7 adds the host PVCS path. Patches 8 and 9 add
+the guest memory layout and guest PVCS support. Patch 10 adds KVM
+selftests.
 
-   In file included from arch/riscv/kernel/asm-offsets.c:11:
-   In file included from include/linux/ftrace.h:10:
-   In file included from include/linux/trace_recursion.h:5:
-   In file included from include/linux/interrupt.h:11:
-   In file included from include/linux/hardirq.h:11:
-   In file included from ./arch/riscv/include/generated/asm/hardirq.h:1:
-   In file included from include/asm-generic/hardirq.h:17:
-   In file included from include/linux/irq.h:20:
-   In file included from include/linux/io.h:12:
-   In file included from arch/riscv/include/asm/io.h:148:
-   include/asm-generic/io.h:1209:55: warning: performing pointer arithmetic=
- on a null pointer has undefined behavior [-Wnull-pointer-arithmetic]
-    1209 |         return (port > MMIO_UPPER_LIMIT) ? NULL : PCI_IOBASE + p=
-ort;
-         |                                                   ~~~~~~~~~~ ^
-   In file included from arch/riscv/kernel/asm-offsets.c:13:
-   In file included from arch/riscv/include/asm/kvm_host.h:26:
->> arch/riscv/include/asm/kvm_vcpu_sbi_sse.h:55:9: error: use of undeclared=
- identifier 'SBI_ERR_NOT_SUPPORTED'; did you mean 'DEV_DMA_NOT_SUPPORTED'?
-      55 |         return SBI_ERR_NOT_SUPPORTED;
-         |                ^~~~~~~~~~~~~~~~~~~~~
-         |                DEV_DMA_NOT_SUPPORTED
-   include/linux/fwnode.h:24:2: note: 'DEV_DMA_NOT_SUPPORTED' declared here
-      24 |         DEV_DMA_NOT_SUPPORTED,
-         |         ^
-   1 warning and 1 error generated.
-   make[3]: *** [scripts/Makefile.build:185: arch/riscv/kernel/asm-offsets.=
-s] Error 1
-   make[3]: Target 'prepare' not remade because of errors.
-   make[2]: *** [Makefile:1417: prepare0] Error 2
-   make[2]: Target 'prepare' not remade because of errors.
-   make[1]: *** [Makefile:248: __sub-make] Error 2
-   make[1]: Target 'prepare' not remade because of errors.
-   make: *** [Makefile:248: __sub-make] Error 2
-   make: Target 'prepare' not remade because of errors.
+Current limits:
+- The host kernel must use Sv39 paging.
+- Guest RAM is limited to 4 GiB by the Sv39 guest layout.
+- CONFIG_PVM_GUEST disables KVM and KASAN in the guest kernel.
+
+The series is based on Linux 7.4 (87b69755cfd3) with kvm-riscv/next
+(113be58dcf98) applied on top.
+
+Testing
+=======
+
+Tested on QEMU virt with H disabled (h=false, sv48=false, sv57=false):
+- pvm_test, pvm_huge_test, and pvm_race_test pass.
+- Unmodified upstream QEMU 8.2 boots multi-vCPU Linux guests with
+  virtio-blk and virtio-net over the in-kernel AIA.
+- A CONFIG_PVM_GUEST kernel also boots natively without KVM.
+- On an h=true host, kvm-riscv-h.ko runs H-extension guests and handles
+  MMIO read/write exits properly.
+
+Comments and suggestions are welcome.
+
+Thanks,
+Ruoqing
 
 
-vim +55 arch/riscv/include/asm/kvm_vcpu_sbi_sse.h
+Ruoqing He (10):
+  KVM: riscv: Introduce backend operations
+  RISC-V: Add PVM UAPI definitions
+  Documentation: KVM: Add RISC-V PVM specification
+  KVM: riscv: Add PVM shadow MMU
+  KVM: riscv: Introduce PVM backend
+  KVM: riscv: Enable in-kernel AIA for PVM backend
+  KVM: riscv: Add PVCS fast path to PVM backend
+  RISC-V: Add PVM guest memory layout
+  RISC-V: Add PVM guest PVCS support
+  KVM: riscv: Add PVM selftests
 
-    52	=
+ Documentation/virt/kvm/index.rst              |    1 +
+ Documentation/virt/kvm/riscv/index.rst        |   10 +
+ Documentation/virt/kvm/riscv/pvm-spec.rst     |  220 ++
+ MAINTAINERS                                   |    4 +
+ arch/riscv/Kconfig                            |   12 +-
+ arch/riscv/include/asm/fixmap.h               |    7 +-
+ arch/riscv/include/asm/irqflags.h             |   43 +-
+ arch/riscv/include/asm/kvm_aia.h              |    5 +
+ arch/riscv/include/asm/kvm_host.h             |   30 +
+ arch/riscv/include/asm/kvm_riscv_ops.h        |  104 +
+ arch/riscv/include/asm/kvm_types.h            |   15 +
+ arch/riscv/include/asm/page.h                 |    4 +
+ arch/riscv/include/asm/pgtable.h              |   41 +-
+ arch/riscv/include/asm/pvm_pvcs.h             |  102 +
+ arch/riscv/include/asm/tlbflush.h             |   15 +
+ arch/riscv/include/uapi/asm/pvm_para.h        |   87 +
+ arch/riscv/kernel/Makefile                    |    2 +
+ arch/riscv/kernel/asm-offsets.c               |   16 +
+ arch/riscv/kernel/entry.S                     |   10 +
+ arch/riscv/kernel/entry_pvm.S                 |  180 ++
+ arch/riscv/kernel/pvm_guest.c                 |  182 ++
+ arch/riscv/kernel/setup.c                     |    3 +-
+ arch/riscv/kernel/smpboot.c                   |    2 +
+ arch/riscv/kvm/Kconfig                        |   16 +-
+ arch/riscv/kvm/Makefile                       |   77 +-
+ arch/riscv/kvm/aia.c                          |   49 +
+ arch/riscv/kvm/aia_device.c                   |   18 +-
+ arch/riscv/kvm/aia_imsic.c                    |    2 +
+ arch/riscv/kvm/backend.c                      |  630 +++++
+ arch/riscv/kvm/gstage.c                       |    2 +
+ arch/riscv/kvm/h_ops.c                        |   81 +
+ arch/riscv/kvm/h_ops.h                        |   84 +
+ arch/riscv/kvm/isa.c                          |    4 +
+ arch/riscv/kvm/main.c                         |   32 +-
+ arch/riscv/kvm/mmu.c                          |   34 +-
+ arch/riscv/kvm/nacl.c                         |   12 +
+ arch/riscv/kvm/pvm/Kconfig                    |   10 +
+ arch/riscv/kvm/pvm/aia_pvm.c                  |  125 +
+ arch/riscv/kvm/pvm/asm-offsets.c              |   27 +
+ arch/riscv/kvm/pvm/host_mmu.c                 | 2026 +++++++++++++++
+ arch/riscv/kvm/pvm/ops.c                      |  554 ++++
+ arch/riscv/kvm/pvm/pvcs.c                     |  603 +++++
+ arch/riscv/kvm/pvm/pvm.c                      | 2253 +++++++++++++++++
+ arch/riscv/kvm/pvm/pvm.h                      |  330 +++
+ arch/riscv/kvm/pvm/switcher.S                 |  313 +++
+ arch/riscv/kvm/tlb.c                          |    4 +-
+ arch/riscv/kvm/vcpu.c                         |   95 +-
+ arch/riscv/kvm/vcpu_config.c                  |    2 +
+ arch/riscv/kvm/vcpu_exit.c                    |    2 +
+ arch/riscv/kvm/vcpu_fp.c                      |    2 +
+ arch/riscv/kvm/vcpu_insn.c                    |    4 +-
+ arch/riscv/kvm/vcpu_onereg.c                  |    2 +
+ arch/riscv/kvm/vcpu_pmu.c                     |    4 +-
+ arch/riscv/kvm/vcpu_sbi.c                     |    2 +
+ arch/riscv/kvm/vcpu_sbi_base.c                |    2 +
+ arch/riscv/kvm/vcpu_sbi_forward.c             |    2 +
+ arch/riscv/kvm/vcpu_sbi_fwft.c                |    2 +
+ arch/riscv/kvm/vcpu_sbi_hsm.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_pmu.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_replace.c             |    4 +-
+ arch/riscv/kvm/vcpu_sbi_sta.c                 |    2 +
+ arch/riscv/kvm/vcpu_sbi_system.c              |    2 +
+ arch/riscv/kvm/vcpu_sbi_v01.c                 |    8 +-
+ arch/riscv/kvm/vcpu_timer.c                   |    6 +-
+ arch/riscv/kvm/vcpu_vector.c                  |    2 +
+ arch/riscv/kvm/vm.c                           |  182 +-
+ arch/riscv/kvm/vmid.c                         |    2 +
+ arch/riscv/mm/context.c                       |   14 +-
+ arch/riscv/mm/init.c                          |   30 +
+ tools/testing/selftests/kvm/Makefile.kvm      |    3 +
+ .../selftests/kvm/riscv/pvm_huge_test.c       |  316 +++
+ .../selftests/kvm/riscv/pvm_race_test.c       |  735 ++++++
+ tools/testing/selftests/kvm/riscv/pvm_test.c  |  495 ++++
+ virt/kvm/dirty_ring.c                         |    1 +
+ virt/kvm/kvm_main.c                           |   19 +-
+ 75 files changed, 10010 insertions(+), 315 deletions(-)
+ create mode 100644 Documentation/virt/kvm/riscv/index.rst
+ create mode 100644 Documentation/virt/kvm/riscv/pvm-spec.rst
+ create mode 100644 arch/riscv/include/asm/kvm_riscv_ops.h
+ create mode 100644 arch/riscv/include/asm/pvm_pvcs.h
+ create mode 100644 arch/riscv/include/uapi/asm/pvm_para.h
+ create mode 100644 arch/riscv/kernel/entry_pvm.S
+ create mode 100644 arch/riscv/kernel/pvm_guest.c
+ create mode 100644 arch/riscv/kvm/backend.c
+ create mode 100644 arch/riscv/kvm/h_ops.c
+ create mode 100644 arch/riscv/kvm/h_ops.h
+ create mode 100644 arch/riscv/kvm/pvm/Kconfig
+ create mode 100644 arch/riscv/kvm/pvm/aia_pvm.c
+ create mode 100644 arch/riscv/kvm/pvm/asm-offsets.c
+ create mode 100644 arch/riscv/kvm/pvm/host_mmu.c
+ create mode 100644 arch/riscv/kvm/pvm/ops.c
+ create mode 100644 arch/riscv/kvm/pvm/pvcs.c
+ create mode 100644 arch/riscv/kvm/pvm/pvm.c
+ create mode 100644 arch/riscv/kvm/pvm/pvm.h
+ create mode 100644 arch/riscv/kvm/pvm/switcher.S
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_huge_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_race_test.c
+ create mode 100644 tools/testing/selftests/kvm/riscv/pvm_test.c
 
-    53	static inline int kvm_sbi_sse_inject_event(struct kvm_vcpu *vcpu, u3=
-2 event_id)
-    54	{
-  > 55		return SBI_ERR_NOT_SUPPORTED;
-    56	}
-    57	=
+-- 
+2.43.0
 
 
--- =
-
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
--- =
-
+-- 
 kvm-riscv mailing list
 kvm-riscv@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/kvm-riscv
