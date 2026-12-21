@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52194606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FAC606A339
 	for <kvm-riscv@archiver.kernel.org>; Mon, 21 Dec 2026 07:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rw90tBgT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LTfg4Ly4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,24 +13,24 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BdZS/xldUaL8eLfkgSHNNH4HGxkWpgFKVnhvddk0NM0=; b=Rw90tBgTVBWK6Acj1gyBS7X8m2
-	lU+ceT/Jz3CaCPwkXMAa7NeKgyEb94vUvPTqzo/auHXvZdAQGdKNfVZC+AP0wjMFSO6NOe3co6FFC
-	qr6pgtb0KV9vF/vcCmkW92gq1HfUpTYOBjcfk1RPxt1yM/QWFZbUayWPfUBjC83z5nJRkVvn7b4GM
-	xkx6cJj0BBrQosd04/7xQ1Ob9HX2vW6JGgqyVd57ON6Rml2F8kaW7P5eqhcYmnzOMrXPwuKSrku8d
-	ijDt0unorU5jJjVYFxYryieFA8CCluyGZfuj9XGjMJGU4qx+eu4gn/6cHdhrLR1Y9yCIEZS1iSCHb
-	SR1sshhw==;
+	bh=rtTNmAzTPNJtI2C6wW5kq+e9fnks3bPCAN3B8ffp6rA=; b=LTfg4Ly43MgrxIxq/s//lMHf2W
+	92ITVP82n4qdkJVG10K3fHWC5KhYwPt4nSGX0KHkYx6bl4a19hLw+hM7bzNndi3GG2772LRb2OsmM
+	hMqJe0eicIxommU5+NdjKudDaIoA1nuVviglk60IPLU8mYbAVcf4iMqGumGKNvLRr7uXdZv/ZBWPu
+	Ob7L1pqmfhslJhWnW8HaWgfjUr3VHufiYvXGCEkQkBJj/qfXWbwKZ3Wz2G4DbURt2LseTuc2uskCP
+	AzISJoPY8+CHyrlbZbL4S2uIScMqFdK9f/iG+nPOvOojlDK3Y4BPEswqGb6+AfFAbu0Vwyl14V0hs
+	7JYRFoQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXxp-00000007M0d-0BLz;
+	id 1xfXxp-00000007M16-1ZfG;
 	Mon, 21 Dec 2026 07:37:45 +0000
-Received: from out198-24.us.a.mail.aliyun.com ([47.90.198.24])
+Received: from out28-121.mail.aliyun.com ([115.124.28.121])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXxi-00000007Lur-1D4K;
-	Mon, 21 Dec 2026 07:37:40 +0000
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0085465-0.000253743-0.9912;FP=7373347013991711421|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxOS_1797838652;
-Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxOS_1797838652 cluster:ay29)
+	id 1xfXxi-00000007LvO-1oBV;
+	Mon, 21 Dec 2026 07:37:41 +0000
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.06893431|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0179348-0.00206963-0.979996;FP=10905204238433801451|4|2|7|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=ruoqing.he@lingcage.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kSknxQU_1797838654;
+Received: from ubuntu..(mailfrom:ruoqing.he@lingcage.com fp:SMTPD_---.kSknxQU_1797838654 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 15:37:33 +0800
+          Mon, 21 Dec 2026 15:37:34 +0800
 From: Ruoqing He <ruoqing.he@lingcage.com>
 To: kvm-riscv@lists.infradead.org
 Cc: kvm@vger.kernel.org,
@@ -40,17 +40,17 @@ Cc: kvm@vger.kernel.org,
 	palmer@dabbelt.com,
 	andrew.jones@linux.dev,
 	Ruoqing He <ruoqing.he@lingcage.com>
-Subject: [RFC PATCH 06/10] KVM: riscv: Enable in-kernel AIA for PVM backend
-Date: Mon, 21 Dec 2026 07:36:41 +0000
-Message-ID: <20261221073645.3768556-7-ruoqing.he@lingcage.com>
+Subject: [RFC PATCH 09/10] RISC-V: Add PVM guest PVCS support
+Date: Mon, 21 Dec 2026 07:36:44 +0000
+Message-ID: <20261221073645.3768556-10-ruoqing.he@lingcage.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
 References: <20261221073645.3768556-1-ruoqing.he@lingcage.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_233738_692234_BDA6AAA3 
-X-CRM114-Status: GOOD (  23.28  )
+X-CRM114-CacheID: sfid-20261220_233738_895990_7436BD98 
+X-CRM114-Status: GOOD (  22.10  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -64,338 +64,826 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Register the shared in-kernel AIA in emulated mode on PVM hosts, as
-there are no guest external interrupt files without the H extension. Let
-AIA AUTO mode fall back to EMUL when no HGEIs are available. Emulate
-S-mode AIA CSRs so guests can use APLIC and IMSIC.
+Register a per-CPU PVCS page at boot and secondary CPU bringup, and hook
+ret_from_exception to return through PVCS. Interrupt flags are handled
+in shared PVCS memory without hypercalls. Event entry, return,
+page-granular TLB invalidation, full TLB flushes, and satp switches use
+PVCS entries and hypercalls inside KVM_RUN without exiting to the VMM.
 
 Signed-off-by: Ruoqing He <ruoqing.he@lingcage.com>
 ---
- arch/riscv/include/asm/kvm_aia.h |   5 ++
- arch/riscv/kvm/Makefile          |   1 +
- arch/riscv/kvm/aia.c             |  28 +++++++
- arch/riscv/kvm/aia_device.c      |  10 ++-
- arch/riscv/kvm/pvm/aia_pvm.c     | 125 +++++++++++++++++++++++++++++++
- arch/riscv/kvm/pvm/pvm.c         |  33 +++++++-
- arch/riscv/kvm/pvm/pvm.h         |   3 +
- 7 files changed, 202 insertions(+), 3 deletions(-)
- create mode 100644 arch/riscv/kvm/pvm/aia_pvm.c
+ MAINTAINERS                       |   2 +
+ arch/riscv/include/asm/irqflags.h |  43 ++++++-
+ arch/riscv/include/asm/pvm_pvcs.h | 102 +++++++++++++++++
+ arch/riscv/include/asm/tlbflush.h |  15 +++
+ arch/riscv/kernel/Makefile        |   2 +
+ arch/riscv/kernel/asm-offsets.c   |  16 +++
+ arch/riscv/kernel/entry.S         |  10 ++
+ arch/riscv/kernel/entry_pvm.S     | 180 +++++++++++++++++++++++++++++
+ arch/riscv/kernel/pvm_guest.c     | 182 ++++++++++++++++++++++++++++++
+ arch/riscv/kernel/setup.c         |   3 +-
+ arch/riscv/kernel/smpboot.c       |   2 +
+ arch/riscv/mm/context.c           |  14 ++-
+ 12 files changed, 565 insertions(+), 6 deletions(-)
+ create mode 100644 arch/riscv/include/asm/pvm_pvcs.h
+ create mode 100644 arch/riscv/kernel/entry_pvm.S
+ create mode 100644 arch/riscv/kernel/pvm_guest.c
 
-diff --git a/arch/riscv/include/asm/kvm_aia.h b/arch/riscv/include/asm/kvm_aia.h
-index 4b3a8ff763..6183cf79ea 100644
---- a/arch/riscv/include/asm/kvm_aia.h
-+++ b/arch/riscv/include/asm/kvm_aia.h
-@@ -176,5 +176,10 @@ void kvm_riscv_aia_enable(void);
- void kvm_riscv_aia_disable(void);
- int kvm_riscv_aia_init(void);
- void kvm_riscv_aia_exit(void);
-+int kvm_riscv_aia_pvm_register(void);
-+void kvm_riscv_aia_pvm_unregister(void);
-+DECLARE_STATIC_KEY_FALSE(kvm_riscv_aia_sw_only);
-+#define kvm_riscv_aia_sw_only_enabled() \
-+	static_branch_unlikely(&kvm_riscv_aia_sw_only)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 06176e966d..57a09d9d79 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14733,8 +14733,10 @@ S:	Maintained
+ T:	git https://github.com/kvm-riscv/linux.git riscv_kvm_next
+ F:	Documentation/virt/kvm/riscv/
+ F:	arch/riscv/include/asm/kvm*
++F:	arch/riscv/include/asm/pvm_pvcs.h
+ F:	arch/riscv/include/uapi/asm/kvm*
+ F:	arch/riscv/include/uapi/asm/pvm*.h
++F:	arch/riscv/kernel/*pvm*
+ F:	arch/riscv/kvm/
+ F:	tools/testing/selftests/kvm/*/riscv/
+ F:	tools/testing/selftests/kvm/riscv/
+diff --git a/arch/riscv/include/asm/irqflags.h b/arch/riscv/include/asm/irqflags.h
+index 6fd8cbfcfc..7b0f6203b2 100644
+--- a/arch/riscv/include/asm/irqflags.h
++++ b/arch/riscv/include/asm/irqflags.h
+@@ -3,33 +3,57 @@
+  * Copyright (C) 2012 Regents of the University of California
+  */
  
- #endif
-diff --git a/arch/riscv/kvm/Makefile b/arch/riscv/kvm/Makefile
-index 5680977a0f..28d87da85b 100644
---- a/arch/riscv/kvm/Makefile
-+++ b/arch/riscv/kvm/Makefile
-@@ -51,6 +51,7 @@ obj-$(CONFIG_KVM_PVM) += kvm-pvm.o
+-
+ #ifndef _ASM_RISCV_IRQFLAGS_H
+ #define _ASM_RISCV_IRQFLAGS_H
  
- kvm-pvm-y += pvm/ops.o
- kvm-pvm-y += pvm/pvm.o
-+kvm-pvm-y += pvm/aia_pvm.o
- kvm-pvm-y += pvm/host_mmu.o
- kvm-pvm-y += pvm/switcher.o
+ #include <asm/csr.h>
++#include <asm/pvm_pvcs.h>
  
-diff --git a/arch/riscv/kvm/aia.c b/arch/riscv/kvm/aia.c
-index 82d4c66635..08ebbfd3a5 100644
---- a/arch/riscv/kvm/aia.c
-+++ b/arch/riscv/kvm/aia.c
-@@ -35,6 +35,7 @@ EXPORT_SYMBOL_GPL(kvm_riscv_aia_nr_hgei);
- unsigned int kvm_riscv_aia_max_ids;
- DEFINE_STATIC_KEY_FALSE(kvm_riscv_aia_available);
- EXPORT_SYMBOL_GPL(kvm_riscv_aia_available);
-+DEFINE_STATIC_KEY_FALSE(kvm_riscv_aia_sw_only);
- 
- static inline unsigned long aia_hvictl_value(bool ext_irq_pending)
+ /* read interrupt enabled status */
+ static inline unsigned long arch_local_save_flags(void)
  {
-@@ -781,4 +782,31 @@ void kvm_riscv_aia_exit(void)
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available)) {
++		unsigned long fl;
++
++		if (pvm_pvcs_save_flags(&fl))
++			return fl;
++	}
++#endif
+ 	return csr_read(CSR_STATUS);
  }
- EXPORT_SYMBOL_GPL(kvm_riscv_aia_exit);
  
-+int kvm_riscv_aia_pvm_register(void)
-+{
-+	int rc;
-+
-+	/* Pure software AIA (EMUL mode): no HGEI hardware files on PVM hosts */
-+	atomic_set(&kvm_riscv_aia_nr_hgei, 0);
-+	kvm_riscv_aia_max_ids = IMSIC_MAX_ID;
-+
-+	rc = kvm_register_device_ops(&kvm_riscv_aia_device_ops,
-+				     KVM_DEV_TYPE_RISCV_AIA);
-+	if (rc)
-+		return rc;
-+	static_branch_enable(&kvm_riscv_aia_available);
-+	static_branch_enable(&kvm_riscv_aia_sw_only);
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(kvm_riscv_aia_pvm_register);
-+
-+void kvm_riscv_aia_pvm_unregister(void)
-+{
-+	if (!kvm_riscv_aia_available())
+ /* unconditionally enable interrupts */
+ static inline void arch_local_irq_enable(void)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_irq_enable())
 +		return;
-+	kvm_unregister_device_ops(KVM_DEV_TYPE_RISCV_AIA);
-+	static_branch_disable(&kvm_riscv_aia_sw_only);
-+	static_branch_disable(&kvm_riscv_aia_available);
-+}
-+EXPORT_SYMBOL_GPL(kvm_riscv_aia_pvm_unregister);
++#endif
+ 	csr_set(CSR_STATUS, SR_IE);
+ }
  
-diff --git a/arch/riscv/kvm/aia_device.c b/arch/riscv/kvm/aia_device.c
-index 5e88fb9ae5..f67b79b4c2 100644
---- a/arch/riscv/kvm/aia_device.c
-+++ b/arch/riscv/kvm/aia_device.c
-@@ -25,7 +25,7 @@ static int aia_create(struct kvm_device *dev, u32 type)
- 	if (irqchip_in_kernel(kvm))
- 		return -EEXIST;
+ /* unconditionally disable interrupts */
+ static inline void arch_local_irq_disable(void)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_irq_disable())
++		return;
++#endif
+ 	csr_clear(CSR_STATUS, SR_IE);
+ }
  
--	if (kvm_riscv_isa_check_host(SSAIA))
-+	if (!kvm_riscv_aia_sw_only_enabled() && kvm_riscv_isa_check_host(SSAIA))
- 		return -ENODEV;
+ /* get status and disable interrupts */
+ static inline unsigned long arch_local_irq_save(void)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available)) {
++		unsigned long flags;
++
++		if (pvm_pvcs_irq_save(&flags))
++			return flags;
++	}
++#endif
+ 	return csr_read_clear(CSR_STATUS, SR_IE);
+ }
  
- 	ret = -EBUSY;
-@@ -65,8 +65,14 @@ static int aia_config(struct kvm *kvm, unsigned long type,
- 			switch (*nr) {
- 			case KVM_DEV_RISCV_AIA_MODE_EMUL:
- 				break;
--			case KVM_DEV_RISCV_AIA_MODE_HWACCEL:
- 			case KVM_DEV_RISCV_AIA_MODE_AUTO:
-+				/* Fall back to EMUL if no guest external interrupts exist */
-+				if (!atomic_read(&kvm_riscv_aia_nr_hgei)) {
-+					*nr = KVM_DEV_RISCV_AIA_MODE_EMUL;
-+					break;
-+				}
-+				fallthrough;
-+			case KVM_DEV_RISCV_AIA_MODE_HWACCEL:
- 				/*
- 				 * HW Acceleration and Auto modes only
- 				 * supported on host with non-zero guest
-diff --git a/arch/riscv/kvm/pvm/aia_pvm.c b/arch/riscv/kvm/pvm/aia_pvm.c
+@@ -42,12 +66,29 @@ static inline int arch_irqs_disabled_flags(unsigned long flags)
+ /* test hardware interrupt enable bit */
+ static inline int arch_irqs_disabled(void)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available)) {
++		int ret = pvm_pvcs_irqs_disabled();
++
++		if (ret >= 0)
++			return ret;
++	}
++#endif
+ 	return arch_irqs_disabled_flags(arch_local_save_flags());
+ }
+ 
+ /* set interrupt enabled status */
+ static inline void arch_local_irq_restore(unsigned long flags)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available)) {
++		if (flags & SR_IE)
++			arch_local_irq_enable();
++		else
++			arch_local_irq_disable();
++		return;
++	}
++#endif
+ 	csr_set(CSR_STATUS, flags & SR_IE);
+ }
+ 
+diff --git a/arch/riscv/include/asm/pvm_pvcs.h b/arch/riscv/include/asm/pvm_pvcs.h
 new file mode 100644
-index 0000000000..8adac8167e
+index 0000000000..f0e6ecebd4
 --- /dev/null
-+++ b/arch/riscv/kvm/pvm/aia_pvm.c
-@@ -0,0 +1,125 @@
++++ b/arch/riscv/include/asm/pvm_pvcs.h
+@@ -0,0 +1,102 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _ASM_RISCV_PVM_PVCS_H
++#define _ASM_RISCV_PVM_PVCS_H
++
++#ifdef CONFIG_PVM_GUEST
++#include <linux/types.h>
++#include <linux/compiler.h>
++#include <asm/csr.h>
++#include <uapi/asm/pvm_para.h>
++
++static inline unsigned long pvm_hypercall0(unsigned long nr)
++{
++	register unsigned long a7 __asm__("a7") = nr;
++	register unsigned long a0 __asm__("a0");
++	register unsigned long a1 __asm__("a1");
++	__asm__ volatile("ecall" : "=r"(a0), "=r"(a1) : "r"(a7) : "memory");
++	return a0;
++}
++
++static inline unsigned long pvm_hypercall1(unsigned long nr, unsigned long arg0)
++{
++	register unsigned long a7 __asm__("a7") = nr;
++	register unsigned long a0 __asm__("a0") = arg0;
++	register unsigned long a1 __asm__("a1");
++	__asm__ volatile("ecall" : "+r"(a0), "=r"(a1) : "r"(a7) : "memory");
++	return a0;
++}
++
++static inline unsigned long pvm_hypercall2(unsigned long nr, unsigned long arg0,
++					   unsigned long arg1)
++{
++	register unsigned long a7 __asm__("a7") = nr;
++	register unsigned long a0 __asm__("a0") = arg0;
++	register unsigned long a1 __asm__("a1") = arg1;
++	__asm__ volatile("ecall" : "+r"(a0), "+r"(a1) : "r"(a7) : "memory");
++	return a0;
++}
++
++/*
++ * Probe for a PVM host with ecall(PVM_HC_FEATURES). U-mode cannot read
++ * sstatus.SPP to detect its privilege level. PVM_HC_FEATURES lies outside
++ * the allocated SBI EID ranges, so M-mode firmware returns
++ * SBI_ERR_NOT_SUPPORTED, as does a native S-mode kernel.
++ */
++static inline bool pvm_detect(void)
++{
++	return pvm_hypercall0(PVM_HC_FEATURES) == PVM_RISCV_MAGIC;
++}
++
++extern bool pvm_pvcs_available;
++bool pvm_pvcs_cpu_active(void);
++struct pvm_riscv_vcpu_struct *pvm_pvcs(void);
++int pvm_pvcs_irq_enable(void);
++bool pvm_pvcs_irq_disable(void);
++int pvm_pvcs_save_flags(unsigned long *flags);
++bool pvm_pvcs_irq_save(unsigned long *flags);
++int pvm_pvcs_irqs_disabled(void);
++extern char pvm_event_entry[];
++extern char pvm_syscall_entry[];
++void pvm_guest_init(void);
++void pvm_cpu_init(unsigned int cpu);
++
++static inline void pvm_pvcs_fence(void)
++{
++	__asm__ __volatile__ ("fence rw, rw" : : : "memory");
++}
++
++static inline void pvm_write_satp(unsigned long satp)
++{
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
++		pvm_hypercall2(PVM_HC_LOAD_PGTBL, PVM_LOAD_PGTBL_FLAGS_TLB, satp);
++	else
++		csr_write(CSR_SATP, satp);
++}
++
++static inline void pvm_local_flush_tlb_all(void)
++{
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
++		pvm_hypercall0(PVM_HC_TLB_FLUSH);
++	else
++		__asm__ __volatile__ ("sfence.vma" : : : "memory");
++}
++
++static inline void pvm_local_flush_tlb_page(unsigned long addr)
++{
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active())
++		pvm_hypercall1(PVM_HC_TLB_INVLPG, addr);
++	else
++		__asm__ __volatile__ ("sfence.vma %0" : : "r" (addr) : "memory");
++}
++#else
++#include <asm/csr.h>
++static inline bool pvm_detect(void) { return false; }
++static inline void pvm_guest_init(void) {}
++static inline void pvm_cpu_init(unsigned int cpu) {}
++static inline void pvm_write_satp(unsigned long satp)
++{
++	csr_write(CSR_SATP, satp);
++}
++#endif
++
++#endif /* _ASM_RISCV_PVM_PVCS_H */
+diff --git a/arch/riscv/include/asm/tlbflush.h b/arch/riscv/include/asm/tlbflush.h
+index 9636d07fe9..8e9d5d980f 100644
+--- a/arch/riscv/include/asm/tlbflush.h
++++ b/arch/riscv/include/asm/tlbflush.h
+@@ -10,6 +10,9 @@
+ #include <linux/mm_types.h>
+ #include <asm/smp.h>
+ #include <asm/errata_list.h>
++#ifdef CONFIG_PVM_GUEST
++#include <asm/pvm_pvcs.h>
++#endif
+ 
+ #define FLUSH_TLB_MAX_SIZE      ((unsigned long)-1)
+ #define FLUSH_TLB_NO_ASID       ((unsigned long)-1)
+@@ -40,6 +43,12 @@ static inline void local_sinval_vma(unsigned long vma, unsigned long asid)
+ 
+ static inline void local_flush_tlb_all(void)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()) {
++		pvm_local_flush_tlb_all();
++		return;
++	}
++#endif
+ 	__asm__ __volatile__ ("sfence.vma" : : : "memory");
+ }
+ 
+@@ -54,6 +63,12 @@ static inline void local_flush_tlb_all_asid(unsigned long asid)
+ /* Flush one page from local TLB */
+ static inline void local_flush_tlb_page(unsigned long addr)
+ {
++#ifdef CONFIG_PVM_GUEST
++	if (READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()) {
++		pvm_local_flush_tlb_page(addr);
++		return;
++	}
++#endif
+ 	ALT_SFENCE_VMA_ADDR(addr);
+ }
+ 
+diff --git a/arch/riscv/kernel/Makefile b/arch/riscv/kernel/Makefile
+index f54c336bf5..e1cdb60500 100644
+--- a/arch/riscv/kernel/Makefile
++++ b/arch/riscv/kernel/Makefile
+@@ -131,3 +131,5 @@ obj-$(CONFIG_GENERIC_CPU_VULNERABILITIES) += bugs.o
+ obj-$(CONFIG_RISCV_USER_CFI) += usercfi.o
+ 
+ obj-$(CONFIG_RISCV_ISA_SSQOSID) += qos.o
++
++obj-$(CONFIG_PVM_GUEST)	+= pvm_guest.o entry_pvm.o
+diff --git a/arch/riscv/kernel/asm-offsets.c b/arch/riscv/kernel/asm-offsets.c
+index a75f0cfea1..f9889d18fa 100644
+--- a/arch/riscv/kernel/asm-offsets.c
++++ b/arch/riscv/kernel/asm-offsets.c
+@@ -6,6 +6,7 @@
+ #define COMPILE_OFFSETS
+ 
+ #include <linux/kbuild.h>
++#include <uapi/asm/pvm_para.h>
+ #include <linux/mm.h>
+ #include <linux/sched.h>
+ #include <linux/ftrace.h>
+@@ -539,4 +540,19 @@ void asm_offsets(void)
+ 	DEFINE(SBI_FWFT_SHADOW_STACK, SBI_FWFT_SHADOW_STACK);
+ 	DEFINE(SBI_FWFT_SET_FLAG_LOCK, SBI_FWFT_SET_FLAG_LOCK);
+ #endif
++
++#ifdef CONFIG_PVM_GUEST
++	OFFSET(PVCS_EVENT_FLAGS, pvm_riscv_vcpu_struct, event_flags);
++	OFFSET(PVCS_SEPC, pvm_riscv_vcpu_struct, sepc);
++	OFFSET(PVCS_SSTATUS, pvm_riscv_vcpu_struct, sstatus);
++	OFFSET(PVCS_SP, pvm_riscv_vcpu_struct, sp);
++	OFFSET(PVCS_TP, pvm_riscv_vcpu_struct, tp);
++	OFFSET(PVCS_RA, pvm_riscv_vcpu_struct, ra);
++	OFFSET(PVCS_GP, pvm_riscv_vcpu_struct, gp);
++	OFFSET(PVCS_T0, pvm_riscv_vcpu_struct, t0);
++	OFFSET(PVCS_A0, pvm_riscv_vcpu_struct, a0);
++	OFFSET(PVCS_S0, pvm_riscv_vcpu_struct, s0);
++	OFFSET(PVCS_KERNEL_SP, pvm_riscv_vcpu_struct, kernel_sp);
++	OFFSET(PVCS_KERNEL_TP, pvm_riscv_vcpu_struct, kernel_tp);
++#endif
+ }
+diff --git a/arch/riscv/kernel/entry.S b/arch/riscv/kernel/entry.S
+index 628b85e391..086a41c93a 100644
+--- a/arch/riscv/kernel/entry.S
++++ b/arch/riscv/kernel/entry.S
+@@ -210,6 +210,7 @@ SYM_CODE_START(handle_exception)
+ 	/* Load the kernel shadow call stack pointer if coming from userspace */
+ 	scs_load_current_if_from_user s1, s5
+ 
++SYM_CODE_START(pvm_handle_exception_common)
+ #ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
+ 	move a0, sp
+ 	call riscv_v_context_nesting_start
+@@ -250,6 +251,15 @@ ASM_NOKPROBE(handle_exception)
+  *  - ret_from_fork
+  */
+ SYM_CODE_START_NOALIGN(ret_from_exception)
++#ifdef CONFIG_PVM_GUEST
++	lw t0, TASK_TI_CPU_NUM(tp)
++	la t1, pvm_pvcs_actives
++	add t1, t1, t0
++	lbu t0, 0(t1)
++	beqz t0, 991f
++	tail pvm_ret_from_exception
++991:
++#endif
+ 	REG_L s0, PT_STATUS(sp)
+ #ifdef CONFIG_RISCV_M_MODE
+ 	/* the MPP value is too large to be used as an immediate arg for addi */
+diff --git a/arch/riscv/kernel/entry_pvm.S b/arch/riscv/kernel/entry_pvm.S
+new file mode 100644
+index 0000000000..76e0b3538a
+--- /dev/null
++++ b/arch/riscv/kernel/entry_pvm.S
+@@ -0,0 +1,180 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * RISC-V PVM PVCS event entries and return path.
++ *
++ * The hypervisor has already built a standard struct pt_regs on the guest
++ * kernel stack (pvcs->kernel_sp for user-origin events, interrupted sp for
++ * supervisor-origin events) and masked PVCS IF.
++ */
++#include <linux/linkage.h>
++#include <asm/asm.h>
++#include <asm/csr.h>
++#include <asm/asm-offsets.h>
++#include <asm/scs.h>
++#include <uapi/asm/pvm_para.h>
++
++/* PVCS_* offsets are generated from asm-offsets.c */
++
++	.section .irqentry.text, "ax"
++	.option push
++	.option norelax
++	.option norvc
++	.align 6
++SYM_CODE_START(pvm_syscall_entry)
++	j .Lpvm_from_user
++	.align 6
++SYM_CODE_START(pvm_event_entry)
++.Lpvm_from_user:
++	nop
++	load_global_pointer
++	scs_load_current
++	REG_L t0, PT_SP(sp)
++	REG_S t0, TASK_TI_USER_SP(tp)
++	REG_L s4, PT_CAUSE(sp)
++	tail pvm_handle_exception_common
++
++	. = pvm_event_entry + PVM_EVENT_ENTRY_SUP_OFFSET
++SYM_CODE_START(pvm_sup_event_entry)
++	load_global_pointer
++	REG_L s4, PT_CAUSE(sp)
++	/* Kernel page fault: flush shadow TLB in case a vmalloc mapping appeared */
++	li t0, 12
++	beq s4, t0, .Lpvm_sup_pf
++	li t0, 13
++	beq s4, t0, .Lpvm_sup_pf
++	li t0, 15
++	beq s4, t0, .Lpvm_sup_pf
++	tail pvm_handle_exception_common
++.Lpvm_sup_pf:
++	REG_L t0, PT_BADADDR(sp)
++	bltz t0, 1f
++	tail pvm_handle_exception_common
++1:
++	li a7, PVM_HC_TLB_FLUSH
++	ecall
++	REG_L s4, PT_CAUSE(sp)
++	tail pvm_handle_exception_common
++SYM_CODE_END(pvm_sup_event_entry)
++
++/*
++ * Called from ret_from_exception when pvm_pvcs_actives[cpu] is set.
++ * All GPRs are saved in pt_regs(sp).
++ */
++SYM_CODE_START_NOALIGN(pvm_ret_from_exception)
++	REG_L s0, PT_STATUS(sp)
++	andi s0, s0, SR_SPP
++	bnez s0, .Lpvm_ret_sup
++
++	/* Return to PVM user mode via PVCS + PVM_HC_ERETU. */
++#ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
++	move a0, sp
++	call riscv_v_context_nesting_end
++#endif
++#ifdef CONFIG_KSTACK_ERASE
++	call stackleak_erase_on_task_stack
++#endif
++	addi t0, sp, PT_SIZE_ON_STACK
++	REG_S t0, TASK_TI_KERNEL_SP(tp)
++	scs_save_current
++	addi t0, sp, PT_SIZE_ON_STACK
++
++	lw t2, TASK_TI_CPU_NUM(tp)
++	slli t2, t2, 3
++	la t1, pvm_pvcs_vas
++	add t1, t1, t2
++	ld t1, 0(t1)
++	sd tp, PVCS_KERNEL_TP(t1)
++	sd t0, PVCS_KERNEL_SP(t1)
++
++	REG_L a2, PT_EPC(sp)
++
++	sd a2, PVCS_SEPC(t1)
++	REG_L t0, PT_STATUS(sp)
++	sd t0, PVCS_SSTATUS(t1)
++	REG_L t0, PT_SP(sp)
++	sd t0, PVCS_SP(t1)
++	REG_L t0, PT_TP(sp)
++	sd t0, PVCS_TP(t1)
++	REG_L t0, PT_RA(sp)
++	sd t0, PVCS_RA(t1)
++	REG_L t0, PT_GP(sp)
++	sd t0, PVCS_GP(t1)
++	REG_L t0, PT_T0(sp)
++	sd t0, (PVCS_T0 + 0)(t1)
++	REG_L t0, PT_T1(sp)
++	sd t0, (PVCS_T0 + 8)(t1)
++	REG_L t0, PT_T2(sp)
++	sd t0, (PVCS_T0 + 16)(t1)
++	REG_L t0, PT_T3(sp)
++	sd t0, (PVCS_T0 + 24)(t1)
++	REG_L t0, PT_T4(sp)
++	sd t0, (PVCS_T0 + 32)(t1)
++	REG_L t0, PT_T5(sp)
++	sd t0, (PVCS_T0 + 40)(t1)
++	REG_L t0, PT_T6(sp)
++	sd t0, (PVCS_T0 + 48)(t1)
++	REG_L t0, PT_A0(sp)
++	sd t0, (PVCS_A0 + 0)(t1)
++	REG_L t0, PT_A1(sp)
++	sd t0, (PVCS_A0 + 8)(t1)
++	REG_L t0, PT_A2(sp)
++	sd t0, (PVCS_A0 + 16)(t1)
++	REG_L t0, PT_A3(sp)
++	sd t0, (PVCS_A0 + 24)(t1)
++	REG_L t0, PT_A4(sp)
++	sd t0, (PVCS_A0 + 32)(t1)
++	REG_L t0, PT_A5(sp)
++	sd t0, (PVCS_A0 + 40)(t1)
++	REG_L t0, PT_A6(sp)
++	sd t0, (PVCS_A0 + 48)(t1)
++	REG_L t0, PT_A7(sp)
++	sd t0, (PVCS_A0 + 56)(t1)
++	REG_L t0, PT_S0(sp)
++	sd t0, (PVCS_S0 + 0)(t1)
++	REG_L t0, PT_S1(sp)
++	sd t0, (PVCS_S0 + 8)(t1)
++	REG_L t0, PT_S2(sp)
++	sd t0, (PVCS_S0 + 16)(t1)
++	REG_L t0, PT_S3(sp)
++	sd t0, (PVCS_S0 + 24)(t1)
++	REG_L t0, PT_S4(sp)
++	sd t0, (PVCS_S0 + 32)(t1)
++	REG_L t0, PT_S5(sp)
++	sd t0, (PVCS_S0 + 40)(t1)
++	REG_L t0, PT_S6(sp)
++	sd t0, (PVCS_S0 + 48)(t1)
++	REG_L t0, PT_S7(sp)
++	sd t0, (PVCS_S0 + 56)(t1)
++	REG_L t0, PT_S8(sp)
++	sd t0, (PVCS_S0 + 64)(t1)
++	REG_L t0, PT_S9(sp)
++	sd t0, (PVCS_S0 + 72)(t1)
++	REG_L t0, PT_S10(sp)
++	sd t0, (PVCS_S0 + 80)(t1)
++	REG_L t0, PT_S11(sp)
++	sd t0, (PVCS_S0 + 88)(t1)
++
++	/*
++	 * Keep PVCS IF masked until PVM_HC_ERETU: the hypervisor switches to
++	 * user mode, sets IF and delivers any pending interrupt atomically as
++	 * a user-origin event. Enabling IF before ERETU would allow an IRQ to
++	 * preempt or migrate this task while its user registers reside in the
++	 * per-CPU PVCS page rather than in pt_regs on its own kernel stack.
++	 */
++	fence rw, rw
++	li a7, PVM_HC_ERETU
++	ecall
++1:	j 1b
++
++.Lpvm_ret_sup:
++#ifdef CONFIG_RISCV_ISA_V_PREEMPTIVE
++	move a0, sp
++	call riscv_v_context_nesting_end
++#endif
++	mv a0, sp
++	li a7, PVM_HC_SRET
++	ecall
++1:	j 1b
++SYM_CODE_END(pvm_ret_from_exception)
++
++	.option pop
+diff --git a/arch/riscv/kernel/pvm_guest.c b/arch/riscv/kernel/pvm_guest.c
+new file mode 100644
+index 0000000000..59e36a4fe6
+--- /dev/null
++++ b/arch/riscv/kernel/pvm_guest.c
+@@ -0,0 +1,182 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * KVM: RISC-V/PVM: S-mode AIA v1.0 CSR virtualization over the in-kernel
-+ * AIA device model (APLIC + emulated IMSIC).
-+ * Guest S-mode uses ratified AIA v1.0 siselect/sireg/stopei/stopi CSRs;
-+ * kvm-pvm.ko emulates them atomically against the per-vCPU software IMSIC
-+ * file and mirrors IRQ_VS_EXT into virtual sip.SEIP (cause 9, matching
-+ * hvictl.IID=9 on H-extension hosts).
++ * RISC-V PVM guest paravirtualization: per-CPU PVCS setup.
 + */
-+#include <linux/kvm_host.h>
-+#include <linux/irqchip/riscv-imsic.h>
-+#include <asm/kvm_vcpu_insn.h>
-+#include "pvm.h"
++#include <linux/init.h>
++#include <linux/memblock.h>
++#include <linux/printk.h>
++#include <linux/cpumask.h>
++#include <linux/percpu.h>
++#include <linux/preempt.h>
++#include <linux/pgtable.h>
++#include <asm/fixmap.h>
++#include <uapi/asm/pvm_para.h>
++#include <linux/export.h>
++#include <asm/pvm_pvcs.h>
 +
-+#define PVM_CSR_SISELECT	0x150
-+#define PVM_CSR_SIREG		0x151
-+#define PVM_CSR_STOPEI		0x15c
-+#define PVM_CSR_STOPI		0xdb0
++static bool pvm_disabled;
++static bool pvm_detected;
 +
-+bool pvm_aia_is_csr(int csr)
++static int __init pvm_nopvcs_setup(char *str)
 +{
-+	return csr == PVM_CSR_SISELECT || csr == PVM_CSR_SIREG ||
-+	       csr == PVM_CSR_STOPEI || csr == PVM_CSR_STOPI;
++	pvm_disabled = true;
++	return 1;
 +}
++early_param("nopvcs", pvm_nopvcs_setup);
 +
-+static int pvm_aia_sireg_rmw(struct vcpu_pvm *v, unsigned long *old,
-+			     unsigned long new_val, unsigned long wr_mask)
++bool pvm_pvcs_available __ro_after_init;
++u8 pvm_pvcs_actives[NR_CPUS];
++unsigned long pvm_pvcs_vas[NR_CPUS];
++
++bool pvm_pvcs_cpu_active(void)
 +{
-+	unsigned long isel = v->vcpu.arch.aia_context.guest_csr.vsiselect & ISELECT_MASK;
-+	int rc;
-+
-+	/*
-+	 * Major interrupt priority array iprio0..iprio15: default priorities (read-only 0).
-+	 * On RV64, odd iprio indices are reserved and must raise #ILL.
-+	 */
-+	if (isel >= ISELECT_IPRIO0 && isel <= ISELECT_IPRIO15) {
-+#ifndef CONFIG_32BIT
-+		if (isel & 1)
-+			return -EINVAL;
-+#endif
-+		*old = 0;
-+		return 0;
-+	}
-+
-+	/* IMSIC indirect registers: eidelivery(0x70), eithreshold(0x72), eip0..63, eie0..63 */
-+	if (isel == IMSIC_EIDELIVERY || isel == IMSIC_EITHRESHOLD ||
-+	    (isel >= IMSIC_EIP0 && isel <= IMSIC_LAST)) {
-+		rc = kvm_pvm_aia_rmw_imsic(&v->vcpu, isel, old, new_val, wr_mask);
-+		return (rc == KVM_INSN_CONTINUE_NEXT_SEPC) ? 0 : -EINVAL;
-+	}
-+
-+	/* Reserved IMSIC indirect range 0x71 and 0x73..0x7f: read 0, ignore writes */
-+	if (isel == 0x71 || (isel >= 0x73 && isel <= 0x7f)) {
-+		*old = 0;
-+		return 0;
-+	}
-+	return -EINVAL;
-+}
-+
-+static int pvm_aia_topei_rmw(struct vcpu_pvm *v, unsigned long *old,
-+			     unsigned long wr_mask)
-+{
-+	unsigned long topei = 0;
-+	int rc;
-+
-+	/*
-+	 * Per AIA v1.0, stopei reads/clears the IMSIC top pending-and-enabled IID
-+	 * independently of eidelivery and sie.SEIE. A write clears the pending bit
-+	 * of the reported IID (EOI).
-+	 */
-+	rc = kvm_pvm_aia_rmw_imsic(&v->vcpu, KVM_RISCV_AIA_IMSIC_TOPEI,
-+				   &topei, 0, wr_mask ? -1UL : 0);
-+	if (rc != KVM_INSN_CONTINUE_NEXT_SEPC)
-+		return -EINVAL;
-+	*old = topei;
-+	return 0;
++	return READ_ONCE(pvm_pvcs_actives[raw_smp_processor_id()]) != 0;
 +}
 +
 +/*
-+ * Single-call atomic read-modify-write for AIA CSRs.
-+ * wr_mask == 0 means a pure read (e.g. csrrs/csrrc with rs1=x0).
++ * Single lookup helper: returns NULL if PVCS is not active on this CPU.
++ * Uses raw_smp_processor_id() because irqflags helpers run in both
++ * preemptible (IF=1) and non-preemptible (IF=0) contexts.
 + */
-+bool pvm_aia_vcsr_rmw(struct vcpu_pvm *v, int csr, unsigned long *old,
-+		      unsigned long new_val, unsigned long wr_mask)
++struct pvm_riscv_vcpu_struct *pvm_pvcs(void)
 +{
-+	unsigned long pending;
++	unsigned int cpu = raw_smp_processor_id();
 +
-+	if (!v->ssaia || !kvm_pvm_aia_initialized(v->vcpu.kvm))
-+		return false;
++	if (!READ_ONCE(pvm_pvcs_actives[cpu]))
++		return NULL;
++	return (struct pvm_riscv_vcpu_struct *)READ_ONCE(pvm_pvcs_vas[cpu]);
++}
 +
-+	*old = 0;
-+	switch (csr) {
-+	/* PVM guests have no VS-mode; guest_csr.vsiselect stores S-mode siselect. */
-+	case PVM_CSR_SISELECT:
-+		*old = v->vcpu.arch.aia_context.guest_csr.vsiselect & ISELECT_MASK;
-+		if (wr_mask)
-+			v->vcpu.arch.aia_context.guest_csr.vsiselect =
-+				((*old & ~wr_mask) | (new_val & wr_mask)) & ISELECT_MASK;
-+		return true;
-+	case PVM_CSR_SIREG:
-+		return pvm_aia_sireg_rmw(v, old, new_val, wr_mask) == 0;
-+	case PVM_CSR_STOPEI:
-+		return pvm_aia_topei_rmw(v, old, wr_mask) == 0;
-+	case PVM_CSR_STOPI:
-+		if (wr_mask)
-+			return false; /* read-only CSR */
-+		pvm_vcpu_refresh_sip(v);
-+		pending = v->v_sip & v->v_sie;
-+		/*
-+		 * AIA default priority order at S-mode: SEI(9) > SSI(1) > STI(5).
-+		 * With iprio[i]==0, stopi.IPRIO is 0 for SEI and 255 for lower-priority IIDs.
-+		 */
-+		if (pending & (1UL << IRQ_S_EXT))
-+			*old = ((unsigned long)IRQ_S_EXT << TOPEI_ID_SHIFT) | 0UL;
-+		else if (pending & (1UL << IRQ_S_SOFT))
-+			*old = ((unsigned long)IRQ_S_SOFT << TOPEI_ID_SHIFT) | 255UL;
-+		else if (pending & (1UL << IRQ_S_TIMER))
-+			*old = ((unsigned long)IRQ_S_TIMER << TOPEI_ID_SHIFT) | 255UL;
-+		else
-+			*old = 0;
-+		return true;
-+	default:
++void pvm_cpu_init(unsigned int cpu)
++{
++	if (!pvm_detected)
++		return;
++
++	if (pvm_hypercall1(PVM_HC_SET_PVCS, pvm_pvcs_vas[cpu]))
++		return;
++	if (pvm_hypercall1(PVM_HC_SET_EVENT_ENTRY, (unsigned long)pvm_event_entry))
++		return;
++	if (pvm_hypercall1(PVM_HC_SET_SYSCALL_ENTRY, (unsigned long)pvm_syscall_entry))
++		return;
++
++	WRITE_ONCE(pvm_pvcs_actives[cpu], 1);
++	pr_info_once("pvm: PVCS fast event path enabled\n");
++}
++
++void __init pvm_guest_init(void)
++{
++	BUILD_BUG_ON(FIX_PVCS <= FIX_FDT);
++
++	int cpu;
++
++	if (pvm_disabled || !pvm_detect())
++		return;
++
++	for_each_possible_cpu(cpu) {
++		void *pvcs_page = memblock_alloc(PAGE_SIZE, PAGE_SIZE);
++
++		if (!pvcs_page)
++			return;
++		memset(pvcs_page, 0, PAGE_SIZE);
++		set_fixmap(FIX_PVCS + cpu, __pa(pvcs_page));
++		pvm_pvcs_vas[cpu] = (unsigned long)__fix_to_virt(FIX_PVCS + cpu);
++	}
++
++	pvm_detected = true;
++	pvm_pvcs_available = true;
++	pvm_cpu_init(0);
++}
++
++/*
++ * Preempt-safe per-CPU PVCS irqflag helpers: pin preemption across the
++ * per-CPU PVCS lookup, event_flags RMW, and IRQ_WIN check so a task
++ * migrating between CPUs (when IF=1) never updates the wrong CPU's PVCS.
++ */
++notrace int pvm_pvcs_save_flags(unsigned long *flags)
++{
++	struct pvm_riscv_vcpu_struct *p;
++
++	preempt_disable_notrace();
++	p = pvm_pvcs();
++	if (p)
++		*flags = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF) ? SR_IE : 0;
++	preempt_enable_no_resched();
++	return p != NULL;
++}
++
++notrace int pvm_pvcs_irq_enable(void)
++{
++	struct pvm_riscv_vcpu_struct *p;
++	bool pending;
++
++	preempt_disable_notrace();
++	p = pvm_pvcs();
++	if (!p) {
++		preempt_enable_no_resched();
++		return 0;
++	}
++	set_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
++	pvm_pvcs_fence();
++	pending = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IP) != 0;
++	/*
++	 * Drop the preempt-disable reference before PVM_HC_IRQ_WIN: the host
++	 * may synchronously vector into the guest IRQ handler, which must run
++	 * with normal preemption state.
++	 */
++	preempt_enable();
++	if (pending)
++		pvm_hypercall0(PVM_HC_IRQ_WIN);
++	return 1;
++}
++
++notrace bool pvm_pvcs_irq_disable(void)
++{
++	struct pvm_riscv_vcpu_struct *p;
++
++	preempt_disable_notrace();
++	p = pvm_pvcs();
++	if (p) {
++		clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
++		pvm_pvcs_fence();
++	}
++	preempt_enable_no_resched();
++	return p != NULL;
++}
++
++notrace bool pvm_pvcs_irq_save(unsigned long *flags)
++{
++	struct pvm_riscv_vcpu_struct *p;
++
++	preempt_disable_notrace();
++	p = pvm_pvcs();
++	if (!p) {
++		preempt_enable_no_resched();
 +		return false;
 +	}
++	*flags = (READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF) ? SR_IE : 0;
++	clear_bit(PVM_EVENT_FLAGS_IF_BIT, (unsigned long *)&p->event_flags);
++	pvm_pvcs_fence();
++	preempt_enable_no_resched();
++	return true;
 +}
-diff --git a/arch/riscv/kvm/pvm/pvm.c b/arch/riscv/kvm/pvm/pvm.c
-index 7a174bbbb6..ec10128e26 100644
---- a/arch/riscv/kvm/pvm/pvm.c
-+++ b/arch/riscv/kvm/pvm/pvm.c
-@@ -447,6 +447,30 @@ static bool pvm_emulate_priv_insn(struct vcpu_pvm *v, u32 insn)
- 		bool write = true;
- 
- 		src = (funct3 & 4) ? (unsigned long)rs1 : tf_get(tf, rs1);
-+		if (pvm_aia_is_csr(csr)) {
-+			unsigned long wr_mask;
-+			/* Single atomic RMW against the software IMSIC state */
-+			switch (funct3 & 3) {
-+			case 1:
-+				wr_mask = -1UL;
-+				new_val = src;
-+				break;
-+			case 2:
-+				wr_mask = (rs1 == 0) ? 0 : src;
-+				new_val = -1UL;
-+				break;
-+			default:
-+				wr_mask = (rs1 == 0) ? 0 : src;
-+				new_val = 0;
-+				break;
-+			}
-+			if (!pvm_aia_vcsr_rmw(v, csr, &old, new_val, wr_mask))
-+				return false;
-+			tf_set(tf, rd, old);
-+			tf->sepc += 4;
-+			return true;
-+		}
 +
- 		old = pvm_vcsr_read(v, csr, &ok);
- 		if (!ok)
- 			return false;
-@@ -2118,11 +2142,17 @@ static int __init pvm_init(void)
- 	r = kvm_riscv_backend_register(&kvm_riscv_pvm_ops);
- 	if (r)
- 		return r;
--	r = kvm_init(sizeof(struct vcpu_pvm), __alignof__(struct vcpu_pvm), THIS_MODULE);
-+	r = kvm_riscv_aia_pvm_register();
- 	if (r)
- 		goto err_unregister;
-+	r = kvm_init(sizeof(struct vcpu_pvm), __alignof__(struct vcpu_pvm), THIS_MODULE);
-+	if (r)
-+		goto err_aia_unreg;
-+	pr_info("kvm-pvm: in-kernel AIA (APLIC + IMSIC EMUL) registered\n");
- 	pr_info("kvm-pvm: RISC-V PVM backend registered\n");
- 	return 0;
-+err_aia_unreg:
-+	kvm_riscv_aia_pvm_unregister();
- err_unregister:
- 	kvm_riscv_backend_unregister(&kvm_riscv_pvm_ops);
- 	return r;
-@@ -2132,6 +2162,7 @@ module_init(pvm_init);
- static void __exit pvm_exit(void)
++int pvm_pvcs_irqs_disabled(void)
++{
++	struct pvm_riscv_vcpu_struct *p;
++	int disabled = 0;
++
++	preempt_disable_notrace();
++	p = pvm_pvcs();
++	if (p)
++		disabled = !(READ_ONCE(p->event_flags) & PVM_EVENT_FLAGS_IF);
++	preempt_enable_no_resched();
++	return p ? disabled : -1;
++}
++
++EXPORT_SYMBOL_GPL(pvm_pvcs_available);
++EXPORT_SYMBOL_GPL(pvm_pvcs_cpu_active);
++EXPORT_SYMBOL_GPL(pvm_pvcs_irq_enable);
++EXPORT_SYMBOL_GPL(pvm_pvcs_irq_disable);
++EXPORT_SYMBOL_GPL(pvm_pvcs_irq_save);
++EXPORT_SYMBOL_GPL(pvm_pvcs_save_flags);
++EXPORT_SYMBOL_GPL(pvm_pvcs_irqs_disabled);
+diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
+index d79f99b860..8fb01daab6 100644
+--- a/arch/riscv/kernel/setup.c
++++ b/arch/riscv/kernel/setup.c
+@@ -29,6 +29,7 @@
+ #include <asm/cacheflush.h>
+ #include <asm/cpufeature.h>
+ #include <asm/early_ioremap.h>
++#include <asm/pvm_pvcs.h>
+ #include <asm/pgtable.h>
+ #include <asm/setup.h>
+ #include <asm/set_memory.h>
+@@ -345,7 +346,7 @@ void __init setup_arch(char **cmdline_p)
+ #ifdef CONFIG_SMP
+ 	setup_smp();
+ #endif
+-
++	pvm_guest_init();
+ 	if (!acpi_disabled) {
+ 		acpi_init_rintc_map();
+ 		acpi_map_cpus_to_nodes();
+diff --git a/arch/riscv/kernel/smpboot.c b/arch/riscv/kernel/smpboot.c
+index a9de2dae80..8c15f1dce0 100644
+--- a/arch/riscv/kernel/smpboot.c
++++ b/arch/riscv/kernel/smpboot.c
+@@ -34,6 +34,7 @@
+ #include <asm/tlbflush.h>
+ #include <asm/sections.h>
+ #include <asm/smp.h>
++#include <asm/pvm_pvcs.h>
+ #include <uapi/asm/hwcap.h>
+ #include <asm/vector.h>
+ 
+@@ -239,6 +240,7 @@ asmlinkage __visible void smp_callin(void)
+ 
+ 	store_cpu_topology(curr_cpuid);
+ 	notify_cpu_starting(curr_cpuid);
++	pvm_cpu_init(curr_cpuid);
+ 
+ 	riscv_ipi_enable();
+ 
+diff --git a/arch/riscv/mm/context.c b/arch/riscv/mm/context.c
+index 55c20ad1f7..9426d816a9 100644
+--- a/arch/riscv/mm/context.c
++++ b/arch/riscv/mm/context.c
+@@ -16,6 +16,7 @@
+ #include <asm/cacheflush.h>
+ #include <asm/mmu_context.h>
+ #include <asm/switch_to.h>
++#include <asm/pvm_pvcs.h>
+ 
+ #ifdef CONFIG_MMU
+ 
+@@ -189,9 +190,9 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
+ 	raw_spin_unlock_irqrestore(&context_lock, flags);
+ 
+ switch_mm_fast:
+-	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) |
+-		  (cntx2asid(cntx) << SATP_ASID_SHIFT) |
+-		  satp_mode);
++	pvm_write_satp(virt_to_pfn(mm->pgd) |
++		       (cntx2asid(cntx) << SATP_ASID_SHIFT) |
++		       satp_mode);
+ 
+ 	if (need_flush_tlb)
+ 		local_flush_tlb_all();
+@@ -200,7 +201,7 @@ static void set_mm_asid(struct mm_struct *mm, unsigned int cpu)
+ static void set_mm_noasid(struct mm_struct *mm)
  {
- 	kvm_exit();
-+	kvm_riscv_aia_pvm_unregister();
- 	kvm_riscv_backend_unregister(&kvm_riscv_pvm_ops);
+ 	/* Switch the page table and blindly nuke entire local TLB */
+-	csr_write(CSR_SATP, virt_to_pfn(mm->pgd) | satp_mode);
++	pvm_write_satp(virt_to_pfn(mm->pgd) | satp_mode);
+ 	local_flush_tlb_all_asid(0);
  }
- module_exit(pvm_exit);
-diff --git a/arch/riscv/kvm/pvm/pvm.h b/arch/riscv/kvm/pvm/pvm.h
-index a9c8d0194f..634e98d590 100644
---- a/arch/riscv/kvm/pvm/pvm.h
-+++ b/arch/riscv/kvm/pvm/pvm.h
-@@ -258,6 +258,9 @@ int pvm_vcpu_set_reg(struct kvm_vcpu *vcpu, const struct kvm_one_reg *reg);
  
- /* Virtual interrupt, timer, and AIA state */
- void pvm_vcpu_refresh_sip(struct vcpu_pvm *v);
-+bool pvm_aia_is_csr(int csr);
-+bool pvm_aia_vcsr_rmw(struct vcpu_pvm *v, int csr, unsigned long *old,
-+		      unsigned long new_val, unsigned long wr_mask);
+@@ -228,6 +229,11 @@ static int __init asids_init(void)
+ {
+ 	unsigned long asid_bits, old;
  
- /* Whitelist of ISA extensions actually virtualized by PVM */
- static const unsigned short pvm_isa_ext_whitelist[] = {
++#ifdef CONFIG_PVM_GUEST
++	if ((READ_ONCE(pvm_pvcs_available) && pvm_pvcs_cpu_active()))
++		return 0;
++#endif
++
+ 	/* Figure-out number of ASID bits in HW */
+ 	old = csr_read(CSR_SATP);
+ 	asid_bits = old | (SATP_ASID_MASK << SATP_ASID_SHIFT);
 -- 
 2.43.0
 
