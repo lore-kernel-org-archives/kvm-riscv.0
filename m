@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986F8606A322
-	for <kvm-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF9A606A31F
+	for <kvm-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mZg1dvZD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXj79Q9c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WYxgFCOH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bpmf01bw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,66 +14,66 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3yQgOOSJ2tAxu/WXHBSgZqrmBtPi7V5+8FqiLHYpzDM=; b=mZg1dvZDb2s89eUeRoOhHRL+jE
-	d4Yk+n1fIcQLOUOrp+0ENyPRRprDn0FoUEg1B+ZEm8SF13toM00HQjrKeEtXT687UEY4hzFCmD7B3
-	UoCPtuKqPoDJ40OZA56teSvDtsH5FKLX6+FEyCwLNqh3vwvaBcEmy7zuf8efOTUOz+Xzd7IUXYH5K
-	cea2FVqKtIDQWm/zIh56eZFg658HILY/HLpYUmKYAkzAg1+6cguhPOjPMGdCNDVr6GKJjkptXdPcq
-	0XsMNMoXtMT+tOM749Bx8OW1wwFjiRBXROFEkqXGh5SnFNpb7GgfHedeI4b4/vWKUHGHNqXmnOVFe
-	jHpcmI1w==;
+	bh=i1l59c+Dy35scl8UDs180r39glvbt49cZkb7JZTBOFY=; b=WYxgFCOHb43MQqSrjWFed+OC4e
+	Lr7BmCebyEa88q/a+CM5l8vVKbOj+++h9iOjZxfI+3M8iz1WzbYPCghN24ids9LGjK/RTd6okHWsN
+	+RN4L0KCr0QcKoO6PXxlxpZVjJF2ppLft3I5/nUXenlgLaTpBHqoaHVMwXibzaips3xkcxT2qbmmf
+	8Okawl95XCwAmh2BPvFq9QN5Zv7J9ZdU1bP8SxQfSArXb49iimyr4ByoYVFbSg9DHaEraSCqkSNIf
+	wRp8BK2xNbRQVZdba+f5v195CrWwXWAScwBSZBaaI9gFzuF2y84JDye43dDtDRxDaAzR0HMeDC7kA
+	GxMaEfTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfMB-0000000EoZD-1KEV;
-	Thu, 24 Dec 2026 09:43:31 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xgfMI-0000000Eocy-3IzK;
+	Thu, 24 Dec 2026 09:43:38 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfM8-0000000EoXC-2WNn
+	id 1xgfME-0000000Eoao-1IUn
 	for kvm-riscv@lists.infradead.org;
-	Thu, 24 Dec 2026 09:43:30 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso963517a91.3
-        for <kvm-riscv@lists.infradead.org>; Thu, 24 Dec 2026 01:43:28 -0800 (PST)
+	Thu, 24 Dec 2026 09:43:36 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f76f7542edso19241345ad.1
+        for <kvm-riscv@lists.infradead.org>; Thu, 24 Dec 2026 01:43:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798105408; x=1798710208; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798105413; x=1798710213; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sns1VRXgDXp5l5/7cKOWT3HoZngzEPr8jUK5A3ymZQc=;
-        b=sXj79Q9cjDahd9ep7fDagnSb8xVrR0PZ+Rz4Le4b4fzflvbFVY/kYMW0u0H27CnJd0
-         iiopKIHniCbQCYX25FSeYozrWsGe8E9Y+B4KdrLVDYEjxPiLex4zpweJTIBJeUBNMbg+
-         fU4m9OMTiwzZcynxRteJHae/02Zpe54XTcKizzf8NTaJMlKQ5rRm11MPq2MtrLsD4UNf
-         yNO0l/+ZgGrrFYnoqpoAspBiLxE7wJdf87xLjLOYanDsHlACV4LQ5HywRfSMtlf8EyjX
-         pS/sT6CV1ZGFoO12ECWG9e1gRUkcsdpORs5pGcn+q2uuU7xUgfBv2gSFi6Ha/WRML0Kq
-         hTIg==
+        bh=rR1V7mP+Ew4RYcf6pU9S1rVDjwUInKqMRTXp38FoEJA=;
+        b=Bpmf01bw5zAVjG87/P4qxly/udJ8nmalR/s80zzOyHH4OKOkUV9FwwwmnErby/XGAU
+         81IYqsZfPKen9WIx6RhwtjyoLCTEB2bk4jC3t/PckE3xGZc20hE1F/TDwBzbKSGdwXZC
+         e0B9IpLa5RG22yMJOjMxeYwpXBCH9nl1rB14f0X0JkeBj8tK3VLakSq8gMgcy6Y2PN/0
+         nPJSwXsmYfW0htbLquzZ/dfc4CKjBefwOCLiN0fIrrfM4YRfl0T7kBC99M9ObXdI/mpg
+         DFB699TcQJa4i0F4Un7MEUubBOpGV0CrJVOXI5KXNn77sRlxaSktl+4My/h/wcnYxL3i
+         M5Ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798105408; x=1798710208;
+        d=1e100.net; s=20260707; t=1798105413; x=1798710213;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sns1VRXgDXp5l5/7cKOWT3HoZngzEPr8jUK5A3ymZQc=;
-        b=LRU2co0cm88JZGusP81lpb9utu0Yzk7kKfatuM5nRG5OWcgvTdasCEqsjDzvSORQJ3
-         Z13BZ2PbHqEYGBqWQi4sJxXaGiCh6UmU2xuBKhBoafHEYg6gv5+Kvx/rposnKPIYGGLo
-         SA5GCFD0nRf1bdzJSaYj7nPbGzdlqjZdzciyOeLI/H+I5tJTGyoud6d3qR0J3Ek647xX
-         n/oxdWG3YEkMdqGy1bNI78BINrSTyMAJQlrys+NyS99v8RQq/TL1ZvDHQXNxIGYDmtHQ
-         FDj4jKrcofqKgWUnFEuiqkhUbT3aJRLlmDUCfEBgFJi/mG6mKw2n53+51pzOtKeY+fLX
-         qo9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGePU8FwoIeZ7yQjdkKre5NMsT53CONqBdnFLgE68BD6NqhoIaoWjQfjTz//LWy52deI1VzqObmMO8=@lists.infradead.org
-X-Gm-Message-State: AB4q+uGYMePKNC2lRxAQd+W/0KG2WPgXF8QBCkz79TRwYpMF8Xth1+Fs
-	+hLiV/APEiS5iO0X+Kzsm07XeAPWYmXKfXmHPqFOM1lhqb59vhILkWqF
-X-Gm-Gg: AZFdTZdweBfdFLMVPB7yNMkQe3Xf2d1qYfz1U4je8Mf6H618tbHYt6Ylr7F5wFrWLMI
-	T3ectCm2rZtnBBb9czMQab0fYcpNMvFdGcBCLVVTk9h8pD0hu33K06ZIDhPztd/8Lnz+P4rXyV3
-	DZ4MKxaB3tFpv/K/35yEgXyszbY/a/8WCiO+88LXZnxEve+Ho3mbDcnlbN6tsCzgsZ+hCfe+hWy
-	zYVZmyiM47AjDkUUjpm0H/qvwkY7ka4xBsh8vLJpOGYJ6NDGwpJY/I/cth0pWKZPXW411TuVXPc
-	q3uaB8TQ3YE9BztvUD5FRevC7vQ8EgvxXPg4I1pYo4lMdfEwOoR6dad505YrMK/xD3Y7bwuBY4J
-	GgT+huoizxfZ356UX6UxXapy9TW9DeCI940TWmKdFBfNQgB0sMUizx9GO6+n8npF9g8r1e8iyHM
-	h8JRYsaBLJ5joQI56BM/266DTD96PxgwclweEOH8BC8kCuqQRtqGWJTUb2K63HkLBCtbZa42FJ+
-	XiQIRm1oOYhtPgOkvinCl+Un/ImqRIRbCtj2UylNJX1jYV2LNrPgnNESwkfV5+CFi9rERSmejWa
-	XJPa4W5UJKoMueCZdLikdamPJ9Jb/cR8nEw2t3pKpSixRYn1giOyuNX88IUVxMFljKNlQx+IWDU
-	GTHC6oBnA
-X-Received: by 2002:a17:90b:33c9:b0:3bb:730b:45bb with SMTP id 98e67ed59e1d1-3bbbb499e85mr7040564a91.39.1798105407629;
-        Thu, 24 Dec 2026 01:43:27 -0800 (PST)
+        bh=rR1V7mP+Ew4RYcf6pU9S1rVDjwUInKqMRTXp38FoEJA=;
+        b=y+MXZDPDb72BkRi32eOpoFkTMgntfunQ2eCh8jxVplQ0zeXHc23dulghipVCrq6vp1
+         JvsL7RAGqQLn03v63w6od7jCTFIatenNdBS7T/a29L8NqgZhXLD8JOdkwGXo4ait16Av
+         fDcH2UunUawSBpomlRZUKdWBV6+v5fLCndXCy+8nL4vW33schav05r9C3zB3eByyRuH1
+         XnRQQ98mJ9b4bHQn/fVQAYDIPWB9RXx22GUeDoMnYFIR+lgr0oYD7E9W8r9IHiklOtBX
+         kGMUE5IVwTHeW7aEn+obHZGOs4Sb79Xurtly5Xd8t8m53I7sEKItX2UHr7uM8AAqF/8z
+         9Jxg==
+X-Forwarded-Encrypted: i=1; AL+hErELcoTuHwEgH9Nw5Fh1+7mlHArOEOzsZa8tC2SfWiWcqF2XfADQhkuJXLrb6f3Inz23uGzKs6zmkTY=@lists.infradead.org
+X-Gm-Message-State: AB4q+uGRsQ6zzedhL3qgY+peZ/7TCynwWw+rwadBRZY7zMrbjSKrp6Fj
+	p6G+s0thtYAL1y0Tw2+/yFa/3pphvJCiWxxwC7pqvf1Q/zeElgyZpEsu
+X-Gm-Gg: AZFdTZf0eVSVFhv2K0MhG1oiZ2HbAB1B0ARWYKyKr/LLKOc/TvxZwc8PzVgGs6z0tLz
+	tbGK56A3lW/G4K7OrcUJVLnR3v8UpCGvzFV0ck8ermVmVmghSmK7TtqZ3wpUW551ZknldjT1OPE
+	p3hnS5P526JSBiE6f24Ko6oTm3F99pXmEz2fTn1Q1h924/7Hq5tTfxK7OMUAHQFw/n+gmSJBz2G
+	45iVJC8SBmwwz3h0Q5nLLS+xz4sljSjWWVctQUytQyzmWJc7JaX3k7Z4cislGr7+7EBTji8WTLz
+	cwSt6NXHySeC1FdkXzNCMkqQ7T9/59jhSXkKlnMMZ5wRFKGm+J5hTiLWelZituXglitNm6W5D39
+	W7LDqjwEN4n+vqrh3TTqJgl5Hn+EBhL5/omawTaRz/ppaQLWDsIPq8d97EloebXEUhqqverTbIt
+	BhbKxAPizL3k1uAVe2rRvNMsurPN80mfTAYbr5hOidJEN9UypeCyF65vU1tc/i/j2DQ1egFQPmH
+	nYyitygk3qRqtI4h1qFpJxQ/IE+I4/c08c7hif9gMOAiK95X9Cd60eYRaFAR9VM9BbftFbvoPcH
+	i33D7SetZxmpwxr6LllAGuqYBvuDuux8mA7xX+FLUdxH9fs1rsSWzZltyxTE7vCNrQUIS37zNYD
+	gz4hbehxtBOTcKzHRpcoEIWgxIQAR2Q==
+X-Received: by 2002:a17:902:f688:b0:2ef:f37c:723 with SMTP id d9443c01a7336-2f7722f8414mr78741425ad.9.1798105413340;
+        Thu, 24 Dec 2026 01:43:33 -0800 (PST)
 Received: from a-virtual-machine.localdomain ([218.194.32.161])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm78859135ad.34.2026.12.24.01.43.22
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f75509fb9bsm78859135ad.34.2026.12.24.01.43.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:43:27 -0800 (PST)
+        Thu, 24 Dec 2026 01:43:33 -0800 (PST)
 From: "Yuhang.chen" <yhchen312@gmail.com>
 To: anup@brainfault.org
 Cc: atish.patra@linux.dev,
@@ -90,17 +90,17 @@ Cc: atish.patra@linux.dev,
 	linux-kselftest@vger.kernel.org,
 	zhouquan@iscas.ac.cn,
 	"Yuhang.chen" <yhchen312@gmail.com>
-Subject: [PATCH v3 1/2] RISC-V: KVM: Add PMU event filter support
-Date: Thu, 24 Dec 2026 17:43:10 +0800
-Message-Id: <20261224094311.1032167-2-yhchen312@gmail.com>
+Subject: [PATCH v3 2/2] RISC-V: KVM: selftests: Add PMU event filter test
+Date: Thu, 24 Dec 2026 17:43:11 +0800
+Message-Id: <20261224094311.1032167-3-yhchen312@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261224094311.1032167-1-yhchen312@gmail.com>
 References: <20261224094311.1032167-1-yhchen312@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_014328_673225_C8FE24DD 
-X-CRM114-Status: GOOD (  29.64  )
+X-CRM114-CacheID: sfid-20261224_014334_805203_359C0A94 
+X-CRM114-Status: GOOD (  18.30  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,447 +122,634 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RISC-V KVM currently lacks a VM-scoped PMU event filter. Add
-KVM_CAP_PMU_EVENT_FILTER and KVM_SET_PMU_EVENT_FILTER so userspace can
-restrict the SBI PMU events a guest may configure.
+Test the RISC-V KVM PMU event filter for hardware, Instructions, RAW,
+RAWv2, and firmware event encodings.
 
-The v2 event-index-only representation could not distinguish SBI RAW and
-RAWv2 events. Store event_idx and event_data together, as suggested by Anup
-Patel, and compare the complete event identity using the same RAW and RAWv2
-masks as the perf configuration path.
+Synchronize each test stage into Guest memory. Instructions uses fixed
+Counter 2, while RAW and RAWv2 discover a programmable counter through SBI
+PMU counter queries. Successful configurations are explicitly started and
+stopped with RESET, with each SBI result checked.
 
-Validate event encodings from userspace and guest SBI requests before
-filter matching or perf event creation. Reject event_idx zero, reserved
-index bits, invalid RAW/RAWv2 codes or data, invalid HW/CACHE/FW encodings,
-and reserved firmware codes. Keep legal implementation-specific and
-platform firmware events representable in filters even when this KVM
-cannot execute them. Unsupported firmware execution continues to return
-SBI_ERR_NOT_SUPPORTED.
-
-The VM filter is replaced under kvm->lock and read under SRCU. ALLOW admits
-listed events and DENY rejects listed events. An empty ALLOW list rejects
-all events, while an empty DENY list allows all events. The filter applies
-to new counter configurations.
-
-Link: https://lore.kernel.org/lkml/CAAhSdy3Zfdv3WzFZPPQqjR6_VPvfAGzirx=sXcy1G76TEdJYfg@mail.gmail.com/
+Cover equal RAW/RAWv2 indexes with different event_data, ALLOW/DENY
+behavior, firmware code ranges, invalid Guest SBI requests and ioctl
+arguments, and filter replacement state preservation. Unsupported events
+skip only the corresponding runtime case.
 
 Co-developed-by: Quan Zhou <zhouquan@iscas.ac.cn>
 Signed-off-by: Quan Zhou <zhouquan@iscas.ac.cn>
 Signed-off-by: Yuhang.chen <yhchen312@gmail.com>
 ---
- Documentation/virt/kvm/api.rst    |  62 ++++++++++++++++-
- arch/riscv/include/asm/kvm_host.h |   3 +
- arch/riscv/include/uapi/asm/kvm.h |  16 +++++
- arch/riscv/kvm/vcpu_pmu.c         |  98 ++++++++++++++++++++++++++
- arch/riscv/kvm/vm.c               | 112 ++++++++++++++++++++++++++++++
- 5 files changed, 290 insertions(+), 1 deletion(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../kvm/riscv/pmu_event_filter_test.c         | 588 ++++++++++++++++++
+ 2 files changed, 589 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
 
-diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-index e95c9cda0..a35798f97 100644
---- a/Documentation/virt/kvm/api.rst
-+++ b/Documentation/virt/kvm/api.rst
-@@ -5221,7 +5221,7 @@ using this ioctl.
- ------------------------------
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d76..84e167247 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -235,6 +235,7 @@ TEST_GEN_PROGS_s390 += s390/irq_injection
  
- :Capability: KVM_CAP_PMU_EVENT_FILTER
--:Architectures: x86
-+:Architectures: x86, RISC-V
- :Type: vm ioctl
- :Parameters: struct kvm_pmu_event_filter (in)
- :Returns: 0 on success, -1 on error
-@@ -5293,9 +5293,11 @@ determining if the guest should have access:
-  2. If a match is found, match the guest's unit mask to the mask and match
-     values of the included filter events.
-     I.e. (unit mask & mask) == match && !exclude.
+ TEST_GEN_PROGS_riscv = $(TEST_GEN_PROGS_COMMON)
+ TEST_GEN_PROGS_riscv += riscv/sbi_pmu_test
++TEST_GEN_PROGS_riscv += riscv/pmu_event_filter_test
+ TEST_GEN_PROGS_riscv += riscv/ebreak_test
+ TEST_GEN_PROGS_riscv += access_tracking_perf_test
+ TEST_GEN_PROGS_riscv += arch_timer
+diff --git a/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c b/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
+new file mode 100644
+index 000000000..c40dc4f56
+--- /dev/null
++++ b/tools/testing/selftests/kvm/riscv/pmu_event_filter_test.c
+@@ -0,0 +1,588 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test KVM_SET_PMU_EVENT_FILTER for SBI PMU events on RISC-V.
++ */
++#include <errno.h>
++#include <stdlib.h>
++#include <string.h>
++#include <linux/perf_event.h>
 +
-  3. If a match is found, match the guest's unit mask to the mask and match
-     values of the excluded filter events.
-     I.e. (unit mask & mask) == match && exclude.
++#include "kvm_util.h"
++#include "test_util.h"
++#include "processor.h"
++#include "ucall_common.h"
++#include "sbi.h"
 +
-  4.
-    a. If an included match is found and an excluded match is not found, filter
-       the event.
-@@ -5333,6 +5335,64 @@ Note, the "events" field also applies to fixed counters' hardcoded event_select
- and unit_mask values.  "fixed_counter_bitmap" has higher priority than "events"
- if there is a contradiction between the two.
- 
-+RISC-V uses the architecture-specific definition below.  It filters events
-+requested through the SBI PMU COUNTER_CFG_MATCH call.  ``event_idx`` contains
-+the SBI event index and ``event_data`` contains the event-specific data.
++#define EV_CYCLES SBI_PMU_HW_CPU_CYCLES
++#define EV_INSTR SBI_PMU_HW_INSTRUCTIONS
++#define EV_RAW 0x20000
++#define EV_RAWV2 0x30000
++#define MAX_EVENTS 256
 +
-+::
++static_assert(sizeof(struct kvm_pmu_event) == 16);
++static_assert(offsetof(struct kvm_pmu_event_filter, events) == 16);
 +
-+  struct kvm_pmu_event {
-+	__u32 pad;
-+	__u32 event_idx;
-+	__u64 event_data;
-+  };
-+
-+  struct kvm_pmu_event_filter {
-+	__u32 action;
-+	__u32 nevents;
-+	__u32 pad[2];
-+	struct kvm_pmu_event events[];
-+  };
-+
-+``KVM_PMU_EVENT_ACTION_ALLOW`` permits an event only when both fields match
-+an entry.  ``KVM_PMU_EVENT_ACTION_DENY`` rejects an event when both fields
-+match an entry.  An empty allow list rejects every event.  An empty deny list
-+permits every event and can be used to remove a restriction.
-+
-+For hardware and cache events the event index is matched and event data must
-+be zero.  RAW event data uses the SBI RAW 48-bit encoding and RAWv2 data uses
-+the SBI RAWv2 56-bit encoding.  Both require an event code of zero.  Reserved
-+bits in event indexes and event data are rejected by the ioctl and by the
-+guest SBI request path.  For all non-platform firmware events, including
-+standard and implementation-specific events, event_data must be zero.
-+Platform firmware events use the SBI-defined 62-bit event_data encoding.
-+
-+Implementation-specific and platform firmware event encodings are valid SBI
-+event encodings and may be stored in the filter.  However, the current
-+RISC-V KVM firmware counter implementation does not support executing these
-+events.  Guest requests for these events return
-+``SBI_ERR_NOT_SUPPORTED`` before PMU event-filter matching.
-+
-+Firmware event codes 0 through 21 are standard events.  Codes 22 through 255
-+are reserved and invalid.  Codes 256 through 65534 are legal
-+implementation-specific firmware event encodings, although this KVM may
-+return ``SBI_ERR_NOT_SUPPORTED`` when a guest tries to execute them.  Code
-+65535 is the platform firmware event encoding.  Legal events that the current
-+host cannot execute may still be stored in a filter.
-+
-+The filter applies when a new PMU counter is configured.  It does not revoke
-+an already configured counter.  Saving a valid event in a filter does not
-+require the host to support that event.  Event execution can still fail when
-+the underlying host PMU cannot create the requested perf event.
-+
-+The ``pad`` member of each ``struct kvm_pmu_event`` and both members of the
-+filter's ``pad[2]`` array must be zero.  RISC-V accepts at most 256 events and
-+returns ``E2BIG`` for a larger list.  Invalid event encodings return ``EINVAL``
-+and an inaccessible userspace argument returns ``EFAULT``.  An ALLOW filter
-+with an empty list rejects all events.  A DENY filter with an empty list
-+allows all events.  Updating the filter affects newly configured counters and
-+does not revoke counters that were already configured.
-+
- 4.121 KVM_PPC_SVM_OFF
- ---------------------
- 
-diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/kvm_host.h
-index d705b5388..709ae8501 100644
---- a/arch/riscv/include/asm/kvm_host.h
-+++ b/arch/riscv/include/asm/kvm_host.h
-@@ -98,6 +98,9 @@ struct kvm_arch {
- 
- 	/* KVM_CAP_RISCV_MP_STATE_RESET */
- 	bool mp_state_reset;
-+
-+	/* KVM_SET_PMU_EVENT_FILTER */
-+	struct kvm_pmu_event_filter __rcu *pmu_event_filter;
- };
- 
- struct kvm_cpu_trap {
-diff --git a/arch/riscv/include/uapi/asm/kvm.h b/arch/riscv/include/uapi/asm/kvm.h
-index 39b0f3f1d..6d0448e64 100644
---- a/arch/riscv/include/uapi/asm/kvm.h
-+++ b/arch/riscv/include/uapi/asm/kvm.h
-@@ -12,6 +12,7 @@
- #ifndef __ASSEMBLER__
- 
- #include <linux/types.h>
-+#include <linux/stddef.h>
- #include <asm/bitsperlong.h>
- #include <asm/ptrace.h>
- 
-@@ -413,6 +414,21 @@ struct kvm_riscv_sbi_fwft {
- /* One single KVM irqchip, ie. the AIA */
- #define KVM_NR_IRQCHIPS			1
- 
-+struct kvm_pmu_event {
-+	__u32 pad;
-+	__u32 event_idx;
-+	__u64 event_data;
++enum test_stage {
++	STAGE_CYCLES,
++	STAGE_INSTRUCTIONS,
++	STAGE_RAW_A,
++	STAGE_RAW_B,
++	STAGE_RAWV2_A,
++	STAGE_RAWV2_B,
++	STAGE_BAD_ZERO,
++	STAGE_BAD_RAW_CODE,
++	STAGE_BAD_RAWV2_CODE,
++	STAGE_BAD_INDEX_HIGH,
++	STAGE_BAD_HW_DATA,
++	STAGE_BAD_CACHE_DATA,
++	STAGE_BAD_CACHE_ID,
++	STAGE_BAD_CACHE_OP,
++	STAGE_BAD_FW_DATA,
++	STAGE_BAD_FW_RESERVED,
++	STAGE_BAD_FW_RESERVED_LAST,
++	STAGE_FW_IMPL_UNSUPPORTED,
++	STAGE_FW_IMPL_LAST_UNSUPPORTED,
++	STAGE_FW_PLATFORM_UNSUPPORTED,
++	STAGE_FW_STANDARD,
++	STAGE_BAD_FW_IMPL_DATA,
++	STAGE_BAD_FW_IMPL_LAST_DATA,
++	STAGE_BAD_FW_PLATFORM_DATA,
++	STAGE_BAD_RAW_DATA,
++	STAGE_BAD_RAWV2_DATA,
 +};
 +
-+struct kvm_pmu_event_filter {
-+#define KVM_PMU_EVENT_ACTION_ALLOW	0
-+#define KVM_PMU_EVENT_ACTION_DENY	1
-+	__u32 action;
-+	__u32 nevents;
-+	__u32 pad[2];
-+	__DECLARE_FLEX_ARRAY(struct kvm_pmu_event, events);
-+};
++static unsigned int guest_stage;
 +
- #endif
- 
- #endif /* __LINUX_KVM_RISCV_H */
-diff --git a/arch/riscv/kvm/vcpu_pmu.c b/arch/riscv/kvm/vcpu_pmu.c
-index ea7886190..2292c6581 100644
---- a/arch/riscv/kvm/vcpu_pmu.c
-+++ b/arch/riscv/kvm/vcpu_pmu.c
-@@ -80,6 +80,94 @@ static bool kvm_pmu_is_fw_event(unsigned long eidx)
- 	return get_event_type(eidx) == SBI_PMU_EVENT_TYPE_FW;
- }
- 
-+static u64 kvm_riscv_pmu_filter_event_data(unsigned long eidx, u64 data)
++static int guest_find_programmable_counter(void)
 +{
-+	switch (get_event_type(eidx)) {
-+	case SBI_PMU_EVENT_TYPE_RAW:
-+		return data & RISCV_PMU_RAW_EVENT_MASK;
-+	case SBI_PMU_EVENT_TYPE_RAW_V2:
-+		return data & RISCV_PMU_RAW_EVENT_V2_MASK;
-+	case SBI_PMU_EVENT_TYPE_FW:
-+		if (get_event_code(eidx) == RISCV_PLAT_FW_EVENT)
-+			return data & RISCV_PMU_PLAT_FW_EVENT_MASK;
-+		return 0;
-+	default:
-+		return 0;
++	struct sbiret ret;
++	union sbi_pmu_ctr_info info;
++	unsigned long count, i;
++
++	ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_NUM_COUNTERS,
++			0, 0, 0, 0, 0, 0);
++	GUEST_ASSERT_EQ(ret.error, SBI_SUCCESS);
++	count = ret.value;
++
++	for (i = 3; i < count; i++) {
++		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO,
++				i, 0, 0, 0, 0, 0);
++		if (ret.error || ret.value == -1)
++			continue;
++		info.value = ret.value;
++		if (info.type == SBI_PMU_CTR_TYPE_HW)
++			return i;
 +	}
++
++	return -1;
 +}
 +
-+static u64 kvm_pmu_get_perf_event_cache_config(u32 sbi_event_code);
-+
-+static bool kvm_riscv_pmu_event_valid(unsigned long eidx, u64 evtdata)
++static int guest_find_firmware_counter(void)
 +{
-+	u32 type, code;
++	struct sbiret ret;
++	union sbi_pmu_ctr_info info;
++	unsigned long count, i;
 +
-+	if (eidx & ~SBI_PMU_EVENT_IDX_MASK || !eidx)
-+		return false;
-+
-+	type = get_event_type(eidx);
-+	code = get_event_code(eidx);
-+	switch (type) {
-+	case SBI_PMU_EVENT_TYPE_HW:
-+		return code > SBI_PMU_HW_NO_EVENT &&
-+		       code < SBI_PMU_HW_GENERAL_MAX && !evtdata;
-+	case SBI_PMU_EVENT_TYPE_CACHE:
-+		return !evtdata &&
-+		       kvm_pmu_get_perf_event_cache_config(code) != U64_MAX;
-+	case SBI_PMU_EVENT_TYPE_RAW:
-+		return !code && !(evtdata & ~RISCV_PMU_RAW_EVENT_MASK);
-+	case SBI_PMU_EVENT_TYPE_RAW_V2:
-+		return !code && !(evtdata & ~RISCV_PMU_RAW_EVENT_V2_MASK);
-+	case SBI_PMU_EVENT_TYPE_FW:
-+		if (code < SBI_PMU_FW_MAX)
-+			return !evtdata;
-+		if (code < 256)
-+			return false;
-+		if (code < RISCV_PLAT_FW_EVENT)
-+			return !evtdata;
-+		if (code == RISCV_PLAT_FW_EVENT)
-+			return !(evtdata & ~RISCV_PMU_PLAT_FW_EVENT_MASK);
-+		return false;
-+	default:
-+		return false;
++	ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_NUM_COUNTERS,
++			0, 0, 0, 0, 0, 0);
++	if (ret.error)
++		return -1;
++	count = ret.value;
++	for (i = 0; i < count; i++) {
++		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO,
++				i, 0, 0, 0, 0, 0);
++		if (ret.error)
++			continue;
++		info.value = ret.value;
++		if (info.type == SBI_PMU_CTR_TYPE_FW)
++			return i;
 +	}
++	return -1;
 +}
 +
-+static bool kvm_riscv_pmu_event_allowed(struct kvm *kvm,
-+					unsigned long eidx, u64 evtdata)
++static void guest_code(void)
 +{
-+	struct kvm_pmu_event_filter *filter;
-+	u32 normalized_idx = eidx;
-+	u64 normalized_data = kvm_riscv_pmu_filter_event_data(eidx, evtdata);
-+	bool in_list = false;
-+	bool allow;
-+	unsigned int i;
-+	int idx;
++	for (;;) {
++		struct sbiret ret, start, stop;
++		unsigned long event_idx = EV_CYCLES;
++		unsigned long event_data = 0;
++		unsigned long ctr_base = 0, ctr_mask = 1, flags = 0;
++		int programmable_ctr;
 +
-+	idx = srcu_read_lock(&kvm->srcu);
-+	filter = srcu_dereference(kvm->arch.pmu_event_filter, &kvm->srcu);
-+	if (!filter) {
-+		srcu_read_unlock(&kvm->srcu, idx);
-+		return true;
-+	}
-+
-+	for (i = 0; i < filter->nevents; i++) {
-+		const struct kvm_pmu_event *event = &filter->events[i];
-+
-+		if (event->event_idx == normalized_idx &&
-+		    event->event_data == normalized_data) {
-+			in_list = true;
++		switch (READ_ONCE(guest_stage)) {
++		case STAGE_INSTRUCTIONS:
++			event_idx = EV_INSTR;
++			ctr_base = 2;
++			ctr_mask = 1;
++			break;
++		case STAGE_FW_STANDARD:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
++				SBI_PMU_FW_MISALIGNED_LOAD;
++			programmable_ctr = guest_find_firmware_counter();
++			if (programmable_ctr < 0) {
++				GUEST_SYNC1(SBI_ERR_NOT_SUPPORTED);
++				continue;
++			}
++			ctr_base = programmable_ctr;
++			ctr_mask = 1;
++			break;
++		case STAGE_RAW_A:
++			event_idx = EV_RAW;
++			event_data = 1;
++			goto raw_event;
++		case STAGE_RAW_B:
++			event_idx = EV_RAW;
++			event_data = 2;
++			goto raw_event;
++		case STAGE_RAWV2_A:
++			event_idx = EV_RAWV2;
++			event_data = 1;
++			goto raw_event;
++		case STAGE_RAWV2_B:
++			event_idx = EV_RAWV2;
++			event_data = 2;
++raw_event:
++			programmable_ctr = guest_find_programmable_counter();
++			if (programmable_ctr < 0) {
++				GUEST_SYNC1(SBI_ERR_NOT_SUPPORTED);
++				continue;
++			}
++			ctr_base = programmable_ctr;
++			ctr_mask = 1;
++			break;
++		case STAGE_BAD_ZERO:
++			event_idx = 0;
++			break;
++		case STAGE_BAD_RAW_CODE:
++			event_idx = EV_RAW | 1;
++			event_data = 2;
++			break;
++		case STAGE_BAD_RAWV2_CODE:
++			event_idx = EV_RAWV2 | 1;
++			event_data = 2;
++			break;
++		case STAGE_BAD_INDEX_HIGH:
++			event_idx = EV_CYCLES | BIT(20);
++			break;
++		case STAGE_BAD_HW_DATA:
++			event_data = 1;
++			break;
++		case STAGE_BAD_CACHE_DATA:
++			event_idx = SBI_PMU_EVENT_TYPE_CACHE << 16;
++			event_data = 1;
++			break;
++		case STAGE_BAD_CACHE_ID:
++			event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
++				(PERF_COUNT_HW_CACHE_MAX << 3);
++			break;
++		case STAGE_BAD_CACHE_OP:
++			event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
++				(PERF_COUNT_HW_CACHE_OP_MAX << 1);
++			break;
++		case STAGE_BAD_FW_DATA:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
++				SBI_PMU_FW_MISALIGNED_LOAD;
++			event_data = 1;
++			break;
++		case STAGE_BAD_FW_RESERVED:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 22;
++			break;
++		case STAGE_BAD_FW_RESERVED_LAST:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 255;
++			break;
++		case STAGE_FW_IMPL_UNSUPPORTED:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256;
++			break;
++		case STAGE_FW_IMPL_LAST_UNSUPPORTED:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534;
++			break;
++		case STAGE_FW_PLATFORM_UNSUPPORTED:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535;
++			event_data = 1;
++			break;
++		case STAGE_BAD_FW_IMPL_DATA:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256;
++			event_data = 1;
++			break;
++		case STAGE_BAD_FW_IMPL_LAST_DATA:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534;
++			event_data = 1;
++			break;
++		case STAGE_BAD_FW_PLATFORM_DATA:
++			event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535;
++			event_data = 1ULL << 62;
++			break;
++		case STAGE_BAD_RAW_DATA:
++			event_idx = EV_RAW;
++			event_data = 1ULL << 48;
++			break;
++		case STAGE_BAD_RAWV2_DATA:
++			event_idx = EV_RAWV2;
++			event_data = 1ULL << 56;
++			break;
++		default:
 +			break;
 +		}
-+	}
 +
-+	allow = filter->action == KVM_PMU_EVENT_ACTION_ALLOW;
-+	srcu_read_unlock(&kvm->srcu, idx);
-+	if (allow)
-+		return in_list;
-+	return !in_list;
-+}
-+
- static void kvm_pmu_release_perf_event(struct kvm_pmc *pmc)
- {
- 	if (pmc->perf_event) {
-@@ -774,6 +862,11 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
- 		.config1 = RISCV_PMU_CONFIG1_GUEST_EVENTS,
- 	};
- 
-+	if (!kvm_riscv_pmu_event_valid(eidx, evtdata)) {
-+		sbiret = SBI_ERR_INVALID_PARAM;
-+		goto out;
-+	}
-+
- 	if (kvm_pmu_validate_counter_mask(kvpmu, ctr_base, ctr_mask) < 0) {
- 		sbiret = SBI_ERR_INVALID_PARAM;
- 		goto out;
-@@ -786,6 +879,11 @@ int kvm_riscv_vcpu_pmu_ctr_cfg_match(struct kvm_vcpu *vcpu, unsigned long ctr_ba
- 		goto out;
- 	}
- 
-+	if (!kvm_riscv_pmu_event_allowed(vcpu->kvm, eidx, evtdata)) {
-+		sbiret = SBI_ERR_NOT_SUPPORTED;
-+		goto out;
-+	}
-+
- 	/*
- 	 * SKIP_MATCH flag indicates the caller is aware of the assigned counter
- 	 * for this event. Just do a sanity check if it already marked used.
-diff --git a/arch/riscv/kvm/vm.c b/arch/riscv/kvm/vm.c
-index cb8f604d3..9c04c11c3 100644
---- a/arch/riscv/kvm/vm.c
-+++ b/arch/riscv/kvm/vm.c
-@@ -12,6 +12,7 @@
- #include <linux/uaccess.h>
- #include <linux/kvm_host.h>
- #include <asm/kvm_mmu.h>
-+#include <asm/sbi.h>
- 
- const struct kvm_stats_desc kvm_vm_stats_desc[] = {
- 	KVM_GENERIC_VM_STATS()
-@@ -53,6 +54,9 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
- {
- 	kvm_destroy_vcpus(kvm);
- 
-+	synchronize_srcu_expedited(&kvm->srcu);
-+	kfree(srcu_dereference_check(kvm->arch.pmu_event_filter, &kvm->srcu, 1));
-+
- 	kvm_riscv_aia_destroy_vm(kvm);
- 
- 	kvm_mmu_free_memory_cache(&kvm->arch.pgd_split_page_cache);
-@@ -189,6 +193,7 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
- 	case KVM_CAP_MP_STATE:
- 	case KVM_CAP_IMMEDIATE_EXIT:
- 	case KVM_CAP_SET_GUEST_DEBUG:
-+	case KVM_CAP_PMU_EVENT_FILTER:
- 	case KVM_CAP_PRE_FAULT_MEMORY:
- 		r = 1;
- 		break;
-@@ -269,7 +274,114 @@ int kvm_vm_ioctl_enable_cap(struct kvm *kvm, struct kvm_enable_cap *cap)
- 	}
- }
- 
-+static int kvm_riscv_pmu_event_validate(const struct kvm_pmu_event *event)
-+{
-+	u32 idx = event->event_idx;
-+	u32 code = idx & SBI_PMU_EVENT_IDX_CODE_MASK;
-+
-+	if (event->pad || !idx || (idx & ~SBI_PMU_EVENT_IDX_MASK))
-+		return -EINVAL;
-+
-+	switch ((idx & SBI_PMU_EVENT_IDX_TYPE_MASK) >> 16) {
-+	case SBI_PMU_EVENT_TYPE_HW:
-+		if (!code || code >= SBI_PMU_HW_GENERAL_MAX || event->event_data)
-+			return -EINVAL;
-+		break;
-+	case SBI_PMU_EVENT_TYPE_CACHE:
-+		if (event->event_data ||
-+		    ((code & SBI_PMU_EVENT_CACHE_ID_CODE_MASK) >> SBI_PMU_EVENT_CACHE_ID_SHIFT) >=
-+				PERF_COUNT_HW_CACHE_MAX ||
-+		    ((code & SBI_PMU_EVENT_CACHE_OP_ID_CODE_MASK) >>
-+			 SBI_PMU_EVENT_CACHE_OP_SHIFT) >=
-+				PERF_COUNT_HW_CACHE_OP_MAX ||
-+		    (code & SBI_PMU_EVENT_CACHE_RESULT_ID_CODE_MASK) >=
-+				PERF_COUNT_HW_CACHE_RESULT_MAX)
-+			return -EINVAL;
-+		break;
-+	case SBI_PMU_EVENT_TYPE_RAW:
-+		if (code || (event->event_data & ~RISCV_PMU_RAW_EVENT_MASK))
-+			return -EINVAL;
-+		break;
-+	case SBI_PMU_EVENT_TYPE_RAW_V2:
-+		if (code || (event->event_data & ~RISCV_PMU_RAW_EVENT_V2_MASK))
-+			return -EINVAL;
-+		break;
-+	case SBI_PMU_EVENT_TYPE_FW:
-+		if (code < SBI_PMU_FW_MAX) {
-+			if (event->event_data)
-+				return -EINVAL;
-+		} else if (code < 256) {
-+			return -EINVAL;
-+		} else if (code < RISCV_PLAT_FW_EVENT) {
-+			if (event->event_data)
-+				return -EINVAL;
-+		} else if (code == RISCV_PLAT_FW_EVENT) {
-+			if (event->event_data & ~RISCV_PMU_PLAT_FW_EVENT_MASK)
-+				return -EINVAL;
-+		} else {
-+			return -EINVAL;
++		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_CFG_MATCH,
++				ctr_base, ctr_mask, flags, event_idx,
++				event_data, 0);
++		if (ret.error) {
++			GUEST_SYNC1(ret.error);
++			continue;
 +		}
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
 +
-+	return 0;
++		start = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START,
++				  ret.value, 1, 0, 0, 0, 0);
++		GUEST_ASSERT_EQ(start.error, SBI_SUCCESS);
++		stop = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
++				 ret.value, 1, SBI_PMU_STOP_FLAG_RESET,
++				 0, 0, 0);
++		GUEST_ASSERT_EQ(stop.error, SBI_SUCCESS);
++		GUEST_SYNC1(SBI_SUCCESS);
++	}
 +}
 +
-+#define KVM_PMU_EVENT_FILTER_MAX_EVENTS	256
-+
-+static int kvm_riscv_vm_ioctl_set_pmu_event_filter(struct kvm *kvm,
-+						   void __user *argp)
++static struct kvm_pmu_event_filter *
++build_filter(__u32 action, const struct kvm_pmu_event *events, __u32 nevents)
 +{
-+	struct kvm_pmu_event_filter __user *user_filter = argp;
-+	struct kvm_pmu_event_filter *filter, tmp;
-+	size_t size;
-+	unsigned int i;
++	struct kvm_pmu_event_filter *filter;
++	size_t size = sizeof(*filter) + (size_t)nevents * sizeof(*events);
++
++	filter = calloc(1, size);
++	TEST_ASSERT(filter, "calloc(pmu_event_filter)");
++	filter->action = action;
++	filter->nevents = nevents;
++	if (nevents && events)
++		memcpy(filter->events, events, nevents * sizeof(*events));
++	return filter;
++}
++
++static int try_set_filter(struct kvm_vm *vm, __u32 action,
++			  const struct kvm_pmu_event *events, __u32 nevents)
++{
++	struct kvm_pmu_event_filter *filter = build_filter(action, events, nevents);
 +	int ret;
 +
-+	if (copy_from_user(&tmp, user_filter, sizeof(tmp)))
-+		return -EFAULT;
-+	if (tmp.action != KVM_PMU_EVENT_ACTION_ALLOW &&
-+	    tmp.action != KVM_PMU_EVENT_ACTION_DENY)
-+		return -EINVAL;
-+	if (tmp.pad[0] || tmp.pad[1])
-+		return -EINVAL;
-+	if (tmp.nevents > KVM_PMU_EVENT_FILTER_MAX_EVENTS)
-+		return -E2BIG;
++	errno = 0;
++	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
 +
-+	size = struct_size(filter, events, tmp.nevents);
-+	filter = kzalloc(size, GFP_KERNEL_ACCOUNT);
-+	if (!filter)
-+		return -ENOMEM;
-+	filter->action = tmp.action;
-+	filter->nevents = tmp.nevents;
-+	if (copy_from_user(filter->events, user_filter->events,
-+			   flex_array_size(filter, events, filter->nevents))) {
-+		ret = -EFAULT;
-+		goto out_free;
-+	}
-+	for (i = 0; i < filter->nevents; i++) {
-+		ret = kvm_riscv_pmu_event_validate(&filter->events[i]);
-+		if (ret)
-+			goto out_free;
-+	}
-+
-+	mutex_lock(&kvm->lock);
-+	filter = rcu_replace_pointer(kvm->arch.pmu_event_filter, filter,
-+				     mutex_is_locked(&kvm->lock));
-+	mutex_unlock(&kvm->lock);
-+	synchronize_srcu_expedited(&kvm->srcu);
-+	ret = 0;
-+out_free:
-+	kfree(filter);
++	free(filter);
 +	return ret;
 +}
 +
- int kvm_arch_vm_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
- {
-+	if (ioctl == KVM_SET_PMU_EVENT_FILTER)
-+		return kvm_riscv_vm_ioctl_set_pmu_event_filter(filp->private_data,
-+							(void __user *)arg);
- 	return -EINVAL;
- }
++static void set_filter(struct kvm_vm *vm, __u32 action,
++		       const struct kvm_pmu_event *events, __u32 nevents)
++{
++	int ret;
++
++	errno = 0;
++	ret = try_set_filter(vm, action, events, nevents);
++	TEST_ASSERT_EQ(ret, 0);
++}
++
++static long run_stage(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
++		      enum test_stage stage)
++{
++	struct ucall uc;
++
++	write_guest_global(vm, guest_stage, stage);
++	vcpu_run(vcpu);
++	TEST_ASSERT_EQ(get_ucall(vcpu, &uc), UCALL_SYNC);
++	return (long)uc.args[0];
++}
++
++static void test_filter_case(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
++			     enum test_stage stage, __u32 action,
++			     const struct kvm_pmu_event *events, __u32 nevents,
++			     long expected, const char *name)
++{
++	long actual;
++
++	set_filter(vm, action, events, nevents);
++	actual = run_stage(vm, vcpu, stage);
++	TEST_ASSERT_EQ(actual, expected);
++	pr_info("%s: result=%ld\n", name, actual);
++}
++
++static void test_invalid_guest_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
++{
++	static const enum test_stage invalid_stages[] = {
++		STAGE_BAD_ZERO,
++		STAGE_BAD_RAW_CODE,
++		STAGE_BAD_RAWV2_CODE,
++		STAGE_BAD_INDEX_HIGH,
++		STAGE_BAD_HW_DATA,
++		STAGE_BAD_CACHE_DATA,
++		STAGE_BAD_CACHE_ID,
++		STAGE_BAD_CACHE_OP,
++		STAGE_BAD_FW_DATA,
++		STAGE_BAD_FW_RESERVED,
++		STAGE_BAD_FW_RESERVED_LAST,
++		STAGE_BAD_FW_IMPL_DATA,
++		STAGE_BAD_FW_IMPL_LAST_DATA,
++		STAGE_BAD_FW_PLATFORM_DATA,
++		STAGE_BAD_RAW_DATA,
++		STAGE_BAD_RAWV2_DATA,
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(invalid_stages); i++)
++		TEST_ASSERT_EQ(run_stage(vm, vcpu, invalid_stages[i]),
++			       SBI_ERR_INVALID_PARAM);
++	pr_info("invalid guest event_idx/event_data requests rejected\n");
++}
++
++static void test_invalid_filters(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
++{
++	const struct kvm_pmu_event cycles = { .event_idx = EV_CYCLES };
++	struct kvm_pmu_event invalid = { 0 };
++	struct kvm_pmu_event_filter *filter;
++	static const struct kvm_pmu_event invalid_events[] = {
++		{ .event_idx = 0 },
++		{ .event_idx = EV_RAW | 1 },
++		{ .event_idx = EV_RAWV2 | 1 },
++		{ .event_idx = EV_CYCLES | BIT(20) },
++		{ .event_idx = EV_RAW, .event_data = 1ULL << 48 },
++		{ .event_idx = EV_RAWV2, .event_data = 1ULL << 56 },
++		{ .event_idx = EV_CYCLES, .event_data = 1 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16), .event_data = 1 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
++			SBI_PMU_FW_MISALIGNED_LOAD, .event_data = 1 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 22 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 255 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256,
++			.event_data = 1 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534,
++			.event_data = 1 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
++			.event_data = 1ULL << 62 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
++			(PERF_COUNT_HW_CACHE_MAX << 3) },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_CACHE << 16) |
++			(PERF_COUNT_HW_CACHE_OP_MAX << 1) },
++	};
++	unsigned int i;
++	int ret;
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, &cycles, 1);
++
++	ret = try_set_filter(vm, 2, &cycles, 1);
++	TEST_ASSERT(ret < 0 && errno == EINVAL, "invalid action accepted");
++
++	filter = build_filter(KVM_PMU_EVENT_ACTION_ALLOW, &cycles, 1);
++	filter->pad[0] = 1;
++	errno = 0;
++	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
++	free(filter);
++	TEST_ASSERT(ret < 0 && errno == EINVAL, "filter padding accepted");
++	filter = build_filter(KVM_PMU_EVENT_ACTION_ALLOW, &cycles, 1);
++	filter->pad[1] = 1;
++	errno = 0;
++	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER, filter);
++	free(filter);
++	TEST_ASSERT(ret < 0 && errno == EINVAL, "filter pad[1] accepted");
++
++	invalid = cycles;
++	invalid.pad = 1;
++	ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &invalid, 1);
++	TEST_ASSERT(ret < 0 && errno == EINVAL, "event padding accepted");
++
++	for (i = 0; i < ARRAY_SIZE(invalid_events); i++) {
++		errno = 0;
++		ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW,
++				     &invalid_events[i], 1);
++		TEST_ASSERT(ret < 0 && errno == EINVAL,
++			    "invalid event %u accepted, ret=%d errno=%d",
++			    i, ret, errno);
++		TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_CYCLES),
++			       SBI_ERR_NOT_SUPPORTED);
++	}
++
++	errno = 0;
++	ret = __vm_ioctl(vm, KVM_SET_PMU_EVENT_FILTER,
++			 (struct kvm_pmu_event_filter *)-1UL);
++	TEST_ASSERT(ret < 0 && errno == EFAULT, "invalid user pointer accepted");
++
++	errno = 0;
++	ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, MAX_EVENTS + 1);
++	TEST_ASSERT(ret < 0 && errno == E2BIG, "oversized filter accepted");
++
++	/* Rejected replacements leave the previously installed DENY active. */
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_CYCLES), SBI_ERR_NOT_SUPPORTED);
++	pr_info("invalid ioctl filters rejected and previous filter retained\n");
++}
++
++static void test_instructions(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
++			      const struct kvm_pmu_event *instructions)
++{
++	long probe;
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
++	probe = run_stage(vm, vcpu, STAGE_INSTRUCTIONS);
++	if (probe) {
++		pr_info("Instructions probe failed (%ld), SKIP positive case\n",
++			probe);
++		test_filter_case(vm, vcpu, STAGE_CYCLES,
++				 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
++				 SBI_ERR_NOT_SUPPORTED,
++				 "ALLOW instructions rejects cycles");
++		return;
++	}
++
++	test_filter_case(vm, vcpu, STAGE_INSTRUCTIONS,
++			 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
++			 SBI_SUCCESS, "ALLOW instructions");
++	test_filter_case(vm, vcpu, STAGE_CYCLES,
++			 KVM_PMU_EVENT_ACTION_ALLOW, instructions, 1,
++			 SBI_ERR_NOT_SUPPORTED, "ALLOW instructions rejects cycles");
++	test_filter_case(vm, vcpu, STAGE_INSTRUCTIONS,
++			 KVM_PMU_EVENT_ACTION_DENY, instructions, 1,
++			 SBI_ERR_NOT_SUPPORTED, "DENY instructions");
++	test_filter_case(vm, vcpu, STAGE_CYCLES,
++			 KVM_PMU_EVENT_ACTION_DENY, instructions, 1,
++			 SBI_SUCCESS, "DENY instructions permits cycles");
++}
++
++static void test_firmware_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu)
++{
++	const struct kvm_pmu_event impl = {
++		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256,
++	};
++	const struct kvm_pmu_event impl_last = {
++		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534,
++	};
++	const struct kvm_pmu_event platform = {
++		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
++		.event_data = 1,
++	};
++	const struct kvm_pmu_event standard = {
++		.event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) |
++			SBI_PMU_FW_MISALIGNED_LOAD,
++	};
++	const struct kvm_pmu_event valid_firmware[] = {
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 256 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65534 },
++		{ .event_idx = (SBI_PMU_EVENT_TYPE_FW << 16) | 65535,
++		  .event_data = 1 },
++	};
++	long result;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < ARRAY_SIZE(valid_firmware); i++) {
++		errno = 0;
++		ret = try_set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW,
++				     &valid_firmware[i], 1);
++		TEST_ASSERT_EQ(ret, 0);
++	}
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_RESERVED),
++		       SBI_ERR_INVALID_PARAM);
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_RESERVED_LAST),
++		       SBI_ERR_INVALID_PARAM);
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_IMPL_DATA),
++		       SBI_ERR_INVALID_PARAM);
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_IMPL_LAST_DATA),
++		       SBI_ERR_INVALID_PARAM);
++	TEST_ASSERT_EQ(run_stage(vm, vcpu, STAGE_BAD_FW_PLATFORM_DATA),
++		       SBI_ERR_INVALID_PARAM);
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &impl, 1);
++	result = run_stage(vm, vcpu, STAGE_FW_IMPL_UNSUPPORTED);
++	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
++	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &impl_last, 1);
++	result = run_stage(vm, vcpu, STAGE_FW_IMPL_LAST_UNSUPPORTED);
++	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
++	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &platform, 1);
++	result = run_stage(vm, vcpu, STAGE_FW_PLATFORM_UNSUPPORTED);
++	TEST_ASSERT_EQ(result, SBI_ERR_NOT_SUPPORTED);
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_ALLOW, &standard, 1);
++	result = run_stage(vm, vcpu, STAGE_FW_STANDARD);
++	if (!result) {
++		test_filter_case(vm, vcpu, STAGE_FW_STANDARD,
++				 KVM_PMU_EVENT_ACTION_DENY, &standard, 1,
++				 SBI_ERR_NOT_SUPPORTED, "DENY standard firmware event");
++		pr_info("standard firmware event ALLOW/DENY executed\n");
++	} else {
++		pr_info("standard firmware runtime returned %ld, SKIP\n", result);
++	}
++	pr_info("Firmware encoding boundaries and unsupported Guest requests tested\n");
++}
++
++static void test_raw_events(struct kvm_vm *vm, struct kvm_vcpu *vcpu,
++			    bool rawv2)
++{
++	struct kvm_pmu_event event_a = {
++		.event_idx = rawv2 ? EV_RAWV2 : EV_RAW,
++		.event_data = 1,
++	};
++	struct kvm_pmu_event event_b = {
++		.event_idx = rawv2 ? EV_RAWV2 : EV_RAW,
++		.event_data = 2,
++	};
++	enum test_stage stage_b = rawv2 ? STAGE_RAWV2_B : STAGE_RAW_B;
++	const char *kind = rawv2 ? "RAWv2" : "RAW";
++	long probe;
++
++	set_filter(vm, KVM_PMU_EVENT_ACTION_DENY, NULL, 0);
++	probe = run_stage(vm, vcpu, stage_b);
++	if (probe) {
++		pr_info("%s event_data=2 probe returned SBI error %ld, SKIP\n",
++			kind, probe);
++		return;
++	}
++
++	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_ALLOW,
++			 &event_a, 1, SBI_ERR_NOT_SUPPORTED,
++			 rawv2 ? "RAWv2 ALLOW A denies B" : "RAW ALLOW A denies B");
++	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_DENY,
++			 &event_a, 1, SBI_SUCCESS,
++			 rawv2 ? "RAWv2 DENY A allows B" : "RAW DENY A allows B");
++	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_ALLOW,
++			 &event_b, 1, SBI_SUCCESS,
++			 rawv2 ? "RAWv2 ALLOW B" : "RAW ALLOW B");
++	test_filter_case(vm, vcpu, stage_b, KVM_PMU_EVENT_ACTION_DENY,
++			 &event_b, 1, SBI_ERR_NOT_SUPPORTED,
++			 rawv2 ? "RAWv2 DENY B" : "RAW DENY B");
++	pr_info("%s event_data distinction executed using event_data 1 and 2\n", kind);
++}
++
++int main(void)
++{
++	const struct kvm_pmu_event cycles = { .event_idx = EV_CYCLES };
++	const struct kvm_pmu_event instructions = { .event_idx = EV_INSTR };
++	struct kvm_vm *vm;
++	struct kvm_vcpu *vcpu;
++
++	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PMU_EVENT_FILTER));
++	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
++
++	if (run_stage(vm, vcpu, STAGE_CYCLES)) {
++		pr_info("baseline cycle event unavailable, SKIP PMU runtime cases\n");
++		test_invalid_filters(vm, vcpu);
++		kvm_vm_free(vm);
++		exit(KSFT_SKIP);
++	}
++
++	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_DENY,
++			 &cycles, 1, SBI_ERR_NOT_SUPPORTED, "DENY cycles");
++	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_ALLOW,
++			 &cycles, 1, SBI_SUCCESS, "ALLOW cycles");
++	test_instructions(vm, vcpu, &instructions);
++	test_firmware_events(vm, vcpu);
++	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_ALLOW,
++			 NULL, 0, SBI_ERR_NOT_SUPPORTED, "empty ALLOW");
++	test_filter_case(vm, vcpu, STAGE_CYCLES, KVM_PMU_EVENT_ACTION_DENY,
++			 NULL, 0, SBI_SUCCESS, "empty DENY clears restriction");
++
++	test_raw_events(vm, vcpu, false);
++	test_raw_events(vm, vcpu, true);
++	test_invalid_filters(vm, vcpu);
++	test_invalid_guest_events(vm, vcpu);
++
++	kvm_vm_free(vm);
++	return 0;
++}
 
 -- 
 kvm-riscv mailing list
