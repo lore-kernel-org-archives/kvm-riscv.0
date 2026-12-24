@@ -2,105 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9DDD606A682
-	for <kvm-riscv@archiver.kernel.org>; Wed, 23 Dec 2026 09:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E14606A31A
+	for <kvm-riscv@archiver.kernel.org>; Thu, 24 Dec 2026 09:29:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0AKv6PwM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bJbIFJJU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vKH0QHoA;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWY48pMI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e1DFnUMD4TNnptHn8PFI7F+8d18ylQAPGAjjbdPmSmg=; b=0AKv6PwMwQnPBev4l3tdsoEpTA
-	ovw6nXJ+5RnHhQwVZbL+gmSqXvOOEwjxnXLz3vN5oYmbCbE39QxWSgoUpbtR1XlHPqt21Ox/42JVt
-	EpIUhipxft1eBPnFEQHZ4f4s89qqMGozpue8tbWvg7lUY84J7yMWqWQCz6MTBGbzKkP6mfnRFnFS0
-	y9BDYO5n9pe0o2u4Thmp7ijgFLf0MepGYrOFBrZSotcjqH7zbaa8JUP6B33qKEms8K4nSJqIdLOjl
-	yu3U1sEryZBN+LXbJzp5dasnWSFeXE6vyf5w2XlNsFZmcyn48/amDSzadZCJKNSN5H/dWFI7vAPGF
-	YWL3mChg==;
+	bh=GdHTwQoQeo05hK87/m3UI30YGWZNN1r4Y7BRWuw5KS8=; b=vKH0QHoAeeRyuaxBSVxcnybydU
+	JiMsID3rPpUisYRgvxGXFO7yjyluQsGAuTfHWAOF1yL9VttUUE6L8zHIx95kcB6pp3iYr4/hYQdf7
+	0bOOiYjNn7HxxCAxeIN6khSI4KKxsBQHNZxLop8atZ0hhLm+Nnei1D5cfoQV8oHib7FnGt6ALaP+1
+	VO7bSItL5i/x0TPjDmJbisKTpTN1M3KYMN+yHle6bhN2yoJunvPXdPf/bc0WDkLHej0tdlPiFqQNp
+	Zn1+46DkstQXuCgTcgFMLbNfFgiRxZ+vlP5Ol8oQh3LABlZYaVTmvoc9NbtU8ttRfGSfap/P04K6J
+	LCsNx8ug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIp7-0000000CuLm-1w1T;
-	Wed, 23 Dec 2026 09:39:53 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xgf8t-0000000En7o-05xe;
+	Thu, 24 Dec 2026 09:29:47 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIp4-0000000CuKn-1j7n
-	for kvm-riscv@lists.infradead.org;
-	Wed, 23 Dec 2026 09:39:51 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38a3a7cb097so3246288eec.0
-        for <kvm-riscv@lists.infradead.org>; Wed, 23 Dec 2026 01:39:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798018789; x=1798623589; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4FfDAmVv4r1BLIqOjKfGme2VeZ7jNqmVQdp8nSKUdmE=;
-        b=bJbIFJJU+myK+kFUQ/KPANhig9oH3ErIWAA9DCXIjaGizKPjzkCCywE8mGgcG1Rt52
-         7PzsAwTihWa1YOpguMdjE98ua6B6yCZmYVMySMc8jp3EOgwv+gG9YvwI7P0Q0io2eZia
-         QLLwzRYmqhiMhVNbofehoBJ08p8tGd5e93bOCu/6KHsZ1CcPQS/Bflv83OhjlrdmrPjP
-         G0T/oomrmvwsefElIBCmk6+M04sxmG1+VtgHz2NYs7owZhM2/sU18qE7GDVE4CZztaBI
-         e3x9XC5dGeT6xZO4u0znPnVa7fg/kyXvQX0xJYQlHgaXktFBX5u/y/PHwqHBb26cXnxj
-         CApw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018789; x=1798623589;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4FfDAmVv4r1BLIqOjKfGme2VeZ7jNqmVQdp8nSKUdmE=;
-        b=NVN3EkEOHsCeoP9vijE8sRXyODikS37nPU0eWSYYqGf6sFI4ZlCezJndNC9oarbbxk
-         MQLSzmsGxwublmmkTlVZoRTx5mX28Eribe4v33tysVE0EcKlt6UIZE7uz4TRTs9DdtLa
-         EX/jen0DOn1IEwAwcnjlTHarz4cXOrxzzWC5UA/+MscCmeSqPBASQu4qTGkdpSCIYUlY
-         MOOxDDse6KN75xJUYcrWuzKLzLFUDz7e3YDpx9dpQYdSqMBwiM7LdMarE60ap8xIcnQf
-         QhOggN3UKQkRy8DfeKwXYBw8x1ZbYXzaVbeeH1fUGSBqbwL13c2ZusRd+9ChzakqS1Hr
-         LcBA==
-X-Forwarded-Encrypted: i=1; AL+hErHR1Pc8ZHf7y6AeVSppO4BVsHJWneydFI8BznS2MEHUXehe+a23qYZymIQt1eapjrJ5nCJJP0awhC4=@lists.infradead.org
-X-Gm-Message-State: AB4q+uHN1I8OUbva0bij5pOcdkJalwy94HLGxgNs9bRe2YXF+l6fgWXI
-	FOGn+LYBqFV3V7904RsQuKko9gEIw7H5AUAHT4zd2Vh1IyWAZ3FaU0OeK8J4Mlbr9t0=
-X-Gm-Gg: AZFdTZe4hkuX0hWhMFDs4z2pmIEWiO+FcpdCp4Lii0r/YLR9uQsYb6ndgrXGBJGJ3BC
-	kQHE9kXSGnV5PSbaG39NH1W/SCBY7M7HXiXlVoXlNku4vpJfa/rhKzY0w5dJk45cjoArGt4/6O1
-	T1+ksT5hoASKUmdT6DtVzLZRgSsrx6C8inSS+XRba4+KUf9/8SuXlNSMfKLdLSI1Lv61zjgi98d
-	NTqC1Lip9QC9MS2oNuNgXVkUDo6mXuRj4bdnk5gx6N66/d1nwl850hHyguu6nF+e6Ch7WrCn0I9
-	f1WpKCJH9hDfvgVpW6rq4ku6ZX3dmo5fTeK2u0SCkt9Z1wJ8jzAW9qJUhD9jjE5cKSe/LGvJHjL
-	C2kDQhulOJG0tdgmOfSDMZ0OugYKQ2L/gM2zhlGrssPx9JNtKO1OSD9VD0X3Ir9GrWef9Ueat3s
-	FLoGHtW1FbWnVeFIiIHJ0I1p7VcmlnYlIrAP15FHZks38XQWw5QcJtNiQH6CRI0zwSmAkhSa7Ju
-	EdlLAu/+Fac3jFnjcVdmWJefD6kb5+Nga7/Z8FbbuOOPohgifE1ACYhi2mZgP4NIx1YWyMzBInQ
-	sYU4kki9PxHWpa6odEPKw9vxb+aUlptyPZUJwwBhiNffdpA9VNyTh5NgJqd3pO2WSBtHk9ohrjn
-	DI5ospLrBPW9SiRk6XNhCJ6oK5w==
-X-Received: by 2002:a05:7300:7256:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-38b2787c522mr5262789eec.7.1798018789295;
-        Wed, 23 Dec 2026 01:39:49 -0800 (PST)
-Received: from FJ7FR2JRQ3.ramaxel.com ([186.240.245.239])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm43172540eec.26.2026.12.23.01.39.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 01:39:48 -0800 (PST)
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-To: clement.leger@linux.dev
-Cc: linux-riscv@lists.infradead.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	anup@brainfault.org,
-	alex@ghiti.fr,
-	atish.patra@linux.dev,
-	himanshu.chauhan@oss.qualcomm.com
-Subject: Re: [PATCH 7/7] RISCV: KVM: add SBI SSE PMU overflow event support
-Date: Wed, 23 Dec 2026 17:39:15 +0800
-Message-ID: <20261223093939.46798-2-zhangzhanpeng.jasper@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261220140727.1258131-8-clement.leger@linux.dev>
-References: <20261220140727.1258131-8-clement.leger@linux.dev>
+	id 1xgf8s-0000000En7R-0Kld;
+	Thu, 24 Dec 2026 09:29:46 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3E19C61CCB;
+	Thu, 24 Dec 2026 09:29:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC2A21F000D9;
+	Thu, 24 Dec 2026 09:29:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798104584;
+	bh=06VDNf0MLV2ww37JFuyjoy8mLCS7DdtmPvJKpjxPshA=;
+	h=From:Date:Subject:To:Cc;
+	b=BWY48pMIME+3uxR/+ITwuAHCVt31VvKH16xvoUCxCTMocr7DLmV+f6JeJBZ0rv9ww
+	 vZm6LOfeibmvQM4omgoqIjDOfF3RPguYQXgGYSHiVn3i58TQbrHXSMSJARLhhhdQ74
+	 atJaeOfQeN21rwKtBvE9Wyxv00gCk++RAlYrD7OCfm/O816YnERoStUgl3DYrrpwk9
+	 aFpQOlb0V+DwZVIL8hSe+2X6a8epPnQRM7al77/RhSKXZYIGjK0D4C40zpMs0xYYzZ
+	 W5omABesumwg2peiIoGdxmqHhI0t2ij+d8NdoXsn6jQc2SIl3tO+ZDX9sydqBtxSHT
+	 fX/XZNRr4QGug==
+From: "GUO Ren (XuanTie)" <guoren@kernel.org>
+Date: Thu, 24 Dec 2026 17:29:23 +0800
+Subject: [PATCH] RISC-V: KVM: Fixup kvm_riscv_vcpu_aia_imsic_put set local
+ IMSIC VS-file
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_013950_452376_8BA391D2 
-X-CRM114-Status: UNSURE (   4.86  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261224-aia_imsic_put_fixup-v1-1-c0c816310025@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAPLlLGsC/x2MQQqAIBAAvyJ7TnClOvSVCNHaag+ZaEYg/T3pO
+ AwzBRJFpgSDKBDp5sSnr4CNgHm3fiPJS2XQSveodSstW8NH4tmEfJmVnxykQ+UQyanFdlDLEKm
+ K/zpO7/sBr07Nw2UAAAA=
+X-Change-ID: 20261224-aia_imsic_put_fixup-b10b11eb0da5
+To: Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Nutty Liu <liujingqi@lanxincomputing.com>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Andrew Jones <andrew.jones@linux.dev>, 
+ Fangyu Yu <fangyu.yu@linux.alibaba.com>
+Cc: Anup Patel <apatel@ventanamicro.com>, kvm@vger.kernel.org, 
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ "GUO Ren (XuanTie)" <guoren@kernel.org>
+X-Mailer: b4 0.14.3
 X-BeenThere: kvm-riscv@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,26 +74,101 @@ List-Post: <mailto:kvm-riscv@lists.infradead.org>
 List-Help: <mailto:kvm-riscv-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kvm-riscv>,
  <mailto:kvm-riscv-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "kvm-riscv" <kvm-riscv-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgQ2zDqW1lbnQsCgpEaWQgeW91IHRlc3QgdGhpcyB3aXRoIFBNVSBvdmVyZmxvd3MgZGVsaXZl
-cmVkIHZpYSBTU0Ugb24gdGhlIGhvc3QKYXMgd2VsbCwgb3Igd2l0aCB0aGUgaG9zdCB1c2luZyB0
-aGUgcmVndWxhciBQTVUgaW50ZXJydXB0PwoKV2hlbiBhIGhvc3QgUE1VIFNTRSBpbnRlcnJ1cHRz
-IGEgZ3Vlc3QsIHJ2cG11X292Zl9oYW5kbGVyKCkgdXBkYXRlcwp0aGUgY291bnRlciBhbmQgcGVy
-aW9kIGJ1dCBza2lwcyBwZXJmX2V2ZW50X292ZXJmbG93KCkuIFRoYXQgYWxzbwpza2lwcyBrdm1f
-cmlzY3ZfcG11X292ZXJmbG93KCkgZm9yIGEgS1ZNLW93bmVkIGV2ZW50LCBzbyBuZWl0aGVyCnRo
-ZSBndWVzdCBTU0UgaW5qZWN0aW9uIG5vciB0aGUgSVJRIGZhbGxiYWNrIGhlcmUgZ2V0cyBhIGNo
-YW5jZQp0byBydW4gZm9yIHRoYXQgb3ZlcmZsb3cuCgpIb3cgYWJvdXQgaGFuZGxpbmcgS1ZNLW93
-bmVkIGV2ZW50cyBzZXBhcmF0ZWx5IHdoaWxlIGtlZXBpbmcgdGhlCmd1ZXN0IHNhbXBsZSBmaWx0
-ZXIgZm9yIGhvc3QgcGVyZiBldmVudHM/IEkgY2FuIGhlbHAgd2l0aCB0aGUgaG9zdApQTVUgc2lk
-ZSBhbmQgdGVzdCBib3RoIGRlbGl2ZXJ5IG1vZGVzIHdpdGggeW91LgoKVGhhbmtzLApaaGFucGVu
-ZwoKLS0gCmt2bS1yaXNjdiBtYWlsaW5nIGxpc3QKa3ZtLXJpc2N2QGxpc3RzLmluZnJhZGVhZC5v
-cmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9rdm0tcmlzY3YK
+A vCPU can resume on CPU B in kvm_vcpu_block() while its IMSIC
+VS-file is still on CPU A. If it is preempted again before
+finish_rcuwait(), kvm_vcpu_is_blocking() is still true. The IMSIC
+put path then sets a bit in CPU B's HGEIE using CPU A's HGEI
+number. That number may belong to another vCPU on CPU B, causing
+an unnecessary SGEI and a kick to that vCPU.
+
+  CPU A                           CPU B
+  HGEI 3 belongs to vCPU X        HGEI 3 belongs to vCPU Y
+
+  X traps on WFI
+    kvm_vcpu_block(X)
+      prepare_to_rcuwait()
+  X is preempted
+    put(X) sets HGEIE[3] for X
+          |
+          +---- X migrates -----> load(X)
+                                  X's VS-file is still on A
+                                  X is preempted again
+                                    put(X) sets HGEIE[3] for Y  <-- bug
+
+Commit 873f10cf8e4d ("RISC-V: KVM: Read HGEIP CSR on the correct cpu")
+handled the read side by reporting a pending interrupt when the
+VS-file is remote. This lets the vCPU leave the blocking loop and
+update its VS-file before guest entry. However, the vCPU can be
+scheduled out before the pending interrupt check runs.
+
+Defer clearing vcpu->cpu until the end of kvm_arch_vcpu_put() so
+the IMSIC put path can use the same CPU check as the HGEIP read
+path. Only set HGEIE if the VS-file belongs to vcpu->cpu, keeping
+the CPU check and HGEI lookup under vsfile_hgei_lock.
+
+Fixes: 4cec89db80ba ("RISC-V: KVM: Move HGEI[E|P] CSR access to IMSIC virtualization")
+Signed-off-by: GUO Ren (XuanTie) <guoren@kernel.org>
+---
+ arch/riscv/kvm/aia_imsic.c | 2 +-
+ arch/riscv/kvm/vcpu.c      | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/riscv/kvm/aia_imsic.c b/arch/riscv/kvm/aia_imsic.c
+index 302938972aa0..b66f3251c8fc 100644
+--- a/arch/riscv/kvm/aia_imsic.c
++++ b/arch/riscv/kvm/aia_imsic.c
+@@ -647,7 +647,7 @@ void kvm_riscv_vcpu_aia_imsic_put(struct kvm_vcpu *vcpu)
+ 		return;
+ 
+ 	raw_spin_lock_irqsave(&imsic->vsfile_hgei_lock, flags);
+-	if (imsic->vsfile_cpu > -1)
++	if (imsic->vsfile_cpu == vcpu->cpu)
+ 		csr_set(CSR_HGEIE, BIT(imsic->vsfile_hgei));
+ 	raw_spin_unlock_irqrestore(&imsic->vsfile_hgei_lock, flags);
+ }
+diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+index 570b6864e94c..d81a4825f515 100644
+--- a/arch/riscv/kvm/vcpu.c
++++ b/arch/riscv/kvm/vcpu.c
+@@ -660,8 +660,6 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ 	void *nsh;
+ 	struct kvm_vcpu_csr *csr = &vcpu->arch.guest_csr;
+ 
+-	vcpu->cpu = -1;
+-
+ 	kvm_riscv_vcpu_aia_put(vcpu);
+ 
+ 	kvm_riscv_vcpu_guest_fp_save(&vcpu->arch.guest_context,
+@@ -697,6 +695,8 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ 		csr->hvip = csr_read(CSR_HVIP);
+ 		csr->vsatp = csr_read(CSR_VSATP);
+ 	}
++
++	vcpu->cpu = -1;
+ }
+ 
+ /**
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261224-aia_imsic_put_fixup-b10b11eb0da5
+
+Best regards,
+-- 
+GUO Ren (XuanTie) <guoren@kernel.org>
+
+
+-- 
+kvm-riscv mailing list
+kvm-riscv@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/kvm-riscv
